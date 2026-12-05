@@ -278,6 +278,8 @@ Most settings live in the web UI under **Settings**. The server itself takes a f
 | `BOXOFFICE_LOG_FORMAT` | `-log-format` | `text` | `text` or `json` |
 | `BOXOFFICE_DEBUG` | `-debug` | off | Log more. The Health page can also switch debug logging on and off while it runs |
 
+Forgot the admin password? Run `boxoffice reset-password` where Box Office runs (it works while the server is up) and type the new one; it also says the admin's username. On Kubernetes: `kubectl exec -it deploy/boxoffice -- /boxoffice reset-password`; with Docker: `docker exec -it boxoffice /boxoffice reset-password`.
+
 **SQLite or PostgreSQL?** SQLite is the default and needs nothing else, as long as the data folder is on a local disk. Use PostgreSQL when the data would otherwise live on network storage, where SQLite's locking isn't reliable.
 
 Kubernetes probes are at `/healthz` (process up) and `/readyz` (database reachable). The image runs `/boxoffice healthcheck` as its Docker health check.

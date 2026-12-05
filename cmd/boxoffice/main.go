@@ -69,6 +69,8 @@ func main() {
 			cmd = healthcheck
 		case "database":
 			cmd = databaseCommand
+		case "reset-password":
+			cmd = resetPassword
 		}
 	}
 	err := cmd()
