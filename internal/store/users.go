@@ -32,9 +32,11 @@ func (s *Store) CreateUser(ctx context.Context, username, passwordHash string) (
 	return User{ID: id, Username: username, hash: passwordHash}, err
 }
 
+// UserByName finds an admin by name, capitals or not: "Mike" finds "mike".
+// An exact match wins if two names differ only in capitals.
 func (s *Store) UserByName(ctx context.Context, username string) (User, error) {
 	var u User
-	err := s.row(ctx, "SELECT id, username, password_hash, language FROM users WHERE username = ?", username).Scan(&u.ID, &u.Username, &u.hash, &u.Language)
+	err := s.row(ctx, "SELECT id, username, password_hash, language FROM users WHERE LOWER(username) = LOWER(?) ORDER BY CASE WHEN username = ? THEN 0 ELSE 1 END, id LIMIT 1", username, username).Scan(&u.ID, &u.Username, &u.hash, &u.Language)
 	if errors.Is(err, sql.ErrNoRows) {
 		return u, ErrNotFound
 	}
