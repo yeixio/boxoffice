@@ -1789,6 +1789,7 @@
     "quarantined": "Karanteenissa",
     "waitingLibrary": "Odottaa siirtoa kirjastoon",
     "moveIn": "Siirrä kirjastoon",
+    "moveRest": "Siirrä loput kirjastoon",
     "unpackAgain": "Pura uudelleen lataamatta",
     "again": "Lataa uudelleen",
     "removeTitle": "Poista lataus",

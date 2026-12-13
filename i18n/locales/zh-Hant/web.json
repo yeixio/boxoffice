@@ -1694,6 +1694,7 @@
     "quarantined": "已隔離",
     "waitingLibrary": "等待進入媒體庫",
     "moveIn": "移入媒體庫",
+    "moveRest": "將其餘的移入媒體庫",
     "unpackAgain": "不下載，重新解壓",
     "again": "重新下載",
     "removeTitle": "移除下載",

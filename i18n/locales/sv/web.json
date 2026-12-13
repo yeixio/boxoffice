@@ -1789,6 +1789,7 @@
     "quarantined": "I karantän",
     "waitingLibrary": "Väntar på att flyttas till biblioteket",
     "moveIn": "Flytta till biblioteket",
+    "moveRest": "Flytta resten till biblioteket",
     "unpackAgain": "Packa upp igen, utan att ladda ner",
     "again": "Ladda ner igen",
     "removeTitle": "Ta bort nedladdning",

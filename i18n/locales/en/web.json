@@ -1789,6 +1789,7 @@
     "quarantined": "Quarantined",
     "waitingLibrary": "Waiting to go into the library",
     "moveIn": "Move into library",
+    "moveRest": "Move the rest into library",
     "unpackAgain": "Unpack again, without downloading",
     "again": "Download again",
     "removeTitle": "Remove download",

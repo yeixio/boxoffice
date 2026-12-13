@@ -62,3 +62,59 @@ func TestRetryImports(t *testing.T) {
 		t.Fatal("moved in")
 	}
 }
+
+// Videos a pack left over, unmatched, are tried again after an update
+// (and by Move the rest into library); ones that still can't be matched
+// keep waiting, said as before.
+func TestRetryImportsLeftOver(t *testing.T) {
+	e, st := fileEngine(t)
+	ctx := context.Background()
+	lib := t.TempDir()
+	profiles, _ := st.Profiles(ctx)
+	show, err := st.AddSeries(ctx, store.Series{TMDBID: 9, Title: "Orbital Station", Year: 1993, ProfileID: profiles[0].ID, RootFolder: lib, Path: filepath.Join(lib, "Orbital Station (1993)"), Monitored: true, Seasons: []store.Season{{Number: 1, Monitored: true}, {Number: 2, Monitored: true}}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, e := range orbital() {
+		e.ID, e.SeriesID, e.Monitored = 0, show.ID, true
+		st.UpsertEpisode(ctx, e)
+	}
+	add := func(folder string, files ...string) store.Download {
+		for _, f := range files {
+			write(t, filepath.Join(e.Dir, folder, f), 5000)
+		}
+		d, err := st.AddDownload(ctx, store.Download{Name: folder, Kind: "series", TitleID: show.ID, Folder: folder})
+		if err != nil {
+			t.Fatal(err)
+		}
+		d.Folder = folder
+		st.SaveDownloadProgress(ctx, d)
+		st.SetDownloadImported(ctx, d.ID, filepath.Join(show.Path, "Season 01"))
+		st.SetDownloadStatus(ctx, d.ID, store.DownloadCompleted, "Moved into the library at "+filepath.Join(show.Path, "Season 01")+", but 2 videos couldn't be matched to an episode, so they're still in the downloads folder.")
+		d, _ = st.Download(ctx, d.ID)
+		return d
+	}
+	pack := add("Orbital Station S01-S02 (1080p DVD)", "Season 2/01 - The Homecoming.mkv", "Season 2/02 - Crossfire.mkv")
+	stuck := add("Orbital Station S01-S02 (720p DVD)", "8f2c1e9a7b.mkv")
+	done, _ := st.Download(ctx, pack.ID)
+	done.Message = "Moved into the library at /x"
+	for d, want := range map[*store.Download]bool{&pack: true, &stuck: true, &done: false} {
+		if got := e.CanImportRest(*d); got != want {
+			t.Errorf("%s (%q): %v", d.Name, d.Message, got)
+		}
+	}
+	SaveSettings(ctx, st, Settings{Enabled: true, Import: true})
+	if n, err := e.RetryImports(ctx, "v2"); err != nil || n != 1 {
+		t.Fatalf("%d %v", n, err)
+	}
+	if p := filepath.Join(show.Path, "Season 02", "Orbital Station (1993) - S02E02 - Crossfire.mkv"); !fileExists(p) {
+		t.Errorf("%s missing", p)
+	}
+	if d, _ := st.Download(ctx, pack.ID); d.ImportedTo != filepath.Join(show.Path, "Season 02") || e.CanImportRest(d) {
+		t.Errorf("%+v", d)
+	}
+	d, _ := st.Download(ctx, stuck.ID)
+	if !e.CanImportRest(d) || !fileExists(filepath.Join(e.Dir, stuck.Folder, "8f2c1e9a7b.mkv")) {
+		t.Errorf("the unmatched video should still wait: %+v", d)
+	}
+}

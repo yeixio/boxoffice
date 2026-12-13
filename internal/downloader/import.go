@@ -72,6 +72,10 @@ func (e *LeftOverError) Error() string {
 	return fmt.Sprintf("%d videos couldn't be matched to an episode, so they're still in the downloads folder", n)
 }
 
+// leftOverNote is in what a download says when some of its videos
+// couldn't be matched (LeftOverError).
+const leftOverNote = "couldn't be matched to an episode"
+
 var videoExts = []string{".mkv", ".mp4", ".m4v", ".avi", ".ts", ".m2ts", ".wmv", ".mov", ".mpg", ".mpeg", ".webm"}
 var subtitleExts = []string{".srt", ".ass", ".ssa", ".sub", ".idx", ".vtt"}
 

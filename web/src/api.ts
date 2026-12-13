@@ -594,6 +594,9 @@ export type Download = {
   canReprocess?: boolean
   // It's done, and waiting to be moved into the library.
   canImport?: boolean
+  // Some of it went in, and videos it couldn't match are still in its
+  // folder, to try again.
+  canImportRest?: boolean
   // Added by hand for no title: what to file it as once it's downloaded
   // ("auto" works it out).
   fileAs?: string

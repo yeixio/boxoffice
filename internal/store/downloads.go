@@ -69,6 +69,9 @@ type Download struct {
 	CanReprocess bool `json:"canReprocess,omitempty"`
 	// CanImport says it's waiting to be moved into the library.
 	CanImport bool `json:"canImport,omitempty"`
+	// CanImportRest says some of it went in and videos it couldn't match
+	// are still in its folder, to try again.
+	CanImportRest bool `json:"canImportRest,omitempty"`
 	// StepDone and StepTotal say how far checking, repairing or unpacking
 	// has got, while it runs.
 	StepDone int64 `json:"stepDone,omitempty"`

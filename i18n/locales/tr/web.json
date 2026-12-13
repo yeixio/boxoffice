@@ -1789,6 +1789,7 @@
     "quarantined": "Karantinada",
     "waitingLibrary": "Kütüphaneye girmeyi bekliyor",
     "moveIn": "Kütüphaneye taşı",
+    "moveRest": "Kalanları kitaplığa taşı",
     "unpackAgain": "İndirmeden yeniden aç",
     "again": "Yeniden indir",
     "removeTitle": "İndirmeyi kaldır",

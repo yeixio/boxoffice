@@ -1694,6 +1694,7 @@
     "quarantined": "격리됨",
     "waitingLibrary": "라이브러리로 갈 차례 대기 중",
     "moveIn": "라이브러리로 옮기기",
+    "moveRest": "나머지를 라이브러리로 이동",
     "unpackAgain": "다운로드 없이 다시 압축 해제",
     "again": "다시 다운로드",
     "removeTitle": "다운로드 삭제",

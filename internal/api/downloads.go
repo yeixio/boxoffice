@@ -237,7 +237,7 @@ func (s *Server) downloads(w http.ResponseWriter, r *http.Request) error {
 	// folder's problem below says why when it doesn't answer.
 	acts, _ := s.Downloads.HistoryActions(ctx, history)
 	for i := range history {
-		history[i].CanReprocess, history[i].CanImport = acts[i].Reprocess, acts[i].Import
+		history[i].CanReprocess, history[i].CanImport, history[i].CanImportRest = acts[i].Reprocess, acts[i].Import, acts[i].ImportRest
 	}
 	live := s.Downloads.Live()
 	for i, d := range queue {
