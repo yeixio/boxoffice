@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"io"
 	"io/fs"
+	"maps"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -265,10 +266,6 @@ func (li *LibraryImporter) Import(ctx context.Context, d store.Download, dir str
 			_, n := episodeNumbers(filepath.Base(v))
 			return len(n) > 0
 		})
-		type target struct {
-			season  int
-			numbers []int
-		}
 		targets := map[string]target{}
 		for _, v := range vids {
 			if s, n := episodeNumbers(filepath.Base(v)); len(n) > 0 {
@@ -328,7 +325,35 @@ func (li *LibraryImporter) Import(ctx context.Context, d store.Download, dir str
 			if s, n := releaseEpisode(d, eps); len(n) > 0 && len(main) == 1 {
 				targets[vids[0]] = target{s, n}
 			} else {
-				for v, e := range li.matchTags(ctx, d, dir, vids, main, eps, time.Duration(t.Runtime)*time.Minute) {
+				// Packs that keep each season in a folder and name the
+				// videos by title or by their place in the season
+				// ("Season 3/05 - Title.mkv"); each episode goes to one
+				// video at most.
+				lo, hi := releaseSeasons(d.Name)
+				taken := map[store.Place]bool{}
+				for _, v := range vids {
+					if !main[v] {
+						continue
+					}
+					tg, ok := nameTarget(v, eps, lo, hi)
+					if !ok || slices.ContainsFunc(tg.numbers, func(n int) bool { return taken[store.Place{Season: tg.season, Number: n}] }) {
+						continue
+					}
+					for _, n := range tg.numbers {
+						taken[store.Place{Season: tg.season, Number: n}] = true
+					}
+					targets[v] = tg
+				}
+				// The rest by their own tags, among the episodes still
+				// free.
+				rest := map[string]bool{}
+				for v := range main {
+					if _, ok := targets[v]; !ok {
+						rest[v] = true
+					}
+				}
+				free := slices.DeleteFunc(slices.Clone(eps), func(e store.Episode) bool { return taken[store.Place{Season: e.Season, Number: e.Number}] })
+				for v, e := range li.matchTags(ctx, d, dir, vids, rest, free, time.Duration(t.Runtime)*time.Minute) {
 					targets[v] = target{e.Season, []int{e.Number}}
 				}
 				if len(targets) == 0 && len(n) > 0 {
@@ -594,30 +619,20 @@ func copyFile(src, dest string) error {
 }
 
 // matchTags reads the unnamed main videos' tags and matches them to the
-// show's episodes, in the season the release is named for when it's a
-// season pack.
+// show's episodes: each video among its own season's when its folder says
+// which ("Season 03"), and otherwise among the seasons the release is
+// named for (one, or a run of them like S01-S07).
 func (li *LibraryImporter) matchTags(ctx context.Context, d store.Download, dir string, vids []string, main map[string]bool, eps []store.Episode, runtime time.Duration) map[string]store.Episode {
 	read := li.Tags
 	if read == nil {
 		read = ffprobeTags
 	}
-	tags := map[string]VideoTags{}
-	for _, v := range vids {
-		if !main[v] {
-			continue
-		}
-		p := filepath.Join(dir, v)
-		if t, err := read(ctx, p); err == nil && (t.Title != "" || t.Description != "" || t.Episode > 0) {
-			if t.Duration == 0 {
-				t.Duration, _ = screen.Duration(p)
-			}
-			tags[v] = t
-		}
+	lo, hi := releaseSeasons(d.Name)
+	packSeason := 0
+	if lo == hi {
+		packSeason = lo
 	}
-	if len(tags) == 0 {
-		return nil
-	}
-	if len(d.EpisodeIDs) > 0 {
+	if packSeason == 0 && lo == 0 && len(d.EpisodeIDs) > 0 {
 		// Grabbed for some episodes: matched among that season's, so the
 		// others in the pack are told apart too and left be.
 		var seasons []int
@@ -626,11 +641,54 @@ func (li *LibraryImporter) matchTags(ctx context.Context, d store.Download, dir 
 				seasons = append(seasons, e.Season)
 			}
 		}
-		if len(seasons) == 1 && releaseSeason(d.Name) == 0 {
-			return matchPack(tags, eps, seasons[0], runtime)
+		if len(seasons) == 1 {
+			packSeason = seasons[0]
 		}
 	}
-	return matchPack(tags, eps, releaseSeason(d.Name), runtime)
+	groups := map[int]map[string]VideoTags{}
+	for _, v := range vids {
+		if !main[v] {
+			continue
+		}
+		p := filepath.Join(dir, v)
+		t, err := read(ctx, p)
+		if err != nil || t.Title == "" && t.Description == "" && t.Episode == 0 {
+			continue
+		}
+		if t.Duration == 0 {
+			t.Duration, _ = screen.Duration(p)
+		}
+		s := folderSeason(v)
+		if s == 0 {
+			s = packSeason
+		}
+		if groups[s] == nil {
+			groups[s] = map[string]VideoTags{}
+		}
+		groups[s][v] = t
+	}
+	if len(groups) == 0 {
+		return nil
+	}
+	// A run of seasons limits the episodes to those seasons' (and the
+	// specials packs carry along).
+	pool := slices.DeleteFunc(slices.Clone(eps), func(e store.Episode) bool {
+		return lo > 0 && e.Season != 0 && (e.Season < lo || e.Season > hi)
+	})
+	// Videos whose season is known go first; the rest are matched among
+	// the episodes still free.
+	seasons := slices.Sorted(maps.Keys(groups))
+	if seasons[0] == 0 {
+		seasons = append(seasons[1:], 0)
+	}
+	out := map[string]store.Episode{}
+	for _, s := range seasons {
+		free := slices.DeleteFunc(slices.Clone(pool), func(e store.Episode) bool {
+			return slices.ContainsFunc(slices.Collect(maps.Values(out)), func(o store.Episode) bool { return o.ID == e.ID })
+		})
+		maps.Copy(out, matchPack(groups[s], free, s, runtime))
+	}
+	return out
 }
 
 // releaseEpisode is the episode a download is for, from its release name,

@@ -86,16 +86,12 @@ var (
 
 // releaseSeason is the season a release is named for when it's a whole
 // season (Show.S05.576p.WEB-DL), or 0.
+// A run of seasons (S01-S07) is none of them.
 func releaseSeason(name string) int {
-	if _, n := episodeNumbers(name); len(n) > 0 {
-		return 0
+	if lo, hi := releaseSeasons(name); lo == hi {
+		return lo
 	}
-	m := reSeasonOnly.FindStringSubmatch(name)
-	if m == nil {
-		return 0
-	}
-	n, _ := strconv.Atoi(m[1] + m[2])
-	return n
+	return 0
 }
 
 // matchByTags works out which episode each unnamed video is from what the
@@ -129,7 +125,8 @@ func matchByTags(tags map[string]VideoTags, eps []store.Episode, season int, run
 		if s == 0 && season > 0 && n > 0 {
 			s = season
 		}
-		if n == 0 || season > 0 && s != season {
+		// An episode number with no season to go with it is no help.
+		if n == 0 || s == 0 || season > 0 && s != season {
 			continue
 		}
 		if i := slices.IndexFunc(cands, func(e store.Episode) bool { return e.Season == s && e.Number == n }); i >= 0 && !taken[cands[i].ID] {
