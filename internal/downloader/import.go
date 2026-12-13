@@ -357,15 +357,15 @@ func (li *LibraryImporter) Import(ctx context.Context, d store.Download, dir str
 					}
 				}
 				free := slices.DeleteFunc(slices.Clone(eps), func(e store.Episode) bool { return taken[store.Place{Season: e.Season, Number: e.Number}] })
-				for v, e := range li.matchTags(ctx, d, dir, vids, rest, free, time.Duration(t.Runtime)*time.Minute) {
-					targets[v] = target{e.Season, []int{e.Number}}
-				}
+				maps.Copy(targets, li.matchTags(ctx, d, dir, vids, rest, free, time.Duration(t.Runtime)*time.Minute))
 				if len(targets) == 0 && len(n) > 0 {
 					targets[vids[0]] = target{s, n}
 				}
 			}
 		}
 		var placed, left []string
+		kept := 0
+		prof, profErr := li.Store.Profile(ctx, t.ProfileID)
 		for _, v := range vids {
 			tg, ok := targets[v]
 			if !ok {
@@ -382,14 +382,25 @@ func (li *LibraryImporter) Import(ctx context.Context, d store.Download, dir str
 			if i < 0 {
 				continue
 			}
+			ep := real[i]
 			// A download for some episodes (a season pack grabbed for the
-			// ones wanted, say) leaves the others' copies alone.
+			// ones wanted, say) fills in the show's other monitored
+			// episodes only where they're missing or this copy is an
+			// upgrade the show's profile wants; copies as good or better,
+			// and episodes not monitored (taken off by Space saver, say),
+			// are left alone.
 			if len(d.EpisodeIDs) > 0 && !slices.ContainsFunc(eps, func(e store.Episode) bool {
 				return e.Season == season && slices.Contains(numbers, e.Number) && slices.Contains(d.EpisodeIDs, e.ID)
 			}) {
-				continue
+				has, have := ep.File != nil, 0
+				if has {
+					have = ep.File.Quality
+				}
+				if second || profErr != nil || !ep.Monitored || has && !prof.Wants(true, have, q) {
+					kept++
+					continue
+				}
 			}
-			ep := real[i]
 			code := fmt.Sprintf("S%02dE%02d", ep.Season, ep.Number)
 			for _, n := range numbers[1:] {
 				// The file's other episodes, when they aired in the same
@@ -423,6 +434,9 @@ func (li *LibraryImporter) Import(ctx context.Context, d store.Download, dir str
 				return "", err
 			}
 			placed = append(placed, dest)
+		}
+		if len(placed) == 0 && kept > 0 {
+			return "", fmt.Errorf("its videos are episodes it wasn't grabbed for whose copies in the library are as good or better, or that the show's quality profile doesn't take as an upgrade (%d), so nothing was moved", kept)
 		}
 		if len(placed) == 0 {
 			return "", errors.New("none of its video files, nor the release itself, are named for an episode of the show (like S01E02), and the videos' own tags don't say which episodes they are")
@@ -626,7 +640,7 @@ func copyFile(src, dest string) error {
 // show's episodes: each video among its own season's when its folder says
 // which ("Season 03"), and otherwise among the seasons the release is
 // named for (one, or a run of them like S01-S07).
-func (li *LibraryImporter) matchTags(ctx context.Context, d store.Download, dir string, vids []string, main map[string]bool, eps []store.Episode, runtime time.Duration) map[string]store.Episode {
+func (li *LibraryImporter) matchTags(ctx context.Context, d store.Download, dir string, vids []string, main map[string]bool, eps []store.Episode, runtime time.Duration) map[string]target {
 	read := li.Tags
 	if read == nil {
 		read = ffprobeTags
@@ -692,7 +706,21 @@ func (li *LibraryImporter) matchTags(ctx context.Context, d store.Download, dir 
 		})
 		maps.Copy(out, matchPack(groups[s], free, s, runtime))
 	}
-	return out
+	// A video whose title tag names a run of episodes ("(S01E01E02)
+	// Emissary") goes in as each of them.
+	targets := map[string]target{}
+	for v, e := range out {
+		tg := target{e.Season, []int{e.Number}}
+		for _, g := range groups {
+			if t, ok := g[v]; ok {
+				if s, n := toldEpisodes(t.Title, pool); s == e.Season && len(n) > 1 && n[0] == e.Number {
+					tg.numbers = n
+				}
+			}
+		}
+		targets[v] = tg
+	}
+	return targets
 }
 
 // releaseEpisode is the episode a download is for, from its release name,

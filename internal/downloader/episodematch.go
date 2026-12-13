@@ -119,7 +119,7 @@ func matchByTags(tags map[string]VideoTags, eps []store.Episode, season int, run
 	for _, v := range names {
 		t := tags[v]
 		s, n := t.Season, t.Episode
-		if ts, tn := episodeNumbers(t.Title); len(tn) > 0 {
+		if ts, tn := toldEpisodes(t.Title, eps); len(tn) > 0 {
 			s, n = ts, tn[0]
 		}
 		if s == 0 && season > 0 && n > 0 {

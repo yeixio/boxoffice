@@ -180,3 +180,89 @@ func TestImportMultiSeasonPack(t *testing.T) {
 		t.Errorf("%s missing", p)
 	}
 }
+
+func TestToldEpisodes(t *testing.T) {
+	eps := orbital()
+	for title, want := range map[string][]int{
+		// The DVD counts the pilot as two; TMDB has it as two parts.
+		"Orbital Station (S01E01E02) Arrival": {1, 2},
+		// Numbered one ahead of TMDB: the title wins.
+		"Orbital Station (S01E04) Old Debts": {3},
+		// No title, or one no episode has: the number.
+		"Orbital Station S01E04 1080p":        {4},
+		"Orbital Station (S02E02) Some Other": {2},
+	} {
+		if _, got := toldEpisodes(title, eps); !slices.Equal(got, want) {
+			t.Errorf("%s: %v, want %v", title, got, want)
+		}
+	}
+}
+
+// A whole-show pack grabbed for one season's missing episodes also fills
+// the show's other monitored episodes that are missing, and replaces
+// copies the profile wants upgraded; better copies and episodes not
+// monitored are left alone.
+func TestImportPackFillsOthers(t *testing.T) {
+	st := storetest.Open(t)
+	ctx := context.Background()
+	lib := t.TempDir()
+	profiles, _ := st.Profiles(ctx)
+	show, err := st.AddSeries(ctx, store.Series{TMDBID: 9, Title: "Orbital Station", Year: 1993, Runtime: 45, ProfileID: profiles[0].ID, RootFolder: lib, Path: filepath.Join(lib, "Orbital Station (1993)"), Monitored: true, Seasons: []store.Season{{Number: 1, Monitored: true}, {Number: 2, Monitored: true}, {Number: 3, Monitored: true}}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, e := range orbital() {
+		e.ID, e.SeriesID, e.Monitored = 0, show.ID, !(e.Season == 3 && e.Number == 2)
+		st.UpsertEpisode(ctx, e)
+	}
+	eps, _ := st.Episodes(ctx, show.ID)
+	byCode := map[string]store.Episode{}
+	var grabbed []int64
+	for _, e := range eps {
+		byCode[fmt.Sprintf("S%02dE%02d", e.Season, e.Number)] = e
+		if e.Season == 1 {
+			grabbed = append(grabbed, e.ID)
+		}
+	}
+	// S02E01 has an SDTV copy (DVD is better); S02E02 a Blu-ray one.
+	old := map[string]int{"S02E01": 1, "S02E02": 11}
+	for code, q := range old {
+		p := filepath.Join(show.Path, "Season 02", code+".mkv")
+		write(t, p, 100)
+		st.AddFile(ctx, store.File{Kind: "episode", OwnerID: byCode[code].ID, Path: p, Quality: q})
+	}
+	dl := t.TempDir()
+	tags := map[string]VideoTags{}
+	for i, title := range []string{
+		"Orbital Station (S01E01E02) Arrival", "Orbital Station (S01E03) Old Debts", "Orbital Station (S01E04) The Quiet Hour",
+		"Orbital Station (S02E01) The Homecoming", "Orbital Station (S02E02) Crossfire", "Orbital Station (S02E03) Blood Oath",
+		"Orbital Station (S03E01) The Search (1)", "Orbital Station (S03E02) The Search (2)",
+	} {
+		name := fmt.Sprintf("%02x9f3c1e.mkv", i)
+		write(t, filepath.Join(dl, name), 5000)
+		tags[name] = VideoTags{Title: title}
+	}
+	li := &LibraryImporter{Store: st, Tags: func(_ context.Context, p string) (VideoTags, error) {
+		return tags[filepath.Base(p)], nil
+	}}
+	d := store.Download{Kind: "series", TitleID: show.ID, EpisodeIDs: grabbed, Name: "Orbital Station S01-S03 (1080p AI Upscale DVD x265 10bit AC3 5.1 Group)"}
+	if _, err := li.Import(ctx, d, dl, listFiles(dl)); err != nil {
+		t.Fatal(err)
+	}
+	got, _ := st.Episodes(ctx, show.ID)
+	for _, e := range got {
+		code := fmt.Sprintf("S%02dE%02d", e.Season, e.Number)
+		if e.Season == 0 {
+			continue
+		}
+		replaced := e.File != nil && e.File.Quality == 2
+		// A file of two episodes is kept on the first.
+		want := code != "S02E02" && code != "S03E02" && code != "S01E02"
+		if replaced != want {
+			t.Errorf("%s: %+v", code, e.File)
+		}
+	}
+	if p := filepath.Join(show.Path, "Season 01", "Orbital Station (1993) - S01E01E02 - Arrival (1).mkv"); !fileExists(p) {
+		t.Errorf("%s missing", p)
+	}
+}

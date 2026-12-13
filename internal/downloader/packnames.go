@@ -228,3 +228,29 @@ func sharesWord(a, b string) bool {
 	wb := words(b)
 	return slices.ContainsFunc(words(a), func(w string) bool { return slices.Contains(wb, w) })
 }
+
+// toldEpisodes is the episode (or episodes) a video's title tag names
+// outright: "Show (S04E03) The Visitor". When the tag also gives the
+// episode's title, the title wins over the number, as a release's
+// numbering can differ from TMDB's (a double-length premiere counted as
+// two episodes on DVD and one on TMDB shifts the rest of the season), and
+// a title naming a story's every part goes in as all of them.
+func toldEpisodes(title string, eps []store.Episode) (int, []int) {
+	s, n := episodeNumbers(title)
+	if len(n) == 0 {
+		return 0, nil
+	}
+	loc := reEpisode.FindStringIndex(title)
+	rest := strings.TrimSpace(strings.TrimLeft(title[loc[1]:], " ._-)]:"))
+	if normalTitle(rest) != "" {
+		season := slices.DeleteFunc(slices.Clone(eps), func(e store.Episode) bool { return e.Season != s })
+		if hits := byTitle(rest, season); len(hits) > 0 {
+			var out []int
+			for _, h := range hits {
+				out = append(out, h.Number)
+			}
+			return s, out
+		}
+	}
+	return s, n
+}
