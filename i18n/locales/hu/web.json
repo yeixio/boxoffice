@@ -1789,6 +1789,7 @@
     "quarantined": "Karanténban",
     "waitingLibrary": "A könyvtárba kerülésre vár",
     "moveIn": "Áthelyezés a könyvtárba",
+    "moveRest": "A többi áthelyezése a könyvtárba",
     "unpackAgain": "Újbóli kicsomagolás, letöltés nélkül",
     "again": "Újbóli letöltés",
     "removeTitle": "Letöltés eltávolítása",

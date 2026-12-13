@@ -100,6 +100,9 @@ func (e *Engine) FolderProblem(ctx context.Context) error {
 // Actions is what can be done by hand with a download in the history.
 type Actions struct {
 	Reprocess, Import bool
+	// ImportRest: some of it went in, and the videos it couldn't match
+	// can be tried again.
+	ImportRest bool
 }
 
 // HistoryActions says, for each download, whether it can be checked and
@@ -115,7 +118,7 @@ func (e *Engine) HistoryActions(ctx context.Context, list []store.Download) ([]A
 	out, err := onDisk(e, ctx, "actions:"+strings.Join(ids, ","), func(context.Context) ([]Actions, error) {
 		out := make([]Actions, len(list))
 		for i, d := range list {
-			out[i] = Actions{Reprocess: e.CanReprocess(d), Import: e.CanImport(d)}
+			out[i] = Actions{Reprocess: e.CanReprocess(d), Import: e.CanImport(d), ImportRest: e.CanImportRest(d)}
 		}
 		return out, nil
 	})

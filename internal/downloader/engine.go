@@ -372,6 +372,17 @@ func (e *Engine) CanImport(d store.Download) bool {
 	return ok && hasFiles(dir)
 }
 
+// CanImportRest says some of a download went into the library and videos
+// it couldn't match are still in its folder, to be tried again (a newer
+// version may know how to match them).
+func (e *Engine) CanImportRest(d store.Download) bool {
+	if e.Importer == nil || d.Status != store.DownloadCompleted || d.Kind == "" || d.ImportedTo == "" || d.Folder == "" || !strings.Contains(d.Message, leftOverNote) {
+		return false
+	}
+	dir, ok := e.inside(d.Folder)
+	return ok && slices.ContainsFunc(listFiles(dir), isVideo)
+}
+
 // Import moves a finished download into the library now, doing nothing
 // else: no downloading, checking or unpacking. It works whether or not
 // moving downloads in by itself is turned on.
@@ -380,7 +391,7 @@ func (e *Engine) Import(ctx context.Context, id int64) error {
 	if err != nil {
 		return err
 	}
-	if !e.CanImport(d) {
+	if !e.CanImport(d) && !e.CanImportRest(d) {
 		return errors.New("there's nothing of it in the downloads folder to move into the library")
 	}
 	e.init()
@@ -414,9 +425,17 @@ func (e *Engine) Import(ctx context.Context, id int64) error {
 // importInto moves a download into the library and says what happened.
 // Failing to doesn't fail the download, which is fine where it is.
 func (e *Engine) importInto(ctx context.Context, d *store.Download, dir, lead string) string {
-	to, err := e.Importer.Import(ctx, *d, dir, listFiles(dir))
+	files := listFiles(dir)
+	to, err := e.Importer.Import(ctx, *d, dir, files)
 	var ro *ReadOnlyError
 	var left *LeftOverError
+	if before := d.ImportedTo; before != "" && err != nil && !errors.As(err, &left) {
+		// Another go at the videos a download left over, and none went
+		// in: they're still waiting, as they were.
+		e.Log.Info("download's leftover videos still couldn't go into the library", "name", d.Name, "id", d.ID, "err", err)
+		rest := &LeftOverError{To: before, Left: videos(dir, files)}
+		return lead + "Moved into the library at " + before + " before, but " + rest.Error() + ". Choose Move the rest into library to try them again, or use Files on the Downloads page to choose the episode for each."
+	}
 	switch {
 	case errors.As(err, &left):
 		// The episodes it could tell went in; the videos it couldn't stay
@@ -425,7 +444,7 @@ func (e *Engine) importInto(ctx context.Context, d *store.Download, dir, lead st
 		e.Store.SetDownloadImported(ctx, d.ID, to)
 		d.ImportedTo = to
 		e.imported(ctx, *d)
-		return lead + "Moved into the library at " + to + ", but " + left.Error() + ". Use Files on the Downloads page to choose the episode for each."
+		return lead + "Moved into the library at " + to + ", but " + left.Error() + ". Choose Move the rest into library to try them again, or use Files on the Downloads page to choose the episode for each."
 	case errors.As(err, &ro):
 		e.Log.Info("download waits to go into the library: its root folder is read-only", "name", d.Name, "id", d.ID, "root", ro.Root)
 		return lead + fmt.Sprintf("Downloaded, and waiting to go into the library: %s is read-only for Box Office for now. Nothing was moved; it's in the downloads folder until you choose Move into library.", ro.Root)

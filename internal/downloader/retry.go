@@ -20,7 +20,8 @@ var importFailures = []string{"Downloaded, but it couldn't go into the library y
 // before: a newer version may know how (matching videos named with
 // hashes by their tags, say). Only those it tried before are retried, and
 // only while moving downloads in by itself is on; one that still can't go
-// in keeps waiting for Move into library, as before.
+// in keeps waiting for Move into library, as before. So are the videos
+// a download left in its folder when only some could be matched.
 func (e *Engine) RetryImports(ctx context.Context, version string) (int, error) {
 	if e.Importer == nil || version == "" {
 		return 0, nil
@@ -42,7 +43,9 @@ func (e *Engine) RetryImports(ctx context.Context, version string) (int, error) 
 			if ctx.Err() != nil {
 				return n, ctx.Err()
 			}
-			if !e.CanImport(d) || !triedImport(d.Message) || !e.claimImport(d.ID) {
+			// Videos left over from a pack that went in partly are tried
+			// again too.
+			if !(e.CanImport(d) && triedImport(d.Message) || e.CanImportRest(d)) || !e.claimImport(d.ID) {
 				continue
 			}
 			if err := e.Store.SetDownloadStatus(ctx, d.ID, store.DownloadImporting, ""); err != nil {
@@ -56,7 +59,9 @@ func (e *Engine) RetryImports(ctx context.Context, version string) (int, error) 
 				return n, err
 			}
 			e.dropOrphan(ctx, d.ID)
-			if d.ImportedTo != "" {
+			// Counted when something went in (not when the videos left
+			// over from before still couldn't).
+			if d.ImportedTo != "" && !strings.Contains(msg, " before, but ") {
 				n++
 			}
 		}

@@ -1884,6 +1884,7 @@
     "quarantined": "Em quarentena",
     "waitingLibrary": "Aguardando para ir para a biblioteca",
     "moveIn": "Mover para a biblioteca",
+    "moveRest": "Mover o restante para a biblioteca",
     "unpackAgain": "Descompactar de novo, sem baixar",
     "again": "Baixar de novo",
     "removeTitle": "Remover download",

@@ -1001,13 +1001,14 @@ function HistoryItem({ d, pick }: { d: Download; pick?: Pick }) {
             {t("dl.checkImport")}
           </Link>
         )}
-        {waiting && !pick && (
+        {(waiting || (ok && d.canImportRest)) && !pick && (
           <Button
             className="mt-2 px-2.5 py-1 text-xs"
             busy={act.isPending && act.variables?.what === "import"}
             onClick={() => act.mutate({ id: d.id, what: "import" })}
           >
-            <FolderInput className="size-3.5" aria-hidden /> {t("dl.moveIn")}
+            <FolderInput className="size-3.5" aria-hidden />{" "}
+            {t(waiting ? "dl.moveIn" : "dl.moveRest")}
           </Button>
         )}
         {d.canReprocess && !pick && (

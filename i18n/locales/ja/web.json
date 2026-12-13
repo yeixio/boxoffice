@@ -1694,6 +1694,7 @@
     "quarantined": "隔離済み",
     "waitingLibrary": "ライブラリへの移動待ち",
     "moveIn": "ライブラリに移動",
+    "moveRest": "残りをライブラリに移動",
     "unpackAgain": "ダウンロードせずにもう一度展開",
     "again": "もう一度ダウンロード",
     "removeTitle": "ダウンロードを削除",
