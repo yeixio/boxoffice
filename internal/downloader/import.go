@@ -384,11 +384,11 @@ func (li *LibraryImporter) Import(ctx context.Context, d store.Download, dir str
 			}
 			ep := real[i]
 			// A download for some episodes (a season pack grabbed for the
-			// ones wanted, say) fills in the show's other monitored
-			// episodes only where they're missing or this copy is an
-			// upgrade the show's profile wants; copies as good or better,
-			// and episodes not monitored (taken off by Space saver, say),
-			// are left alone.
+			// ones wanted, say) fills in the show's other episodes too:
+			// monitored ones that are missing, and any whose copy the
+			// show's profile wants upgraded to this one. Copies as good
+			// or better, and missing episodes not monitored (taken off by
+			// Space saver, say), are left alone.
 			if len(d.EpisodeIDs) > 0 && !slices.ContainsFunc(eps, func(e store.Episode) bool {
 				return e.Season == season && slices.Contains(numbers, e.Number) && slices.Contains(d.EpisodeIDs, e.ID)
 			}) {
@@ -396,7 +396,7 @@ func (li *LibraryImporter) Import(ctx context.Context, d store.Download, dir str
 				if has {
 					have = ep.File.Quality
 				}
-				if second || profErr != nil || !ep.Monitored || has && !prof.Wants(true, have, q) {
+				if second || profErr != nil || !has && !ep.Monitored || has && !prof.Wants(true, have, q) {
 					kept++
 					continue
 				}

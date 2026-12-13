@@ -200,8 +200,8 @@ func TestToldEpisodes(t *testing.T) {
 
 // A whole-show pack grabbed for one season's missing episodes also fills
 // the show's other monitored episodes that are missing, and replaces
-// copies the profile wants upgraded; better copies and episodes not
-// monitored are left alone.
+// copies the profile wants upgraded, monitored or not; better copies and
+// missing episodes not monitored are left alone.
 func TestImportPackFillsOthers(t *testing.T) {
 	st := storetest.Open(t)
 	ctx := context.Background()
@@ -212,7 +212,7 @@ func TestImportPackFillsOthers(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, e := range orbital() {
-		e.ID, e.SeriesID, e.Monitored = 0, show.ID, !(e.Season == 3 && e.Number == 2)
+		e.ID, e.SeriesID, e.Monitored = 0, show.ID, !(e.Season == 3 && e.Number == 2 || e.Season == 2 && e.Number == 3)
 		st.UpsertEpisode(ctx, e)
 	}
 	eps, _ := st.Episodes(ctx, show.ID)
@@ -224,8 +224,9 @@ func TestImportPackFillsOthers(t *testing.T) {
 			grabbed = append(grabbed, e.ID)
 		}
 	}
-	// S02E01 has an SDTV copy (DVD is better); S02E02 a Blu-ray one.
-	old := map[string]int{"S02E01": 1, "S02E02": 11}
+	// S02E01 has an SDTV copy, as does S02E03, which isn't monitored:
+	// both are upgraded. S02E02 has a Blu-ray one, which is better.
+	old := map[string]int{"S02E01": 1, "S02E02": 11, "S02E03": 1}
 	for code, q := range old {
 		p := filepath.Join(show.Path, "Season 02", code+".mkv")
 		write(t, p, 100)
@@ -255,7 +256,8 @@ func TestImportPackFillsOthers(t *testing.T) {
 		if e.Season == 0 {
 			continue
 		}
-		replaced := e.File != nil && e.File.Quality == 2
+		// The upscale counts as a WEBRip 1080p.
+		replaced := e.File != nil && e.File.Quality == 9
 		// A file of two episodes is kept on the first.
 		want := code != "S02E02" && code != "S03E02" && code != "S01E02"
 		if replaced != want {

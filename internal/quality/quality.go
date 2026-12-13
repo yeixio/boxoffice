@@ -170,6 +170,9 @@ var (
 	reWeb    = regexp.MustCompile(`(?i)\bweb(-?dl)?\b|\b(amzn|nf|dsnp|hmax|atvp|hulu)\b`)
 	reHDTV   = regexp.MustCompile(`(?i)\b(hdtv|pdtv|sdtv|tvrip)\b`)
 	reDVD    = regexp.MustCompile(`(?i)\b(dvd(rip|r|5|9)?)\b`)
+	// Upscaled releases ("1080p AI Upscale DVD") are made bigger than their
+	// source by software, and named for both sizes.
+	reUpscale = regexp.MustCompile(`(?i)\b(ai[ -]?)?up-?scaled?\b`)
 )
 
 // Parse guesses a release's or file's quality from its name.
@@ -193,7 +196,14 @@ func Parse(name string) Quality {
 		res = 1080
 	}
 	if source == "dvd" {
-		return dvd
+		// An upscale of a DVD to 720p or more counts as a WEBRip of that
+		// size: re-encoded from another copy, but bigger and sharper than
+		// the disc, so it's an upgrade over a DVD or a TV copy.
+		if r := resolutionOf(name); r >= 720 && reUpscale.MatchString(name) {
+			source, res = "webrip", r
+		} else {
+			return dvd
+		}
 	}
 	for _, q := range All {
 		if q.Source == source && q.Resolution == res {
