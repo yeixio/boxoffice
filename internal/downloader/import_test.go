@@ -409,7 +409,7 @@ func TestImportEpisodeOrder(t *testing.T) {
 	}
 	for season := 1; season <= 2; season++ {
 		for n := 1; n <= 3; n++ {
-			st.UpsertEpisode(ctx, store.Episode{SeriesID: show.ID, Season: season, Number: n, Title: fmt.Sprintf("Ep %d-%d", season, n), Monitored: true})
+			st.UpsertEpisode(ctx, store.Episode{SeriesID: show.ID, Season: season, Number: n, Title: fmt.Sprintf("Ep %d-%d", season, n), Monitored: season == 2})
 		}
 	}
 	// The discs hold the six episodes as one season.
@@ -432,7 +432,8 @@ func TestImportEpisodeOrder(t *testing.T) {
 	dl := t.TempDir()
 	os.WriteFile(filepath.Join(dl, "Frieren.S01E04.1080p.BluRay-GRP.mkv"), make([]byte, 4000), 0o644)
 	os.WriteFile(filepath.Join(dl, "Frieren.S01E05E06.1080p.BluRay-GRP.mkv"), make([]byte, 5000), 0o644)
-	// Not one it was grabbed for: the first season's copy is left be.
+	// Not one it was grabbed for, nor monitored: the first season's copy
+	// is left be.
 	os.WriteFile(filepath.Join(dl, "Frieren.S01E02.1080p.BluRay-GRP.mkv"), make([]byte, 2000), 0o644)
 	li := &LibraryImporter{Store: st}
 	if _, err = li.Import(ctx, store.Download{Name: "Frieren.S01.1080p.BluRay-GRP", Kind: "series", TitleID: show.ID, EpisodeIDs: ids}, dl, listFiles(dl)); err != nil {
