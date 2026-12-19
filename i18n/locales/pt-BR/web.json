@@ -1340,7 +1340,14 @@
       "changes": "Novidades",
       "licence": "Licença"
     },
-    "elsewhereSite": "Quem pode pedir títulos, como os pedidos são aprovados e a aparência do site de pedidos."
+    "elsewhereSite": "Quem pode pedir títulos, como os pedidos são aprovados e a aparência do site de pedidos.",
+    "omdbTitle": "IMDb, Rotten Tomatoes e Metacritic",
+    "omdbIntro": "Com uma chave gratuita do OMDb, cada filme e série mostra a nota do IMDb, o Tomatômetro do Rotten Tomatoes e o Metascore. Uma chave gratuita permite 1.000 consultas por dia, e cada título é consultado no máximo uma vez por dia.",
+    "omdbStep1": "Peça uma chave gratuita em <link>omdbapi.com</link>: escolha FREE e informe seu e-mail.",
+    "omdbStep2": "Abra o link no e-mail que o OMDb enviar para ativar a chave.",
+    "omdbStep3": "Cole aqui a chave desse e-mail e salve.",
+    "omdbKey": "Chave da API do OMDb",
+    "omdbRemove": "Remover chave"
   },
   "mediaTypes": {
     "music": {
@@ -3279,5 +3286,16 @@
       "skipped": "Pulada",
       "expired": "Expirada"
     }
+  },
+  "scores": {
+    "title": "Notas",
+    "imdb": "Nota dos usuários do IMDb",
+    "imdbVotes": "Nota dos usuários do IMDb, de {{votes}} votos",
+    "rottenTomatoes": "no Rotten Tomatoes",
+    "tomatometer": "Tomatômetro do Rotten Tomatoes: a parcela de críticas positivas",
+    "metascore": "Metascore do Metacritic: críticas ponderadas, de 100",
+    "tmdb": "Nota dos usuários do TMDB",
+    "needsKey": "<link>Adicione uma chave gratuita do OMDb</link> para ver aqui as notas do IMDb, Rotten Tomatoes e Metacritic.",
+    "problem": "Não foi possível obter agora as notas do IMDb, Rotten Tomatoes e Metacritic. Haverá nova tentativa mais tarde."
   }
 }

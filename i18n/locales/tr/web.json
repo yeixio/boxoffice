@@ -1263,7 +1263,14 @@
       "changes": "Neler değişti",
       "licence": "Lisans"
     },
-    "elsewhereSite": "Kimlerin başlık isteyebileceği, isteklerin nasıl onaylandığı ve istek sitesinin görünümü."
+    "elsewhereSite": "Kimlerin başlık isteyebileceği, isteklerin nasıl onaylandığı ve istek sitesinin görünümü.",
+    "omdbTitle": "IMDb, Rotten Tomatoes ve Metacritic",
+    "omdbIntro": "Ücretsiz bir OMDb anahtarıyla her film ve dizi IMDb puanını, Rotten Tomatoes Tomatometer'ını ve Metascore'unu gösterir. Ücretsiz anahtar günde 1.000 sorguya izin verir ve her yapım günde en fazla bir kez sorgulanır.",
+    "omdbStep1": "<link>omdbapi.com</link> adresinden ücretsiz anahtar isteyin: FREE'yi seçip e-postanızı girin.",
+    "omdbStep2": "Anahtarı açmak için OMDb'nin gönderdiği e-postadaki bağlantıyı açın.",
+    "omdbStep3": "O e-postadaki anahtarı buraya yapıştırıp kaydedin.",
+    "omdbKey": "OMDb API anahtarı",
+    "omdbRemove": "Anahtarı kaldır"
   },
   "mediaTypes": {
     "music": {
@@ -3156,5 +3163,16 @@
       "skipped": "Atlandı",
       "expired": "Süresi doldu"
     }
+  },
+  "scores": {
+    "title": "Puanlar",
+    "imdb": "IMDb kullanıcılarının puanı",
+    "imdbVotes": "IMDb kullanıcılarının puanı, {{votes}} oydan",
+    "rottenTomatoes": "Rotten Tomatoes'ta",
+    "tomatometer": "Rotten Tomatoes Tomatometer: olumlu eleştirilerin payı",
+    "metascore": "Metacritic Metascore: ağırlıklı eleştiriler, 100 üzerinden",
+    "tmdb": "TMDB kullanıcılarının puanı",
+    "needsKey": "IMDb, Rotten Tomatoes ve Metacritic puanlarını burada görmek için <link>ücretsiz bir OMDb anahtarı ekleyin</link>.",
+    "problem": "IMDb, Rotten Tomatoes ve Metacritic puanları şu an alınamadı. Daha sonra yeniden denenecek."
   }
 }

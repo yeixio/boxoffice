@@ -1417,7 +1417,14 @@
       "changes": "Co nowego",
       "licence": "Licencja"
     },
-    "elsewhereSite": "Kto może prosić o tytuły, jak zatwierdzane są prośby i jak wygląda strona próśb."
+    "elsewhereSite": "Kto może prosić o tytuły, jak zatwierdzane są prośby i jak wygląda strona próśb.",
+    "omdbTitle": "IMDb, Rotten Tomatoes i Metacritic",
+    "omdbIntro": "Z darmowym kluczem OMDb każdy film i serial pokazuje ocenę IMDb, Tomatometr Rotten Tomatoes i Metascore. Darmowy klucz pozwala na 1000 zapytań dziennie, a każdy tytuł jest sprawdzany najwyżej raz dziennie.",
+    "omdbStep1": "Poproś o darmowy klucz na <link>omdbapi.com</link>: wybierz FREE i podaj swój e-mail.",
+    "omdbStep2": "Otwórz link z e-maila od OMDb, aby włączyć klucz.",
+    "omdbStep3": "Wklej tu klucz z tego e-maila i zapisz.",
+    "omdbKey": "Klucz API OMDb",
+    "omdbRemove": "Usuń klucz"
   },
   "mediaTypes": {
     "music": {
@@ -3402,5 +3409,16 @@
       "skipped": "Pominięte",
       "expired": "Wygasło"
     }
+  },
+  "scores": {
+    "title": "Oceny",
+    "imdb": "Ocena użytkowników IMDb",
+    "imdbVotes": "Ocena użytkowników IMDb z {{votes}} głosów",
+    "rottenTomatoes": "w Rotten Tomatoes",
+    "tomatometer": "Tomatometr Rotten Tomatoes: odsetek pozytywnych recenzji krytyków",
+    "metascore": "Metascore Metacritic: ważone recenzje, na 100",
+    "tmdb": "Ocena użytkowników TMDB",
+    "needsKey": "<link>Dodaj darmowy klucz OMDb</link>, aby widzieć tu oceny IMDb, Rotten Tomatoes i Metacritic.",
+    "problem": "Nie udało się teraz pobrać ocen IMDb, Rotten Tomatoes i Metacritic. Spróbujemy ponownie później."
   }
 }

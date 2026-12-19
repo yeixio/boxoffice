@@ -1186,7 +1186,14 @@
       "changes": "Apa yang berubah",
       "licence": "Lesen"
     },
-    "elsewhereSite": "Siapa boleh meminta tajuk, cara permintaan diluluskan dan rupa laman permintaan."
+    "elsewhereSite": "Siapa boleh meminta tajuk, cara permintaan diluluskan dan rupa laman permintaan.",
+    "omdbTitle": "IMDb, Rotten Tomatoes dan Metacritic",
+    "omdbIntro": "Dengan kunci OMDb percuma, setiap filem dan rancangan menunjukkan penarafan IMDb, Tomatometer Rotten Tomatoes dan Metascore. Kunci percuma membenarkan 1,000 carian sehari, dan setiap tajuk dicari paling banyak sekali sehari.",
+    "omdbStep1": "Minta kunci percuma di <link>omdbapi.com</link>: pilih FREE dan masukkan e-mel anda.",
+    "omdbStep2": "Buka pautan dalam e-mel daripada OMDb untuk menghidupkan kunci.",
+    "omdbStep3": "Tampal kunci daripada e-mel itu di sini, kemudian simpan.",
+    "omdbKey": "Kunci API OMDb",
+    "omdbRemove": "Buang kunci"
   },
   "mediaTypes": {
     "music": {
@@ -3033,5 +3040,16 @@
       "skipped": "Dilangkau",
       "expired": "Tamat tempoh"
     }
+  },
+  "scores": {
+    "title": "Skor",
+    "imdb": "Penarafan pengguna IMDb",
+    "imdbVotes": "Penarafan pengguna IMDb, daripada {{votes}} undian",
+    "rottenTomatoes": "di Rotten Tomatoes",
+    "tomatometer": "Tomatometer Rotten Tomatoes: bahagian ulasan pengkritik yang positif",
+    "metascore": "Metascore Metacritic: ulasan pengkritik berwajaran, daripada 100",
+    "tmdb": "Penarafan pengguna TMDB",
+    "needsKey": "<link>Tambah kunci OMDb percuma</link> untuk melihat skor IMDb, Rotten Tomatoes dan Metacritic di sini.",
+    "problem": "Skor IMDb, Rotten Tomatoes dan Metacritic tidak dapat diambil sekarang. Ia akan dicuba lagi kemudian."
   }
 }

@@ -1263,7 +1263,14 @@
       "changes": "Újdonságok",
       "licence": "Licenc"
     },
-    "elsewhereSite": "Ki kérhet címeket, hogyan hagyják jóvá a kéréseket, és hogyan néz ki a kérési oldal."
+    "elsewhereSite": "Ki kérhet címeket, hogyan hagyják jóvá a kéréseket, és hogyan néz ki a kérési oldal.",
+    "omdbTitle": "IMDb, Rotten Tomatoes és Metacritic",
+    "omdbIntro": "Ingyenes OMDb-kulccsal minden film és sorozat mutatja az IMDb-értékelését, a Rotten Tomatoes Tomatometert és a Metascore-t. Az ingyenes kulcs napi 1000 lekérést enged, és minden cím legfeljebb naponta egyszer kerül lekérésre.",
+    "omdbStep1": "Kérj ingyenes kulcsot az <link>omdbapi.com</link> oldalon: válaszd a FREE lehetőséget, és add meg az e-mail-címed.",
+    "omdbStep2": "A kulcs bekapcsolásához nyisd meg az OMDb e-mailjében lévő linket.",
+    "omdbStep3": "Illeszd be ide az e-mailben kapott kulcsot, és mentsd.",
+    "omdbKey": "OMDb API-kulcs",
+    "omdbRemove": "Kulcs eltávolítása"
   },
   "mediaTypes": {
     "music": {
@@ -3156,5 +3163,16 @@
       "skipped": "Kihagyva",
       "expired": "Lejárt"
     }
+  },
+  "scores": {
+    "title": "Értékelések",
+    "imdb": "Az IMDb felhasználóinak értékelése",
+    "imdbVotes": "Az IMDb felhasználóinak értékelése, {{votes}} szavazatból",
+    "rottenTomatoes": "a Rotten Tomatoeson",
+    "tomatometer": "Rotten Tomatoes Tomatometer: a pozitív kritikák aránya",
+    "metascore": "Metacritic Metascore: súlyozott kritikák, 100-ból",
+    "tmdb": "A TMDB felhasználóinak értékelése",
+    "needsKey": "<link>Adj meg egy ingyenes OMDb-kulcsot</link>, hogy itt lásd az IMDb, a Rotten Tomatoes és a Metacritic értékeléseit.",
+    "problem": "Az IMDb, Rotten Tomatoes és Metacritic értékeléseit most nem sikerült lekérni. Később újra próbálkozunk."
   }
 }

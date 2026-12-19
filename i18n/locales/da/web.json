@@ -1263,7 +1263,14 @@
       "changes": "Hvad er nyt",
       "licence": "Licens"
     },
-    "elsewhereSite": "Hvem der kan bede om titler, hvordan anmodninger godkendes, og hvordan anmodningssiden ser ud."
+    "elsewhereSite": "Hvem der kan bede om titler, hvordan anmodninger godkendes, og hvordan anmodningssiden ser ud.",
+    "omdbTitle": "IMDb, Rotten Tomatoes og Metacritic",
+    "omdbIntro": "Med en gratis OMDb-nøgle viser hver film og serie sin IMDb-bedømmelse, Rotten Tomatoes Tomatometer og Metascore. En gratis nøgle giver 1.000 opslag om dagen, og hver titel slås op højst én gang om dagen.",
+    "omdbStep1": "Bed om en gratis nøgle på <link>omdbapi.com</link>: vælg FREE, og indtast din e-mail.",
+    "omdbStep2": "Åbn linket i mailen fra OMDb for at slå nøglen til.",
+    "omdbStep3": "Indsæt nøglen fra mailen her, og gem.",
+    "omdbKey": "OMDb API-nøgle",
+    "omdbRemove": "Fjern nøgle"
   },
   "mediaTypes": {
     "music": {
@@ -3156,5 +3163,16 @@
       "skipped": "Sprunget over",
       "expired": "Udløbet"
     }
+  },
+  "scores": {
+    "title": "Bedømmelser",
+    "imdb": "IMDb-brugernes bedømmelse",
+    "imdbVotes": "IMDb-brugernes bedømmelse, fra {{votes}} stemmer",
+    "rottenTomatoes": "på Rotten Tomatoes",
+    "tomatometer": "Rotten Tomatoes Tomatometer: andelen af positive anmeldelser",
+    "metascore": "Metacritic Metascore: vægtede anmeldelser, ud af 100",
+    "tmdb": "TMDB-brugernes bedømmelse",
+    "needsKey": "<link>Tilføj en gratis OMDb-nøgle</link> for at se bedømmelser fra IMDb, Rotten Tomatoes og Metacritic her.",
+    "problem": "Bedømmelser fra IMDb, Rotten Tomatoes og Metacritic kunne ikke hentes lige nu. Der prøves igen senere."
   }
 }

@@ -1340,7 +1340,14 @@
       "changes": "Ce s-a schimbat",
       "licence": "Licență"
     },
-    "elsewhereSite": "Cine poate cere titluri, cum sunt aprobate cererile și cum arată site-ul de cereri."
+    "elsewhereSite": "Cine poate cere titluri, cum sunt aprobate cererile și cum arată site-ul de cereri.",
+    "omdbTitle": "IMDb, Rotten Tomatoes și Metacritic",
+    "omdbIntro": "Cu o cheie OMDb gratuită, fiecare film și serial își arată nota IMDb, Tomatometrul Rotten Tomatoes și Metascore. O cheie gratuită permite 1.000 de căutări pe zi, iar fiecare titlu e căutat cel mult o dată pe zi.",
+    "omdbStep1": "Cere o cheie gratuită pe <link>omdbapi.com</link>: alege FREE și introdu-ți e-mailul.",
+    "omdbStep2": "Deschide linkul din e-mailul trimis de OMDb ca să activezi cheia.",
+    "omdbStep3": "Lipește aici cheia din acel e-mail și salvează.",
+    "omdbKey": "Cheie API OMDb",
+    "omdbRemove": "Elimină cheia"
   },
   "mediaTypes": {
     "music": {
@@ -3279,5 +3286,16 @@
       "skipped": "Sărită",
       "expired": "Expirată"
     }
+  },
+  "scores": {
+    "title": "Note",
+    "imdb": "Nota utilizatorilor IMDb",
+    "imdbVotes": "Nota utilizatorilor IMDb, din {{votes}} voturi",
+    "rottenTomatoes": "pe Rotten Tomatoes",
+    "tomatometer": "Tomatometrul Rotten Tomatoes: proporția recenziilor pozitive",
+    "metascore": "Metascore Metacritic: recenzii ponderate, din 100",
+    "tmdb": "Nota utilizatorilor TMDB",
+    "needsKey": "<link>Adaugă o cheie OMDb gratuită</link> ca să vezi aici notele IMDb, Rotten Tomatoes și Metacritic.",
+    "problem": "Notele IMDb, Rotten Tomatoes și Metacritic nu au putut fi obținute acum. Se va încerca din nou mai târziu."
   }
 }

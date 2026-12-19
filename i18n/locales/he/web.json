@@ -1340,7 +1340,14 @@
       "changes": "מה השתנה",
       "licence": "רישיון"
     },
-    "elsewhereSite": "מי יכול לבקש כותרים, איך בקשות מאושרות ואיך נראה אתר הבקשות."
+    "elsewhereSite": "מי יכול לבקש כותרים, איך בקשות מאושרות ואיך נראה אתר הבקשות.",
+    "omdbTitle": "IMDb, ‏Rotten Tomatoes ו-Metacritic",
+    "omdbIntro": "עם מפתח OMDb חינמי, כל סרט וסדרה מציגים את דירוג IMDb, את ה-Tomatometer של Rotten Tomatoes ואת ה-Metascore. מפתח חינמי מאפשר 1,000 חיפושים ביום, וכל כותר נבדק לכל היותר פעם ביום.",
+    "omdbStep1": "בקשו מפתח חינמי ב-<link>omdbapi.com</link>: בחרו FREE והזינו את האימייל שלכם.",
+    "omdbStep2": "פתחו את הקישור במייל מ-OMDb כדי להפעיל את המפתח.",
+    "omdbStep3": "הדביקו כאן את המפתח מאותו מייל ושמרו.",
+    "omdbKey": "מפתח API של OMDb",
+    "omdbRemove": "הסרת המפתח"
   },
   "mediaTypes": {
     "music": {
@@ -3279,5 +3286,16 @@
       "skipped": "דולג",
       "expired": "פג תוקף"
     }
+  },
+  "scores": {
+    "title": "ציונים",
+    "imdb": "דירוג משתמשי IMDb",
+    "imdbVotes": "דירוג משתמשי IMDb, מתוך {{votes}} קולות",
+    "rottenTomatoes": "ב-Rotten Tomatoes",
+    "tomatometer": "Tomatometer של Rotten Tomatoes: חלק הביקורות החיוביות",
+    "metascore": "Metascore של Metacritic: ביקורות משוקללות, מתוך 100",
+    "tmdb": "דירוג משתמשי TMDB",
+    "needsKey": "<link>הוסיפו מפתח OMDb חינמי</link> כדי לראות כאן ציונים של IMDb, ‏Rotten Tomatoes ו-Metacritic.",
+    "problem": "לא ניתן היה להביא כרגע ציונים של IMDb, ‏Rotten Tomatoes ו-Metacritic. ננסה שוב מאוחר יותר."
   }
 }

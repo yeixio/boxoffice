@@ -1186,7 +1186,14 @@
       "changes": "変更点",
       "licence": "ライセンス"
     },
-    "elsewhereSite": "タイトルをリクエストできる人、リクエストの承認方法、リクエストサイトの見た目。"
+    "elsewhereSite": "タイトルをリクエストできる人、リクエストの承認方法、リクエストサイトの見た目。",
+    "omdbTitle": "IMDb、Rotten Tomatoes、Metacritic",
+    "omdbIntro": "無料の OMDb キーがあれば、すべての映画と番組に IMDb 評価、Rotten Tomatoes のトマトメーター、メタスコアが表示されます。無料キーは 1 日 1,000 回まで検索でき、各タイトルは 1 日に 1 回までしか検索しません。",
+    "omdbStep1": "<link>omdbapi.com</link> で無料キーを申し込みます：FREE を選び、メールアドレスを入力します。",
+    "omdbStep2": "OMDb から届くメールのリンクを開いて、キーを有効にします。",
+    "omdbStep3": "そのメールのキーをここに貼り付けて保存します。",
+    "omdbKey": "OMDb API キー",
+    "omdbRemove": "キーを削除"
   },
   "mediaTypes": {
     "music": {
@@ -3033,5 +3040,16 @@
       "skipped": "スキップ",
       "expired": "期限切れ"
     }
+  },
+  "scores": {
+    "title": "スコア",
+    "imdb": "IMDb ユーザー評価",
+    "imdbVotes": "IMDb ユーザー評価（{{votes}} 票）",
+    "rottenTomatoes": "Rotten Tomatoes",
+    "tomatometer": "Rotten Tomatoes のトマトメーター：批評家の好意的なレビューの割合",
+    "metascore": "Metacritic のメタスコア：批評家レビューの加重平均（100 点満点）",
+    "tmdb": "TMDB ユーザー評価",
+    "needsKey": "<link>無料の OMDb キーを追加</link>すると、ここに IMDb、Rotten Tomatoes、Metacritic のスコアが表示されます。",
+    "problem": "IMDb、Rotten Tomatoes、Metacritic のスコアを今は取得できませんでした。あとでもう一度試します。"
   }
 }

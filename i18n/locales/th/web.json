@@ -1186,7 +1186,14 @@
       "changes": "มีอะไรเปลี่ยน",
       "licence": "สัญญาอนุญาต"
     },
-    "elsewhereSite": "ใครขอเรื่องได้ คำขออนุมัติอย่างไร และหน้าตาของเว็บคำขอ"
+    "elsewhereSite": "ใครขอเรื่องได้ คำขออนุมัติอย่างไร และหน้าตาของเว็บคำขอ",
+    "omdbTitle": "IMDb, Rotten Tomatoes และ Metacritic",
+    "omdbIntro": "เมื่อมีคีย์ OMDb ฟรี ภาพยนตร์และซีรีส์ทุกเรื่องจะแสดงคะแนน IMDb, Tomatometer ของ Rotten Tomatoes และ Metascore คีย์ฟรีค้นได้ 1,000 ครั้งต่อวัน และแต่ละเรื่องจะถูกค้นอย่างมากวันละครั้ง",
+    "omdbStep1": "ขอคีย์ฟรีที่ <link>omdbapi.com</link>: เลือก FREE แล้วกรอกอีเมลของคุณ",
+    "omdbStep2": "เปิดลิงก์ในอีเมลที่ OMDb ส่งมาเพื่อเปิดใช้คีย์",
+    "omdbStep3": "วางคีย์จากอีเมลนั้นที่นี่ แล้วบันทึก",
+    "omdbKey": "คีย์ API ของ OMDb",
+    "omdbRemove": "ลบคีย์"
   },
   "mediaTypes": {
     "music": {
@@ -3033,5 +3040,16 @@
       "skipped": "ข้ามแล้ว",
       "expired": "หมดอายุ"
     }
+  },
+  "scores": {
+    "title": "คะแนน",
+    "imdb": "คะแนนจากผู้ใช้ IMDb",
+    "imdbVotes": "คะแนนจากผู้ใช้ IMDb จาก {{votes}} เสียง",
+    "rottenTomatoes": "บน Rotten Tomatoes",
+    "tomatometer": "Tomatometer ของ Rotten Tomatoes: สัดส่วนบทวิจารณ์ที่เป็นบวก",
+    "metascore": "Metascore ของ Metacritic: บทวิจารณ์แบบถ่วงน้ำหนัก เต็ม 100",
+    "tmdb": "คะแนนจากผู้ใช้ TMDB",
+    "needsKey": "<link>เพิ่มคีย์ OMDb ฟรี</link> เพื่อดูคะแนนจาก IMDb, Rotten Tomatoes และ Metacritic ที่นี่",
+    "problem": "ยังดึงคะแนนจาก IMDb, Rotten Tomatoes และ Metacritic ไม่ได้ในตอนนี้ จะลองใหม่ภายหลัง"
   }
 }

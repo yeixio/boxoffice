@@ -1417,7 +1417,14 @@
       "changes": "Что нового",
       "licence": "Лицензия"
     },
-    "elsewhereSite": "Кто может запрашивать тайтлы, как одобряются запросы и как выглядит сайт запросов."
+    "elsewhereSite": "Кто может запрашивать тайтлы, как одобряются запросы и как выглядит сайт запросов.",
+    "omdbTitle": "IMDb, Rotten Tomatoes и Metacritic",
+    "omdbIntro": "С бесплатным ключом OMDb у каждого фильма и сериала видны оценка IMDb, Томатометр Rotten Tomatoes и Metascore. Бесплатный ключ даёт 1000 запросов в день, а каждое название запрашивается не чаще раза в день.",
+    "omdbStep1": "Запросите бесплатный ключ на <link>omdbapi.com</link>: выберите FREE и укажите свою почту.",
+    "omdbStep2": "Откройте ссылку из письма OMDb, чтобы включить ключ.",
+    "omdbStep3": "Вставьте сюда ключ из этого письма и сохраните.",
+    "omdbKey": "Ключ API OMDb",
+    "omdbRemove": "Удалить ключ"
   },
   "mediaTypes": {
     "music": {
@@ -3402,5 +3409,16 @@
       "skipped": "Пропущено",
       "expired": "Истекла"
     }
+  },
+  "scores": {
+    "title": "Оценки",
+    "imdb": "Оценка пользователей IMDb",
+    "imdbVotes": "Оценка пользователей IMDb, {{votes}} голосов",
+    "rottenTomatoes": "на Rotten Tomatoes",
+    "tomatometer": "Томатометр Rotten Tomatoes: доля положительных рецензий критиков",
+    "metascore": "Metascore Metacritic: взвешенные рецензии, из 100",
+    "tmdb": "Оценка пользователей TMDB",
+    "needsKey": "<link>Добавьте бесплатный ключ OMDb</link>, чтобы видеть здесь оценки IMDb, Rotten Tomatoes и Metacritic.",
+    "problem": "Сейчас не удалось получить оценки IMDb, Rotten Tomatoes и Metacritic. Попробуем позже."
   }
 }

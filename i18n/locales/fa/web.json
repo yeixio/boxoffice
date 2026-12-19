@@ -1263,7 +1263,14 @@
       "changes": "تغییرات",
       "licence": "مجوز"
     },
-    "elsewhereSite": "چه کسی می‌تواند عنوان درخواست کند، درخواست‌ها چگونه تأیید می‌شوند و ظاهر سایت درخواست."
+    "elsewhereSite": "چه کسی می‌تواند عنوان درخواست کند، درخواست‌ها چگونه تأیید می‌شوند و ظاهر سایت درخواست.",
+    "omdbTitle": "IMDb، Rotten Tomatoes و Metacritic",
+    "omdbIntro": "با یک کلید رایگان OMDb، هر فیلم و سریال امتیاز IMDb، ‏Tomatometer سایت Rotten Tomatoes و Metascore خود را نشان می‌دهد. کلید رایگان روزانه ۱۰۰۰ جست‌وجو اجازه می‌دهد و هر عنوان حداکثر روزی یک بار جست‌وجو می‌شود.",
+    "omdbStep1": "از <link>omdbapi.com</link> یک کلید رایگان بخواهید: FREE را انتخاب کنید و ایمیلتان را وارد کنید.",
+    "omdbStep2": "برای فعال کردن کلید، پیوند ایمیل OMDb را باز کنید.",
+    "omdbStep3": "کلید آن ایمیل را اینجا بچسبانید و ذخیره کنید.",
+    "omdbKey": "کلید API ‏OMDb",
+    "omdbRemove": "حذف کلید"
   },
   "mediaTypes": {
     "music": {
@@ -3156,5 +3163,16 @@
       "skipped": "رد شد",
       "expired": "منقضی"
     }
+  },
+  "scores": {
+    "title": "امتیازها",
+    "imdb": "امتیاز کاربران IMDb",
+    "imdbVotes": "امتیاز کاربران IMDb، از {{votes}} رأی",
+    "rottenTomatoes": "در Rotten Tomatoes",
+    "tomatometer": "Tomatometer سایت Rotten Tomatoes: سهم نقدهای مثبت منتقدان",
+    "metascore": "Metascore سایت Metacritic: نقدهای وزن‌دار، از ۱۰۰",
+    "tmdb": "امتیاز کاربران TMDB",
+    "needsKey": "<link>یک کلید رایگان OMDb اضافه کنید</link> تا امتیازهای IMDb، Rotten Tomatoes و Metacritic را اینجا ببینید.",
+    "problem": "الان نشد امتیازهای IMDb، Rotten Tomatoes و Metacritic را گرفت. بعداً دوباره امتحان می‌شود."
   }
 }

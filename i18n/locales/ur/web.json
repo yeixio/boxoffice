@@ -1263,7 +1263,14 @@
       "changes": "کیا بدلا",
       "licence": "لائسنس"
     },
-    "elsewhereSite": "کون ٹائٹل مانگ سکتا ہے، درخواستیں کیسے منظور ہوتی ہیں اور درخواست سائٹ کیسی دکھتی ہے۔"
+    "elsewhereSite": "کون ٹائٹل مانگ سکتا ہے، درخواستیں کیسے منظور ہوتی ہیں اور درخواست سائٹ کیسی دکھتی ہے۔",
+    "omdbTitle": "IMDb، Rotten Tomatoes اور Metacritic",
+    "omdbIntro": "مفت OMDb کلید سے ہر فلم اور شو اپنی IMDb ریٹنگ، Rotten Tomatoes کا Tomatometer اور Metascore دکھاتا ہے۔ مفت کلید سے روزانہ 1,000 تلاشیں ہو سکتی ہیں، اور ہر عنوان دن میں زیادہ سے زیادہ ایک بار تلاش کیا جاتا ہے۔",
+    "omdbStep1": "<link>omdbapi.com</link> پر مفت کلید مانگیں: FREE چنیں اور اپنا ای میل درج کریں۔",
+    "omdbStep2": "کلید چالو کرنے کے لیے OMDb کی ای میل میں موجود لنک کھولیں۔",
+    "omdbStep3": "اس ای میل کی کلید یہاں چسپاں کریں، پھر محفوظ کریں۔",
+    "omdbKey": "OMDb API کلید",
+    "omdbRemove": "کلید ہٹائیں"
   },
   "mediaTypes": {
     "music": {
@@ -3156,5 +3163,16 @@
       "skipped": "چھوڑ دیا",
       "expired": "میعاد ختم"
     }
+  },
+  "scores": {
+    "title": "اسکور",
+    "imdb": "IMDb صارفین کی ریٹنگ",
+    "imdbVotes": "IMDb صارفین کی ریٹنگ، {{votes}} ووٹوں سے",
+    "rottenTomatoes": "Rotten Tomatoes پر",
+    "tomatometer": "Rotten Tomatoes کا Tomatometer: ناقدین کے مثبت تبصروں کا حصہ",
+    "metascore": "Metacritic کا Metascore: وزن شدہ تبصرے، 100 میں سے",
+    "tmdb": "TMDB صارفین کی ریٹنگ",
+    "needsKey": "یہاں IMDb، Rotten Tomatoes اور Metacritic کے اسکور دیکھنے کے لیے <link>مفت OMDb کلید شامل کریں</link>۔",
+    "problem": "IMDb، Rotten Tomatoes اور Metacritic کے اسکور ابھی نہیں مل سکے۔ بعد میں دوبارہ کوشش کی جائے گی۔"
   }
 }

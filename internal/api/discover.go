@@ -18,6 +18,7 @@ func (s *Server) discoverRoutes() []route {
 		{"GET /api/v1/discover", true, s.discoverHome},
 		{"GET /api/v1/discover/rows/{id}", true, s.discoverRow},
 		{"GET /api/v1/discover/watch/{kind}/{tmdbId}", true, s.discoverWatch},
+		{"GET /api/v1/discover/scores/{kind}/{tmdbId}", true, s.discoverScores},
 	}
 }
 
@@ -61,4 +62,25 @@ func (s *Server) discoverWatch(w http.ResponseWriter, r *http.Request) error {
 		return err
 	}
 	return writeJSON(w, http.StatusOK, ww)
+}
+
+// discoverScores are a movie's or show's ({kind} movie or series) scores:
+// TMDB's, and IMDb's, Rotten Tomatoes' and Metacritic's when an OMDb key
+// is set.
+func (s *Server) discoverScores(w http.ResponseWriter, r *http.Request) error {
+	id, err := strconv.ParseInt(r.PathValue("tmdbId"), 10, 64)
+	if err != nil || id <= 0 {
+		return errorf(http.StatusBadRequest, "tmdbId is a TMDB id")
+	}
+	sc, err := s.Catalog.Scores(r.Context(), r.PathValue("kind"), id)
+	if errors.Is(err, catalog.ErrNoKind) {
+		return errorf(http.StatusBadRequest, err.Error())
+	}
+	if errors.Is(err, tmdb.ErrNotFound) {
+		return errorf(http.StatusNotFound, err.Error())
+	}
+	if err != nil {
+		return err
+	}
+	return writeJSON(w, http.StatusOK, sc)
 }

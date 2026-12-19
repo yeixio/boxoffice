@@ -48,6 +48,11 @@ type Service struct {
 	// TMDBBase and TMDBHTTP point at a test server.
 	TMDBBase string
 	TMDBHTTP *http.Client
+	// EnvOMDbKey is the OMDb key set on the server, used when none is
+	// saved; OMDbBase and OMDbHTTP point at a test server.
+	EnvOMDbKey string
+	OMDbBase   string
+	OMDbHTTP   *http.Client
 
 	discover discoverCache
 }

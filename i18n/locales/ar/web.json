@@ -1571,7 +1571,14 @@
       "changes": "ما الجديد",
       "licence": "الترخيص"
     },
-    "elsewhereSite": "من يمكنه طلب العناوين، وكيف تُقبل الطلبات، وشكل موقع الطلبات."
+    "elsewhereSite": "من يمكنه طلب العناوين، وكيف تُقبل الطلبات، وشكل موقع الطلبات.",
+    "omdbTitle": "IMDb وRotten Tomatoes وMetacritic",
+    "omdbIntro": "مع مفتاح OMDb مجاني، يعرض كل فيلم ومسلسل تقييم IMDb ومقياس Tomatometer من Rotten Tomatoes وMetascore. يسمح المفتاح المجاني بـ 1000 بحث يوميًا، ولا يُبحث عن كل عنوان أكثر من مرة في اليوم.",
+    "omdbStep1": "اطلب مفتاحًا مجانيًا من <link>omdbapi.com</link>: اختر FREE وأدخل بريدك الإلكتروني.",
+    "omdbStep2": "افتح الرابط في رسالة OMDb لتفعيل المفتاح.",
+    "omdbStep3": "الصق المفتاح من تلك الرسالة هنا، ثم احفظ.",
+    "omdbKey": "مفتاح OMDb API",
+    "omdbRemove": "إزالة المفتاح"
   },
   "mediaTypes": {
     "music": {
@@ -3648,5 +3655,16 @@
       "skipped": "تم التخطي",
       "expired": "انتهت صلاحيته"
     }
+  },
+  "scores": {
+    "title": "التقييمات",
+    "imdb": "تقييم مستخدمي IMDb",
+    "imdbVotes": "تقييم مستخدمي IMDb، من {{votes}} صوت",
+    "rottenTomatoes": "على Rotten Tomatoes",
+    "tomatometer": "مقياس Tomatometer من Rotten Tomatoes: نسبة مراجعات النقاد الإيجابية",
+    "metascore": "Metascore من Metacritic: مراجعات النقاد الموزونة، من 100",
+    "tmdb": "تقييم مستخدمي TMDB",
+    "needsKey": "<link>أضف مفتاح OMDb مجانيًا</link> لترى هنا تقييمات IMDb وRotten Tomatoes وMetacritic.",
+    "problem": "تعذّر جلب تقييمات IMDb وRotten Tomatoes وMetacritic الآن. ستُعاد المحاولة لاحقًا."
   }
 }

@@ -264,6 +264,7 @@ Most settings live in the web UI under **Settings**. The server itself takes a f
 | `BOXOFFICE_DATABASE_URL` | `-database-url` | empty | `postgres://…` to use PostgreSQL instead of SQLite |
 | `BOXOFFICE_DOWNLOADS_DIR` | `-downloads` | `downloads` in the data folder | Where downloads go while they're fetched, checked and unpacked. Give it room for a few releases, and never point it inside a library |
 | `BOXOFFICE_TMDB_KEY` | | built-in key in official images, else empty | A TMDB key, used when none is saved in Settings |
+| `BOXOFFICE_OMDB_KEY` | | empty | An OMDb key, used when none is saved in Settings, for IMDb, Rotten Tomatoes and Metacritic scores |
 | `BOXOFFICE_API_KEY` | | made on first start | Fixes the API key Matinee and other apps use, such as from a Kubernetes Secret |
 | `BOXOFFICE_REFRESH_EVERY` | `-refresh-every` | `12h` | How often titles are refreshed from TMDB (at least `1h`) |
 | `BOXOFFICE_MUSICBRAINZ_URL` | | `https://musicbrainz.org/ws/2` | A MusicBrainz mirror to look music up on, if you run one |

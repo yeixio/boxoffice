@@ -148,7 +148,7 @@ func run() error {
 	defer restartNow(nil)
 
 	runner := jobs.New(db, log)
-	cat := &catalog.Service{Store: db, Jobs: runner, Log: log, EnvTMDBKey: cfg.TMDBKey,
+	cat := &catalog.Service{Store: db, Jobs: runner, Log: log, EnvTMDBKey: cfg.TMDBKey, EnvOMDbKey: cfg.OMDbKey,
 		TMDBKeyBuiltIn: cfg.TMDBKey != "" && cfg.TMDBKey == config.DefaultTMDBKey}
 	cat.Register()
 	mb := musicbrainz.New(version.Version)
