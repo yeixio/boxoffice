@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Clapperboard, ListFilter, RefreshCw, Search, Trash2 } from 'lucide-react'
 import { Releases } from '../Releases'
+import { Scores } from '../Scores'
 import { WhereToWatch } from '../WhereToWatch'
 import { Editions } from '../Editions'
 import { DeleteFiles, RemoveTitle } from '../RemoveFiles'
@@ -142,6 +143,7 @@ export function MovieDetail() {
               ))}
             </dl>
           )}
+          <Scores kind={"movie"} tmdbId={m.tmdbId} className="mt-4 max-w-3xl" />
           <WhereToWatch kind="movie" tmdbId={m.tmdbId} className="mt-6 max-w-3xl" />
           {locked && <LockedNote />}
           {m.reported && <ReportedNote reported={m.reported} />}

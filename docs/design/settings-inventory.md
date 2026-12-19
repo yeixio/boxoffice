@@ -103,6 +103,7 @@ Quality check (`#quality-check`), Problem files (`#problems`), the titles file (
 | Name | Description | Where | Scope | Level | Default | Dependencies | Impact |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | TMDB key | Key for looking titles up | Settings → Connections → `#tmdb` | Application | Basic | Built in, or `BOXOFFICE_TMDB_KEY` | — | Behaviour |
+| OMDb key | Brings IMDb, Rotten Tomatoes and Metacritic scores to titles | Settings → Connections → `#omdb` | Application | Basic | None, or `BOXOFFICE_OMDB_KEY` | A free key from omdbapi.com (1,000 lookups a day) | Behaviour |
 | API key | The key Matinee and other apps use | Settings → Connections → `#matinee` | Application | Developer | Made at first run, or `BOXOFFICE_API_KEY` | Matinee needs the new one after a change | Security |
 | E-readers | Kindle, PocketBook and other email-in readers; send by itself | Settings → Connections → `#ereaders` | Resource | Basic | None | A mail server (alerts' or its own) | Behaviour |
 | E-reader mail server | Its own server, or the alerts' | Settings → Connections → `#ereaders` | Application | Advanced | Same as alerts | — | Security (stores a password) |
@@ -155,7 +156,7 @@ Set on the server, shown read-only where relevant.
 | `BOXOFFICE_DATA_DIR` | Data folder | Admin | `/data` in the image |
 | `BOXOFFICE_DOWNLOADS_DIR` | Downloads folder | Admin | `downloads` in the data folder |
 | `BOXOFFICE_DATABASE_URL` | PostgreSQL address; empty means SQLite | Admin | empty |
-| `BOXOFFICE_TMDB_KEY`, `BOXOFFICE_API_KEY` | Keys set from outside | Admin | empty |
+| `BOXOFFICE_TMDB_KEY`, `BOXOFFICE_OMDB_KEY`, `BOXOFFICE_API_KEY` | Keys set from outside | Admin | empty |
 | `BOXOFFICE_SKIP_SIGN_IN_CODE` | Skip the one-time code when its app and recovery codes are lost | Admin | off |
 | `BOXOFFICE_DEBUG`, `BOXOFFICE_LOG_FORMAT` | Log detail and format | Developer | off, text |
 | `BOXOFFICE_ANNOUNCE` | Let Matinee find Box Office on the network | Admin | on (`false` turns it off) |

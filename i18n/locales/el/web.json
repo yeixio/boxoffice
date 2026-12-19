@@ -1263,7 +1263,14 @@
       "changes": "Τι άλλαξε",
       "licence": "Άδεια"
     },
-    "elsewhereSite": "Ποιος μπορεί να ζητήσει τίτλους, πώς εγκρίνονται τα αιτήματα και πώς φαίνεται ο ιστότοπος αιτημάτων."
+    "elsewhereSite": "Ποιος μπορεί να ζητήσει τίτλους, πώς εγκρίνονται τα αιτήματα και πώς φαίνεται ο ιστότοπος αιτημάτων.",
+    "omdbTitle": "IMDb, Rotten Tomatoes και Metacritic",
+    "omdbIntro": "Με ένα δωρεάν κλειδί OMDb, κάθε ταινία και σειρά δείχνει τη βαθμολογία IMDb, το Tomatometer του Rotten Tomatoes και το Metascore. Ένα δωρεάν κλειδί επιτρέπει 1.000 αναζητήσεις την ημέρα, και κάθε τίτλος αναζητείται το πολύ μία φορά την ημέρα.",
+    "omdbStep1": "Ζητήστε δωρεάν κλειδί στο <link>omdbapi.com</link>: επιλέξτε FREE και δώστε το email σας.",
+    "omdbStep2": "Ανοίξτε τον σύνδεσμο στο email του OMDb για να ενεργοποιήσετε το κλειδί.",
+    "omdbStep3": "Επικολλήστε εδώ το κλειδί από εκείνο το email και αποθηκεύστε.",
+    "omdbKey": "Κλειδί API OMDb",
+    "omdbRemove": "Αφαίρεση κλειδιού"
   },
   "mediaTypes": {
     "music": {
@@ -3156,5 +3163,16 @@
       "skipped": "Παραλείφθηκε",
       "expired": "Έληξε"
     }
+  },
+  "scores": {
+    "title": "Βαθμολογίες",
+    "imdb": "Βαθμολογία χρηστών IMDb",
+    "imdbVotes": "Βαθμολογία χρηστών IMDb, από {{votes}} ψήφους",
+    "rottenTomatoes": "στο Rotten Tomatoes",
+    "tomatometer": "Tomatometer του Rotten Tomatoes: το ποσοστό θετικών κριτικών",
+    "metascore": "Metascore του Metacritic: σταθμισμένες κριτικές, στα 100",
+    "tmdb": "Βαθμολογία χρηστών TMDB",
+    "needsKey": "<link>Προσθέστε ένα δωρεάν κλειδί OMDb</link> για να βλέπετε εδώ βαθμολογίες από IMDb, Rotten Tomatoes και Metacritic.",
+    "problem": "Οι βαθμολογίες IMDb, Rotten Tomatoes και Metacritic δεν ήταν δυνατό να ληφθούν τώρα. Θα γίνει νέα προσπάθεια αργότερα."
   }
 }

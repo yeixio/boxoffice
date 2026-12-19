@@ -357,7 +357,7 @@ export type ShowDefaults = { monitor: string; recent: number }
 export type MediaTypeKey = 'music' | 'audiobook' | 'ebook' | 'comic' | 'game' | 'home'
 export type MediaType = { key: MediaTypeKey; name: string; summary: string; replaces?: string; enabled: boolean; suggested: string[] }
 export type RootKind = 'movie' | 'series' | MediaTypeKey
-export type Settings = { apiKey: string; apiKeyFromEnv: boolean; hasTmdbKey: boolean; tmdbKeyFromEnv: boolean; tmdbKeyBuiltIn: boolean; mediaTypes: MediaType[] }
+export type Settings = { apiKey: string; apiKeyFromEnv: boolean; hasTmdbKey: boolean; tmdbKeyFromEnv: boolean; tmdbKeyBuiltIn: boolean; hasOmdbKey: boolean; omdbKeyFromEnv: boolean; mediaTypes: MediaType[] }
 
 export type BackupRemote = {
   kind: '' | 'folder' | 's3'
@@ -844,6 +844,18 @@ export type WhereToWatch = {
   rent?: Provider[]
   buy?: Provider[]
   countries: string[]
+}
+/** What critics and audiences gave a title; a missing score means that site has none. */
+export type Scores = {
+  tmdb?: number
+  imdb?: number
+  imdbVotes?: number
+  imdbId?: string
+  rottenTomatoes?: number
+  metacritic?: number
+  links: { tmdb: string; imdb?: string; rottenTomatoes: string; metacritic: string }
+  needsKey?: boolean
+  problem?: string
 }
 export type DiscoverHome = { rows: DiscoverRow[]; browse: { movieGenres: Genre[]; seriesGenres: Genre[]; networks: Network[] } }
 

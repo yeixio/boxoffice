@@ -1186,7 +1186,14 @@
       "changes": "更新内容",
       "licence": "许可证"
     },
-    "elsewhereSite": "谁可以请求影片、请求如何批准,以及请求网站的外观。"
+    "elsewhereSite": "谁可以请求影片、请求如何批准,以及请求网站的外观。",
+    "omdbTitle": "IMDb、Rotten Tomatoes 和 Metacritic",
+    "omdbIntro": "有了免费的 OMDb 密钥，每部电影和剧集都会显示 IMDb 评分、Rotten Tomatoes 新鲜度和 Metacritic 综合评分。免费密钥每天可查询 1,000 次，每个作品每天最多查询一次。",
+    "omdbStep1": "在 <link>omdbapi.com</link> 申请免费密钥：选择 FREE，然后填写你的邮箱。",
+    "omdbStep2": "打开 OMDb 发来的邮件中的链接，启用密钥。",
+    "omdbStep3": "把那封邮件中的密钥粘贴到这里，然后保存。",
+    "omdbKey": "OMDb API 密钥",
+    "omdbRemove": "移除密钥"
   },
   "mediaTypes": {
     "music": {
@@ -3033,5 +3040,16 @@
       "skipped": "已跳过",
       "expired": "已过期"
     }
+  },
+  "scores": {
+    "title": "评分",
+    "imdb": "IMDb 用户评分",
+    "imdbVotes": "IMDb 用户评分，共 {{votes}} 票",
+    "rottenTomatoes": "在 Rotten Tomatoes",
+    "tomatometer": "Rotten Tomatoes 新鲜度：影评人好评所占比例",
+    "metascore": "Metacritic 综合评分：加权的影评人评分，满分 100",
+    "tmdb": "TMDB 用户评分",
+    "needsKey": "<link>添加免费的 OMDb 密钥</link>，即可在这里看到 IMDb、Rotten Tomatoes 和 Metacritic 评分。",
+    "problem": "暂时无法获取 IMDb、Rotten Tomatoes 和 Metacritic 评分，稍后会再试。"
   }
 }

@@ -1417,7 +1417,14 @@
       "changes": "Co je nového",
       "licence": "Licence"
     },
-    "elsewhereSite": "Kdo smí žádat o tituly, jak se žádosti schvalují a jak vypadá stránka žádostí."
+    "elsewhereSite": "Kdo smí žádat o tituly, jak se žádosti schvalují a jak vypadá stránka žádostí.",
+    "omdbTitle": "IMDb, Rotten Tomatoes a Metacritic",
+    "omdbIntro": "S bezplatným klíčem OMDb ukáže každý film a seriál hodnocení IMDb, Tomatometr Rotten Tomatoes a Metascore. Bezplatný klíč umožňuje 1 000 dotazů denně a každý titul se zjišťuje nejvýše jednou denně.",
+    "omdbStep1": "Požádejte o bezplatný klíč na <link>omdbapi.com</link>: zvolte FREE a zadejte svůj e-mail.",
+    "omdbStep2": "Klíč zapnete otevřením odkazu v e-mailu od OMDb.",
+    "omdbStep3": "Vložte sem klíč z toho e-mailu a uložte.",
+    "omdbKey": "Klíč API OMDb",
+    "omdbRemove": "Odebrat klíč"
   },
   "mediaTypes": {
     "music": {
@@ -3402,5 +3409,16 @@
       "skipped": "Přeskočeno",
       "expired": "Vypršelo"
     }
+  },
+  "scores": {
+    "title": "Hodnocení",
+    "imdb": "Hodnocení uživatelů IMDb",
+    "imdbVotes": "Hodnocení uživatelů IMDb z {{votes}} hlasů",
+    "rottenTomatoes": "na Rotten Tomatoes",
+    "tomatometer": "Tomatometr Rotten Tomatoes: podíl kladných recenzí kritiků",
+    "metascore": "Metascore Metacritic: vážené recenze, ze 100",
+    "tmdb": "Hodnocení uživatelů TMDB",
+    "needsKey": "<link>Přidejte bezplatný klíč OMDb</link> a uvidíte tu hodnocení IMDb, Rotten Tomatoes a Metacritic.",
+    "problem": "Hodnocení IMDb, Rotten Tomatoes a Metacritic se teď nepodařilo načíst. Zkusí se to později znovu."
   }
 }

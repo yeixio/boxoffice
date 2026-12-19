@@ -1,3 +1,4 @@
+import { Scores } from '../Scores'
 import { WhereToWatch } from '../WhereToWatch'
 import { useTranslation } from 'react-i18next'
 import { useState } from 'react'
@@ -90,6 +91,7 @@ export function ShowDetail() {
         </div>
         <div className="col-span-2 flex flex-col md:col-span-1 md:col-start-2">
           {s.overview && <p className="max-w-3xl md:mt-4 leading-relaxed">{s.overview}</p>}
+          <Scores kind={"series"} tmdbId={s.tmdbId} className="mt-4 max-w-3xl" />
           <WhereToWatch kind="series" tmdbId={s.tmdbId} className="mt-6 max-w-3xl" />
           {locked && <LockedNote />}
           {show.data.reported?.map((r) => {

@@ -1263,7 +1263,14 @@
       "changes": "Wat is er nieuw",
       "licence": "Licentie"
     },
-    "elsewhereSite": "Wie titels mag aanvragen, hoe aanvragen worden goedgekeurd en hoe de aanvraagsite eruitziet."
+    "elsewhereSite": "Wie titels mag aanvragen, hoe aanvragen worden goedgekeurd en hoe de aanvraagsite eruitziet.",
+    "omdbTitle": "IMDb, Rotten Tomatoes en Metacritic",
+    "omdbIntro": "Met een gratis OMDb-sleutel toont elke film en serie de IMDb-waardering, de Rotten Tomatoes-Tomatometer en de Metascore. Een gratis sleutel geeft 1000 opvragingen per dag, en elke titel wordt hoogstens één keer per dag opgevraagd.",
+    "omdbStep1": "Vraag een gratis sleutel aan op <link>omdbapi.com</link>: kies FREE en vul je e-mailadres in.",
+    "omdbStep2": "Open de link in de e-mail van OMDb om de sleutel aan te zetten.",
+    "omdbStep3": "Plak de sleutel uit die e-mail hier en sla op.",
+    "omdbKey": "OMDb-API-sleutel",
+    "omdbRemove": "Sleutel verwijderen"
   },
   "mediaTypes": {
     "music": {
@@ -3156,5 +3163,16 @@
       "skipped": "Overgeslagen",
       "expired": "Verlopen"
     }
+  },
+  "scores": {
+    "title": "Scores",
+    "imdb": "Waardering van IMDb-gebruikers",
+    "imdbVotes": "Waardering van IMDb-gebruikers, uit {{votes}} stemmen",
+    "rottenTomatoes": "op Rotten Tomatoes",
+    "tomatometer": "Rotten Tomatoes-Tomatometer: het deel van de recensies dat positief is",
+    "metascore": "Metacritic-Metascore: gewogen recensies, op 100",
+    "tmdb": "Waardering van TMDB-gebruikers",
+    "needsKey": "<link>Voeg een gratis OMDb-sleutel toe</link> om hier scores van IMDb, Rotten Tomatoes en Metacritic te zien.",
+    "problem": "Scores van IMDb, Rotten Tomatoes en Metacritic konden nu niet worden opgehaald. Het wordt later opnieuw geprobeerd."
   }
 }

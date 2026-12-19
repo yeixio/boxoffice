@@ -136,6 +136,7 @@ const sections: SectionDef[] = [
     cards: [
       { id: 'matinee', el: <ConnectMatinee />, terms: ['API'] },
       { id: 'tmdb', el: <General />, keys: ['settings.tmdbKey'], terms: ['API'] },
+      { id: 'omdb', el: <OmdbCard />, keys: ['settings.omdbKey'], terms: ['API', 'IMDb', 'Rotten Tomatoes', 'Metacritic', 'ratings', 'scores', 'reviews'] },
       { id: 'ereaders', el: <Ereaders />, terms: ['Kindle', 'PocketBook', 'SMTP'] },
       { id: 'move-in', el: <MoveIn />, terms: ['Radarr', 'Sonarr', 'Lidarr', 'Readarr'] },
     ],
@@ -455,6 +456,55 @@ function General() {
           {t('settings.checkSave')}
         </Button>
       </div>
+      <ErrorNote error={save.error} />
+    </Card>
+  )
+}
+
+// OmdbCard keeps the OMDb key, which brings IMDb, Rotten Tomatoes and
+// Metacritic scores to every title.
+function OmdbCard() {
+  const { t } = useTranslation()
+  const qc = useQueryClient()
+  const s = useSettings()
+  const [key, setKey] = useState('')
+  const save = useMutation({
+    mutationFn: (k: string) => put<SettingsData>('/settings', { omdbKey: k }),
+    onSuccess: (d) => {
+      qc.setQueryData(['settings'], d)
+      qc.invalidateQueries({ queryKey: ['scores'] })
+      setKey('')
+    },
+  })
+  return (
+    <Card>
+      <h2 className="mb-1 font-display text-lg font-semibold">{t('settings.omdbTitle')}</h2>
+      <p className="mb-3 text-sm text-muted">{t('settings.omdbIntro')}</p>
+      {s.data && !s.data.hasOmdbKey && (
+        <ol className="mb-3 list-decimal space-y-1 ps-5 text-sm text-muted">
+          <li>
+            <Trans i18nKey="settings.omdbStep1" components={{ link: <a className="text-marquee" href="https://www.omdbapi.com/apikey.aspx" target="_blank" rel="noreferrer" /> }} />
+          </li>
+          <li>{t('settings.omdbStep2')}</li>
+          <li>{t('settings.omdbStep3')}</li>
+        </ol>
+      )}
+      {s.data && (
+        <p className="mb-3 text-sm">
+          {s.data.hasOmdbKey ? <Badge tone="ok">{s.data.omdbKeyFromEnv ? t('settings.onServer') : t('settings.savedBadge')}</Badge> : <Badge>{t('settings.notSet')}</Badge>}
+        </p>
+      )}
+      <div className="flex gap-2">
+        <Input aria-label={t('settings.omdbKey')} placeholder={s.data?.hasOmdbKey ? t('settings.replaceKey') : t('settings.omdbKey')} value={key} onChange={(e) => setKey(e.target.value)} autoComplete="off" />
+        <Button variant="primary" busy={save.isPending && !!save.variables} disabled={!key} onClick={() => save.mutate(key)}>
+          {t('settings.checkSave')}
+        </Button>
+      </div>
+      {s.data?.hasOmdbKey && !s.data.omdbKeyFromEnv && (
+        <Button className="mt-2" busy={save.isPending && !save.variables} onClick={() => save.mutate('')}>
+          {t('settings.omdbRemove')}
+        </Button>
+      )}
       <ErrorNote error={save.error} />
     </Card>
   )

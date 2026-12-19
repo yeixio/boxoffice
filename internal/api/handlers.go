@@ -23,6 +23,7 @@ import (
 	"github.com/yeixio/boxoffice/internal/health"
 	"github.com/yeixio/boxoffice/internal/mediatypes"
 	"github.com/yeixio/boxoffice/internal/migrate"
+	"github.com/yeixio/boxoffice/internal/omdb"
 	"github.com/yeixio/boxoffice/internal/quality"
 	"github.com/yeixio/boxoffice/internal/store"
 )
@@ -48,6 +49,7 @@ func (s *Server) system(w http.ResponseWriter, r *http.Request) error {
 func (s *Server) settings(w http.ResponseWriter, r *http.Request) error {
 	ctx := r.Context()
 	key, _ := s.Store.Setting(ctx, catalog.SettingTMDBKey)
+	omdbKey, _ := s.Store.Setting(ctx, catalog.SettingOMDbKey)
 	types, err := s.mediaTypes(ctx)
 	if err != nil {
 		return err
@@ -56,7 +58,8 @@ func (s *Server) settings(w http.ResponseWriter, r *http.Request) error {
 		"apiKey": s.APIKey(ctx), "apiKeyFromEnv": s.EnvAPIKey != "",
 		"hasTmdbKey": key != "" || s.Catalog.EnvTMDBKey != "", "tmdbKeyFromEnv": key == "" && s.Catalog.EnvTMDBKey != "",
 		"tmdbKeyBuiltIn": key == "" && s.Catalog.EnvTMDBKey != "" && s.Catalog.TMDBKeyBuiltIn,
-		"mediaTypes":     types,
+		"hasOmdbKey":     omdbKey != "" || s.Catalog.EnvOMDbKey != "", "omdbKeyFromEnv": omdbKey == "" && s.Catalog.EnvOMDbKey != "",
+		"mediaTypes": types,
 	})
 }
 
@@ -97,6 +100,7 @@ func (s *Server) mediaTypes(ctx context.Context) ([]mediaTypeView, error) {
 func (s *Server) saveSettings(w http.ResponseWriter, r *http.Request) error {
 	var in struct {
 		TMDBKey    *string         `json:"tmdbKey"`
+		OMDbKey    *string         `json:"omdbKey"`
 		MediaTypes map[string]bool `json:"mediaTypes"`
 	}
 	if err := readJSON(r, &in); err != nil {
@@ -123,6 +127,21 @@ func (s *Server) saveSettings(w http.ResponseWriter, r *http.Request) error {
 			}
 		}
 		if err := s.Store.SetSetting(ctx, catalog.SettingTMDBKey, k); err != nil {
+			return err
+		}
+	}
+	if in.OMDbKey != nil {
+		k := strings.TrimSpace(*in.OMDbKey)
+		if k != "" {
+			c := omdb.New(k)
+			if cur := s.Catalog.OMDb(ctx); cur != nil {
+				c.Base, c.HTTP = cur.Base, cur.HTTP
+			}
+			if err := c.Check(ctx); err != nil {
+				return errorf(http.StatusBadRequest, err.Error())
+			}
+		}
+		if err := s.Store.SetSetting(ctx, catalog.SettingOMDbKey, k); err != nil {
 			return err
 		}
 	}

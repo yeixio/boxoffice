@@ -1186,7 +1186,14 @@
       "changes": "변경 사항",
       "licence": "라이선스"
     },
-    "elsewhereSite": "누가 타이틀을 요청할 수 있는지, 요청 승인 방식, 요청 사이트의 모습."
+    "elsewhereSite": "누가 타이틀을 요청할 수 있는지, 요청 승인 방식, 요청 사이트의 모습.",
+    "omdbTitle": "IMDb, Rotten Tomatoes, Metacritic",
+    "omdbIntro": "무료 OMDb 키가 있으면 모든 영화와 프로그램에 IMDb 평점, Rotten Tomatoes 토마토미터, 메타스코어가 표시됩니다. 무료 키는 하루 1,000번 조회할 수 있고, 각 작품은 하루에 한 번까지만 조회합니다.",
+    "omdbStep1": "<link>omdbapi.com</link>에서 무료 키를 신청하세요: FREE를 고르고 이메일을 입력합니다.",
+    "omdbStep2": "OMDb가 보낸 이메일의 링크를 열어 키를 켭니다.",
+    "omdbStep3": "그 이메일의 키를 여기에 붙여 넣고 저장합니다.",
+    "omdbKey": "OMDb API 키",
+    "omdbRemove": "키 삭제"
   },
   "mediaTypes": {
     "music": {
@@ -3033,5 +3040,16 @@
       "skipped": "건너뜀",
       "expired": "만료됨"
     }
+  },
+  "scores": {
+    "title": "점수",
+    "imdb": "IMDb 사용자 평점",
+    "imdbVotes": "IMDb 사용자 평점, {{votes}}표",
+    "rottenTomatoes": "Rotten Tomatoes",
+    "tomatometer": "Rotten Tomatoes 토마토미터: 평론가 리뷰 중 긍정적인 비율",
+    "metascore": "Metacritic 메타스코어: 가중 평균한 평론가 리뷰, 100점 만점",
+    "tmdb": "TMDB 사용자 평점",
+    "needsKey": "<link>무료 OMDb 키를 추가</link>하면 여기에서 IMDb, Rotten Tomatoes, Metacritic 점수를 볼 수 있습니다.",
+    "problem": "지금은 IMDb, Rotten Tomatoes, Metacritic 점수를 가져오지 못했습니다. 나중에 다시 시도합니다."
   }
 }

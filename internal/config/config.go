@@ -25,6 +25,7 @@ type Config struct {
 	DatabaseURL string        // a PostgreSQL URL; empty uses SQLite in DataDir; BOXOFFICE_DATABASE_URL
 	Downloads   string        // where downloads go while they're fetched and unpacked; BOXOFFICE_DOWNLOADS_DIR
 	TMDBKey     string        // used when none is saved in Settings; BOXOFFICE_TMDB_KEY, else DefaultTMDBKey
+	OMDbKey     string        // used when none is saved in Settings; BOXOFFICE_OMDB_KEY
 	APIKey      string        // fixes the API key, such as from a Kubernetes Secret; BOXOFFICE_API_KEY
 	LogFormat   string        // text or json; BOXOFFICE_LOG_FORMAT
 	Debug       bool          // BOXOFFICE_DEBUG
@@ -77,6 +78,7 @@ func load(args []string, env func(string) string) (Config, error) {
 		DatabaseURL:  env("BOXOFFICE_DATABASE_URL"),
 		Downloads:    env("BOXOFFICE_DOWNLOADS_DIR"),
 		TMDBKey:      cmp.Or(env("BOXOFFICE_TMDB_KEY"), DefaultTMDBKey),
+		OMDbKey:      env("BOXOFFICE_OMDB_KEY"),
 		APIKey:       env("BOXOFFICE_API_KEY"),
 		LogFormat:    cmp.Or(env("BOXOFFICE_LOG_FORMAT"), "text"),
 		Debug:        env("BOXOFFICE_DEBUG") != "",

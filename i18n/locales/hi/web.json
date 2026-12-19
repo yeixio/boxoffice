@@ -1263,7 +1263,14 @@
       "changes": "क्या बदला",
       "licence": "लाइसेंस"
     },
-    "elsewhereSite": "कौन टाइटल माँग सकता है, अनुरोध कैसे मंज़ूर होते हैं और अनुरोध साइट कैसी दिखती है।"
+    "elsewhereSite": "कौन टाइटल माँग सकता है, अनुरोध कैसे मंज़ूर होते हैं और अनुरोध साइट कैसी दिखती है।",
+    "omdbTitle": "IMDb, Rotten Tomatoes और Metacritic",
+    "omdbIntro": "मुफ़्त OMDb कुंजी से हर फ़िल्म और शो अपनी IMDb रेटिंग, Rotten Tomatoes टोमैटोमीटर और मेटास्कोर दिखाता है। मुफ़्त कुंजी से दिन में 1,000 खोजें होती हैं, और हर शीर्षक दिन में ज़्यादा से ज़्यादा एक बार खोजा जाता है।",
+    "omdbStep1": "<link>omdbapi.com</link> पर मुफ़्त कुंजी माँगें: FREE चुनें और अपना ईमेल डालें।",
+    "omdbStep2": "कुंजी चालू करने के लिए OMDb के ईमेल में दिया लिंक खोलें।",
+    "omdbStep3": "उस ईमेल से कुंजी यहाँ चिपकाएँ, फिर सहेजें।",
+    "omdbKey": "OMDb API कुंजी",
+    "omdbRemove": "कुंजी हटाएँ"
   },
   "mediaTypes": {
     "music": {
@@ -3156,5 +3163,16 @@
       "skipped": "छोड़ा गया",
       "expired": "समय सीमा खत्म"
     }
+  },
+  "scores": {
+    "title": "स्कोर",
+    "imdb": "IMDb उपयोगकर्ताओं की रेटिंग",
+    "imdbVotes": "IMDb उपयोगकर्ताओं की रेटिंग, {{votes}} वोटों से",
+    "rottenTomatoes": "Rotten Tomatoes पर",
+    "tomatometer": "Rotten Tomatoes टोमैटोमीटर: आलोचकों की सकारात्मक समीक्षाओं का हिस्सा",
+    "metascore": "Metacritic मेटास्कोर: भारित समीक्षाएँ, 100 में से",
+    "tmdb": "TMDB उपयोगकर्ताओं की रेटिंग",
+    "needsKey": "यहाँ IMDb, Rotten Tomatoes और Metacritic स्कोर देखने के लिए <link>मुफ़्त OMDb कुंजी जोड़ें</link>।",
+    "problem": "IMDb, Rotten Tomatoes और Metacritic स्कोर अभी नहीं मिल सके। बाद में फिर कोशिश की जाएगी।"
   }
 }

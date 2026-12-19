@@ -1263,7 +1263,14 @@
       "changes": "What's changed",
       "licence": "Licence"
     },
-    "elsewhereSite": "Who can ask for titles, how requests are approved, and how the request site looks."
+    "elsewhereSite": "Who can ask for titles, how requests are approved, and how the request site looks.",
+    "omdbTitle": "IMDb, Rotten Tomatoes and Metacritic",
+    "omdbIntro": "With a free OMDb key, every movie and show shows its IMDb rating, Rotten Tomatoes Tomatometer and Metascore. A free key allows 1,000 lookups a day, and each title is looked up at most once a day.",
+    "omdbStep1": "Ask for a free key at <link>omdbapi.com</link>: pick FREE and enter your email.",
+    "omdbStep2": "Open the link in the email OMDb sends you, to turn the key on.",
+    "omdbStep3": "Paste the key from that email here, then save.",
+    "omdbKey": "OMDb API key",
+    "omdbRemove": "Remove key"
   },
   "mediaTypes": {
     "music": {
@@ -3156,5 +3163,16 @@
       "skipped": "Skipped",
       "expired": "Expired"
     }
+  },
+  "scores": {
+    "title": "Scores",
+    "imdb": "IMDb users' rating",
+    "imdbVotes": "IMDb users' rating, from {{votes}} votes",
+    "rottenTomatoes": "on Rotten Tomatoes",
+    "tomatometer": "Rotten Tomatoes Tomatometer: the share of critics' reviews that are positive",
+    "metascore": "Metacritic Metascore: critics' reviews, weighted, out of 100",
+    "tmdb": "TMDB users' rating",
+    "needsKey": "<link>Add a free OMDb key</link> to see IMDb, Rotten Tomatoes and Metacritic scores here.",
+    "problem": "IMDb, Rotten Tomatoes and Metacritic scores couldn't be fetched just now. They'll be tried again later."
   }
 }

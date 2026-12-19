@@ -1186,7 +1186,14 @@
       "changes": "Có gì mới",
       "licence": "Giấy phép"
     },
-    "elsewhereSite": "Ai có thể yêu cầu tựa, cách duyệt yêu cầu và giao diện trang yêu cầu."
+    "elsewhereSite": "Ai có thể yêu cầu tựa, cách duyệt yêu cầu và giao diện trang yêu cầu.",
+    "omdbTitle": "IMDb, Rotten Tomatoes và Metacritic",
+    "omdbIntro": "Với khóa OMDb miễn phí, mỗi phim và chương trình hiển thị điểm IMDb, Tomatometer của Rotten Tomatoes và Metascore. Khóa miễn phí cho phép 1.000 lượt tra cứu mỗi ngày, và mỗi tựa chỉ được tra cứu tối đa một lần mỗi ngày.",
+    "omdbStep1": "Xin khóa miễn phí tại <link>omdbapi.com</link>: chọn FREE và nhập email của bạn.",
+    "omdbStep2": "Mở liên kết trong email OMDb gửi để bật khóa.",
+    "omdbStep3": "Dán khóa từ email đó vào đây rồi lưu.",
+    "omdbKey": "Khóa API OMDb",
+    "omdbRemove": "Xóa khóa"
   },
   "mediaTypes": {
     "music": {
@@ -3033,5 +3040,16 @@
       "skipped": "Đã bỏ qua",
       "expired": "Hết hạn"
     }
+  },
+  "scores": {
+    "title": "Điểm",
+    "imdb": "Điểm của người dùng IMDb",
+    "imdbVotes": "Điểm của người dùng IMDb, từ {{votes}} lượt bình chọn",
+    "rottenTomatoes": "trên Rotten Tomatoes",
+    "tomatometer": "Tomatometer của Rotten Tomatoes: tỷ lệ bài phê bình tích cực",
+    "metascore": "Metascore của Metacritic: phê bình có trọng số, trên 100",
+    "tmdb": "Điểm của người dùng TMDB",
+    "needsKey": "<link>Thêm khóa OMDb miễn phí</link> để xem điểm IMDb, Rotten Tomatoes và Metacritic tại đây.",
+    "problem": "Hiện chưa lấy được điểm IMDb, Rotten Tomatoes và Metacritic. Sẽ thử lại sau."
   }
 }

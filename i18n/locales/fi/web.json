@@ -1263,7 +1263,14 @@
       "changes": "Mitä uutta",
       "licence": "Lisenssi"
     },
-    "elsewhereSite": "Kuka voi pyytää nimikkeitä, miten pyynnöt hyväksytään ja miltä pyyntösivu näyttää."
+    "elsewhereSite": "Kuka voi pyytää nimikkeitä, miten pyynnöt hyväksytään ja miltä pyyntösivu näyttää.",
+    "omdbTitle": "IMDb, Rotten Tomatoes ja Metacritic",
+    "omdbIntro": "Ilmaisella OMDb-avaimella jokainen elokuva ja sarja näyttää IMDb-arvionsa, Rotten Tomatoesin Tomatometerin ja Metascoren. Ilmainen avain sallii 1 000 hakua päivässä, ja kukin nimike haetaan enintään kerran päivässä.",
+    "omdbStep1": "Pyydä ilmainen avain osoitteesta <link>omdbapi.com</link>: valitse FREE ja anna sähköpostiosoitteesi.",
+    "omdbStep2": "Ota avain käyttöön avaamalla OMDbin sähköpostissa oleva linkki.",
+    "omdbStep3": "Liitä sähköpostin avain tähän ja tallenna.",
+    "omdbKey": "OMDb-API-avain",
+    "omdbRemove": "Poista avain"
   },
   "mediaTypes": {
     "music": {
@@ -3156,5 +3163,16 @@
       "skipped": "Ohitettu",
       "expired": "Vanhentunut"
     }
+  },
+  "scores": {
+    "title": "Arviot",
+    "imdb": "IMDb-käyttäjien arvio",
+    "imdbVotes": "IMDb-käyttäjien arvio, {{votes}} äänestä",
+    "rottenTomatoes": "Rotten Tomatoesissa",
+    "tomatometer": "Rotten Tomatoesin Tomatometer: myönteisten arvostelujen osuus",
+    "metascore": "Metacriticin Metascore: painotetut arvostelut, 100:sta",
+    "tmdb": "TMDB-käyttäjien arvio",
+    "needsKey": "<link>Lisää ilmainen OMDb-avain</link>, niin näet täällä IMDbin, Rotten Tomatoesin ja Metacriticin arviot.",
+    "problem": "IMDbin, Rotten Tomatoesin ja Metacriticin arvioita ei saatu juuri nyt. Niitä yritetään myöhemmin uudelleen."
   }
 }

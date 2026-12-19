@@ -1263,7 +1263,14 @@
       "changes": "Was ist neu",
       "licence": "Lizenz"
     },
-    "elsewhereSite": "Wer Titel anfragen darf, wie Anfragen genehmigt werden und wie die Anfrageseite aussieht."
+    "elsewhereSite": "Wer Titel anfragen darf, wie Anfragen genehmigt werden und wie die Anfrageseite aussieht.",
+    "omdbTitle": "IMDb, Rotten Tomatoes und Metacritic",
+    "omdbIntro": "Mit einem kostenlosen OMDb-Schlüssel zeigt jeder Film und jede Serie die IMDb-Bewertung, das Rotten-Tomatoes-Tomatometer und den Metascore. Ein kostenloser Schlüssel erlaubt 1.000 Abfragen am Tag, und jeder Titel wird höchstens einmal am Tag abgefragt.",
+    "omdbStep1": "Fordere einen kostenlosen Schlüssel auf <link>omdbapi.com</link> an: Wähle FREE und gib deine E-Mail-Adresse ein.",
+    "omdbStep2": "Öffne den Link in der E-Mail von OMDb, um den Schlüssel zu aktivieren.",
+    "omdbStep3": "Füge den Schlüssel aus dieser E-Mail hier ein und speichere.",
+    "omdbKey": "OMDb-API-Schlüssel",
+    "omdbRemove": "Schlüssel entfernen"
   },
   "mediaTypes": {
     "music": {
@@ -3156,5 +3163,16 @@
       "skipped": "Übersprungen",
       "expired": "Abgelaufen"
     }
+  },
+  "scores": {
+    "title": "Bewertungen",
+    "imdb": "Bewertung der IMDb-Nutzer",
+    "imdbVotes": "Bewertung der IMDb-Nutzer, aus {{votes}} Stimmen",
+    "rottenTomatoes": "bei Rotten Tomatoes",
+    "tomatometer": "Rotten-Tomatoes-Tomatometer: Anteil der positiven Kritiken",
+    "metascore": "Metacritic-Metascore: gewichtete Kritiken, von 100",
+    "tmdb": "Bewertung der TMDB-Nutzer",
+    "needsKey": "<link>Füge einen kostenlosen OMDb-Schlüssel hinzu</link>, um hier IMDb-, Rotten-Tomatoes- und Metacritic-Bewertungen zu sehen.",
+    "problem": "IMDb-, Rotten-Tomatoes- und Metacritic-Bewertungen konnten gerade nicht abgerufen werden. Es wird später erneut versucht."
   }
 }
