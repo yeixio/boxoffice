@@ -4,6 +4,10 @@ What changed in Box Office, newest first. The format follows [Keep a Changelog](
 
 ## Unreleased
 
+## [0.2.0] - 2026-12-21
+
+Six weeks of work since 0.1.0: scores from IMDb, Rotten Tomatoes and Metacritic, where to watch, second copies, space saver and clean-up rules, followed lists, home videos and photos, single sign-on and passkeys, the phone app with push notifications, PostgreSQL, subtitles, moving titles to a new drive, and many fixes.
+
 ### Added
 
 - **IMDb, Rotten Tomatoes and Metacritic scores.** Every movie and show page, and Discover's title cards, now show the title's IMDb rating (with how many voted), its Rotten Tomatoes Tomatometer, its Metascore from Metacritic in Metacritic's colours, and TMDB's own rating; each leads to the title on that site. The first three come from OMDb, which needs a free key: **Settings → Connections → IMDb, Rotten Tomatoes and Metacritic** says how to get one and checks it before saving (or set `BOXOFFICE_OMDB_KEY`). A free key allows 1,000 lookups a day, and each title is looked up at most once a day. Until a key is added, pages show TMDB's rating and a link to add one. A site with no score for a title (shows often have no Tomatometer or Metascore) is left out. API: `GET /api/v1/discover/scores/{kind}/{tmdbId}`; settings have `hasOmdbKey` and take `omdbKey`.
