@@ -670,7 +670,8 @@ CREATE TABLE IF NOT EXISTS problem_fix_files (
 	-- The record it was, so putting it back restores it: media_files' kind and owner, or '' and 0.
 	file_kind  TEXT NOT NULL DEFAULT '',
 	file_owner BIGINT NOT NULL DEFAULT 0,
-	quality    INTEGER NOT NULL DEFAULT 0
+	quality    INTEGER NOT NULL DEFAULT 0,
+	seq        INTEGER NOT NULL DEFAULT 0 -- the order it was done in, so it's put back last first
 );
 CREATE INDEX IF NOT EXISTS problem_fix_files_fix ON problem_fix_files (fix_id);
 

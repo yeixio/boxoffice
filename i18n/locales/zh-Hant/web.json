@@ -3051,5 +3051,48 @@
     "tmdb": "TMDB 使用者評分",
     "needsKey": "<link>加入免費的 OMDb 金鑰</link>，即可在這裡看到 IMDb、Rotten Tomatoes 和 Metacritic 評分。",
     "problem": "暫時無法取得 IMDb、Rotten Tomatoes 和 Metacritic 評分，稍後會再試。"
+  },
+  "rename": {
+    "title": "重新命名檔案",
+    "sub": "依照 Plex 要求的方式為電影和影集命名，Matinee、Jellyfin、Emby 和 Kodi 也讀取同樣的名稱。在你選擇標題並按「重新命名」之前什麼都不會改變，每個標題都可以還原。",
+    "cardSub": "依照 Plex 的命名規則重新命名從 Radarr 和 Sonarr 移入或手動放入的檔案：每個標題一個資料夾、「標題 (年份)」以及 Season 01 資料夾。每項變更都會先給你看。",
+    "openPage": "開啟重新命名檔案",
+    "rules": "檔案如何命名",
+    "rulesSub": "這些是 Plex <a>電影</a>與<b>電視節目</b>指南中的名稱。資料夾保留 {tmdb-…}、{imdb-…} 或 {tvdb-…} 標籤，版本以 {edition-…} 命名，第一份旁邊的第二份依畫質命名，字幕和 .nfo 檔案會跟著影片移動。「不要動」中的標題、分成多張光碟的電影、花絮資料夾以及標題資料夾以外的檔案保持不變。",
+    "planAgain": "重新檢查",
+    "planning": "正在決定新名稱…",
+    "toRename_other": "{{count}} 個標題待重新命名",
+    "files_other": "{{count}} 個檔案和資料夾",
+    "named_other": "{{count}} 個名稱已正確",
+    "locked_other": "{{count}} 個在「不要動」中",
+    "none": "每個標題的名稱都符合 Plex 的要求，沒有需要重新命名的。",
+    "kind": {
+      "all": "全部",
+      "movie": "電影",
+      "series": "影集"
+    },
+    "search": "尋找標題",
+    "pickAll": "選取所有顯示的",
+    "pickNone": "不選顯示的",
+    "pick": "選取 {{name}}",
+    "changes_other": "{{count}} 項變更",
+    "folder": "資料夾",
+    "open": "開啟",
+    "more_other": "再顯示 {{count}} 個",
+    "blocked": {
+      "readOnly": "媒體庫資料夾為唯讀",
+      "sameName": "另一個標題使用了此名稱",
+      "moving": "正在移到另一個資料夾"
+    },
+    "go_other": "重新命名 {{count}} 個標題",
+    "goSub": "Box Office 會在背景逐一重新命名。Matinee 會保留觀看紀錄。",
+    "last": "上次重新命名",
+    "running": "正在重新命名… {{done}}/{{total}}",
+    "renamed_other": "已重新命名 {{count}} 個標題。",
+    "failed_other": "{{count}} 個標題無法重新命名，已保持原樣",
+    "putBack_other": "還原全部 {{count}} 個標題",
+    "keep": "保留新名稱",
+    "keepSub": "保留只會清空此清單，不會刪除任何內容。",
+    "deciding": "正在處理…"
   }
 }

@@ -4,6 +4,18 @@ What changed in Box Office, newest first. The format follows [Keep a Changelog](
 
 ## Unreleased
 
+### Added
+
+- **Rename files to Plex's naming rules.** **Settings → Library → Rename files** works out how every movie and show would be named the way [Plex's guides](https://support.plex.tv/articles/naming-and-organizing-your-movie-media-files/) ask, which Matinee, Jellyfin, Emby and Kodi read too: `Movies/Heat (1995)/Heat (1995).mkv`, `TV/Lost (2004)/Season 01/Lost (2004) - S01E01 - Pilot.mkv`, specials in `Specials`, two episodes in one file as `S01E01-E02`, editions as `{edition-Final Cut}`, and a second copy next to the first named for its quality. It lists every title whose folder or files would change, with each old and new name, and nothing changes until you pick titles and press **Rename**. Titles are renamed one at a time in the background; subtitles, `.nfo` files and pictures named for a video go along, and folders keep their `{tmdb-…}`, `{imdb-…}` or `{tvdb-…}` tags. A title whose files changed since the plan is left as it was, and any part of it already renamed goes back. **Put back all** undoes the last rename, and **Keep the new names** clears it. Titles on Do not touch, titles being moved to another folder, read-only library folders, movies split over discs, extras folders and files outside a title's folder are left alone. Names come from what Box Office has recorded, so the plan is quick on any library. Matinee keeps what's been watched across the rename. API: `GET /api/v1/renames/plan`, `POST /api/v1/renames` (`ids` from the plan), `GET /api/v1/renames`.
+
+### Changed
+
+- A file holding two or more episodes is now named `S01E01-E02`, as Plex writes it, instead of `S01E01E02`, by imports and Problem files alike. Files named the old way are still read.
+
+### Fixed
+
+- Putting back a Problem files fix that renamed a folder and then a file in it now undoes them in the order they were done, and removes a season folder the fix made once it's empty.
+
 ## [0.2.0] - 2026-12-21
 
 Six weeks of work since 0.1.0: scores from IMDb, Rotten Tomatoes and Metacritic, where to watch, second copies, space saver and clean-up rules, followed lists, home videos and photos, single sign-on and passkeys, the phone app with push notifications, PostgreSQL, subtitles, moving titles to a new drive, and many fixes.

@@ -51,7 +51,7 @@ Personal: each admin has their own.
 | Space saver: remove watched episodes | Move episodes everyone watching a show has finished to the recycle folder, for shows without their own choice | Settings → Library → `#space-saver` | Application | Advanced | Off | Matinee watch history; turning it on shows what goes first | Data |
 | Recycle folders: delete replaced copies | When copies set aside in `.recycle` are deleted for good | Settings → Library → `#recycle` | Application | Basic | After 7 days | — | Data |
 
-Quality check (`#quality-check`), Problem files (`#problems`), the titles file (`#titles-file`) and indexer statistics (`#indexer-stats`) are actions or reports, not settings.
+Quality check (`#quality-check`), Problem files (`#problems`), Rename files (`#rename`), the titles file (`#titles-file`) and indexer statistics (`#indexer-stats`) are actions or reports, not settings.
 
 ## Downloads
 

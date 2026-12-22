@@ -16,6 +16,7 @@ import { ScanButton, scannable } from './LibraryScan'
 import { GameCheckButton } from './Games'
 import { EreaderSettingsCard } from './Ereaders'
 import { ProblemsCard } from './Problems'
+import { RenameCard } from './Rename'
 import { QualityCheckCard } from './QualityCheck'
 import { SubtitleSettingsCard } from './Subtitles'
 import { ListsCard } from './Lists'
@@ -77,6 +78,7 @@ const sections: SectionDef[] = [
       { id: 'lists', el: <ListsCard />, keys: ['lists.address', 'lists.ask', 'lists.traktClient'], terms: ['Trakt', 'Plex', 'TMDB', 'watchlist', 'import list', 'Watchlistarr'] },
       { id: 'titles-file', el: <TitlesFileCard />, keys: ['titlesFile.toAdd', 'titlesFile.search'], terms: ['CSV', 'JSON', 'export', 'import', 'spreadsheet', 'Excel'] },
       { id: 'problems', el: <ProblemsCard /> },
+      { id: 'rename', el: <RenameCard />, keys: ['rename.rules'], terms: ['rename', 'naming', 'file names', 'Plex', 'Jellyfin', 'Sonarr', 'Radarr', 'organize'] },
       { id: 'quality-check', el: <QualityCheckCard />, keys: ['title.quality', 'qualityCheck.corrections'], terms: ['ffprobe', 'FFmpeg', 'HDR', 'Dolby Vision', 'MediaInfo', '4K', '1080p'] },
       { id: 'subtitles', el: <SubtitleSettingsCard />, keys: ['subtitles.languages', 'subtitles.preferSdh', 'subtitles.dailyLimit', 'subtitles.apiKey'], terms: ['Bazarr', 'OpenSubtitles', 'Podnapisi', 'SRT', 'SDH', 'captions', 'CC'] },
       { id: 'tracks', el: <TracksCard />, keys: ['tracks.on', 'tracks.languages'], terms: ['Muxarr', 'striptracks', 'Tdarr', 'remux', 'audio tracks', 'dub', 'MKVToolNix', 'mkvmerge'] },

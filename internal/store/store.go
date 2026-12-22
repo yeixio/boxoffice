@@ -165,6 +165,7 @@ func migrateSchema(ctx context.Context, db schemaRunner, postgres bool) error {
 		{"media_files", "guessed", "INTEGER NOT NULL DEFAULT -1"},
 		{"problem_fixes", "kind", "TEXT NOT NULL DEFAULT ''"},
 		{"problem_fixes", "detail", "TEXT NOT NULL DEFAULT ''"},
+		{"problem_fix_files", "seq", "INTEGER NOT NULL DEFAULT 0"},
 		{"title_wants", "problem", "TEXT NOT NULL DEFAULT ''"},
 		{"title_wants", "language", "TEXT NOT NULL DEFAULT ''"},
 		{"title_wants", "reported_by", "TEXT NOT NULL DEFAULT ''"},

@@ -3051,5 +3051,48 @@
     "tmdb": "Điểm của người dùng TMDB",
     "needsKey": "<link>Thêm khóa OMDb miễn phí</link> để xem điểm IMDb, Rotten Tomatoes và Metacritic tại đây.",
     "problem": "Hiện chưa lấy được điểm IMDb, Rotten Tomatoes và Metacritic. Sẽ thử lại sau."
+  },
+  "rename": {
+    "title": "Đổi tên tệp",
+    "sub": "Đặt tên phim và chương trình theo cách Plex yêu cầu, và Matinee, Jellyfin, Emby, Kodi cũng đọc các tên này. Không gì thay đổi cho đến khi bạn chọn tựa và bấm Đổi tên, và mỗi tựa đều có thể trả lại như cũ.",
+    "cardSub": "Đổi tên những gì chuyển từ Radarr và Sonarr sang hoặc được đặt vào bằng tay theo quy tắc đặt tên của Plex: mỗi tựa một thư mục, “Tựa (Năm)” và thư mục Season 01. Bạn thấy mọi thay đổi trước.",
+    "openPage": "Mở Đổi tên tệp",
+    "rules": "Cách đặt tên tệp",
+    "rulesSub": "Đây là các tên trong hướng dẫn của Plex cho <a>phim</a> và <b>chương trình TV</b>. Thư mục giữ thẻ {tmdb-…}, {imdb-…} hoặc {tvdb-…}, phiên bản được đặt tên bằng {edition-…}, bản thứ hai cạnh bản đầu được đặt theo chất lượng, còn phụ đề và tệp .nfo đi theo video của chúng. Các tựa ở Không động vào, phim chia nhiều đĩa, thư mục nội dung thêm và tệp nằm ngoài thư mục của tựa được giữ nguyên.",
+    "planAgain": "Xem lại",
+    "planning": "Đang tính tên mới…",
+    "toRename_other": "{{count}} tựa cần đổi tên",
+    "files_other": "{{count}} tệp và thư mục",
+    "named_other": "{{count}} đã đúng tên",
+    "locked_other": "{{count}} ở Không động vào",
+    "none": "Mọi tựa đều đã được đặt tên như Plex yêu cầu. Không có gì để đổi tên.",
+    "kind": {
+      "all": "Tất cả",
+      "movie": "Phim",
+      "series": "Chương trình"
+    },
+    "search": "Tìm tựa",
+    "pickAll": "Chọn tất cả đang hiện",
+    "pickNone": "Bỏ chọn tất cả đang hiện",
+    "pick": "Chọn {{name}}",
+    "changes_other": "{{count}} thay đổi",
+    "folder": "thư mục",
+    "open": "Mở",
+    "more_other": "Hiện thêm {{count}}",
+    "blocked": {
+      "readOnly": "Thư mục thư viện chỉ đọc",
+      "sameName": "Một tựa khác có tên này",
+      "moving": "Đang được chuyển sang thư mục khác"
+    },
+    "go_other": "Đổi tên {{count}} tựa",
+    "goSub": "Box Office đổi tên lần lượt từng tựa ở chế độ nền. Matinee vẫn giữ những gì đã xem.",
+    "last": "Lần đổi tên gần nhất",
+    "running": "Đang đổi tên… {{done}}/{{total}}",
+    "renamed_other": "Đã đổi tên {{count}} tựa.",
+    "failed_other": "{{count}} tựa không đổi tên được và được giữ nguyên",
+    "putBack_other": "Trả lại cả {{count}} tựa",
+    "keep": "Giữ tên mới",
+    "keepSub": "Giữ chỉ xóa danh sách này; không có gì bị xóa.",
+    "deciding": "Đang xử lý…"
   }
 }

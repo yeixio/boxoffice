@@ -3051,5 +3051,48 @@
     "tmdb": "TMDB 用户评分",
     "needsKey": "<link>添加免费的 OMDb 密钥</link>，即可在这里看到 IMDb、Rotten Tomatoes 和 Metacritic 评分。",
     "problem": "暂时无法获取 IMDb、Rotten Tomatoes 和 Metacritic 评分，稍后会再试。"
+  },
+  "rename": {
+    "title": "重命名文件",
+    "sub": "按 Plex 要求的方式给电影和剧集命名，Matinee、Jellyfin、Emby 和 Kodi 也读取同样的名称。在你选择标题并按“重命名”之前什么都不会改变，每个标题都可以恢复原样。",
+    "cardSub": "按照 Plex 的命名规则重命名从 Radarr 和 Sonarr 迁移来或手动放入的文件：每个标题一个文件夹、“标题 (年份)”以及 Season 01 文件夹。每处更改都会先给你看。",
+    "openPage": "打开重命名文件",
+    "rules": "文件如何命名",
+    "rulesSub": "这些是 Plex <a>电影</a>和<b>电视剧</b>指南中的名称。文件夹保留其 {tmdb-…}、{imdb-…} 或 {tvdb-…} 标签，版本用 {edition-…} 命名，第一份旁边的第二份按画质命名，字幕和 .nfo 文件随视频一起移动。“不要动”中的标题、分成多张光盘的电影、花絮文件夹以及标题文件夹之外的文件保持不变。",
+    "planAgain": "重新检查",
+    "planning": "正在确定新名称…",
+    "toRename_other": "{{count}} 个标题待重命名",
+    "files_other": "{{count}} 个文件和文件夹",
+    "named_other": "{{count}} 个名称已正确",
+    "locked_other": "{{count}} 个在“不要动”中",
+    "none": "每个标题的名称都符合 Plex 的要求，没有需要重命名的。",
+    "kind": {
+      "all": "全部",
+      "movie": "电影",
+      "series": "剧集"
+    },
+    "search": "查找标题",
+    "pickAll": "选择所有显示的",
+    "pickNone": "不选显示的",
+    "pick": "选择 {{name}}",
+    "changes_other": "{{count}} 处更改",
+    "folder": "文件夹",
+    "open": "打开",
+    "more_other": "再显示 {{count}} 个",
+    "blocked": {
+      "readOnly": "媒体库文件夹为只读",
+      "sameName": "另一个标题使用了此名称",
+      "moving": "正在移动到另一个文件夹"
+    },
+    "go_other": "重命名 {{count}} 个标题",
+    "goSub": "Box Office 会在后台逐个重命名。Matinee 会保留观看记录。",
+    "last": "上次重命名",
+    "running": "正在重命名… {{done}}/{{total}}",
+    "renamed_other": "已重命名 {{count}} 个标题。",
+    "failed_other": "{{count}} 个标题无法重命名，已保持原样",
+    "putBack_other": "恢复全部 {{count}} 个标题",
+    "keep": "保留新名称",
+    "keepSub": "保留只会清空此列表，不会删除任何内容。",
+    "deciding": "正在处理…"
   }
 }

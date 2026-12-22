@@ -3051,5 +3051,48 @@
     "tmdb": "Rating pengguna TMDB",
     "needsKey": "<link>Tambahkan kunci OMDb gratis</link> untuk melihat skor IMDb, Rotten Tomatoes, dan Metacritic di sini.",
     "problem": "Skor IMDb, Rotten Tomatoes, dan Metacritic tidak bisa diambil saat ini. Akan dicoba lagi nanti."
+  },
+  "rename": {
+    "title": "Ganti nama file",
+    "sub": "Memberi nama film dan acara seperti yang diminta Plex, yang juga dibaca Matinee, Jellyfin, Emby, dan Kodi. Tidak ada yang berubah sampai Anda memilih judul dan menekan Ganti nama, dan setiap judul bisa dikembalikan.",
+    "cardSub": "Ganti nama yang datang dari Radarr dan Sonarr, atau dimasukkan secara manual, sesuai aturan penamaan Plex: satu folder per judul, “Judul (Tahun)”, dan folder Season 01. Anda melihat setiap perubahan lebih dulu.",
+    "openPage": "Buka Ganti nama file",
+    "rules": "Cara file diberi nama",
+    "rulesSub": "Ini adalah nama dari panduan Plex untuk <a>film</a> dan <b>acara TV</b>. Folder mempertahankan tag {tmdb-…}, {imdb-…}, atau {tvdb-…}, edisi diberi nama dengan {edition-…}, salinan kedua di samping yang pertama diberi nama menurut kualitasnya, dan subtitle serta file .nfo ikut bersama videonya. Judul di Jangan sentuh, film yang terbagi di beberapa disk, folder ekstra, dan file di luar folder judul dibiarkan apa adanya.",
+    "planAgain": "Lihat lagi",
+    "planning": "Menentukan nama baru…",
+    "toRename_other": "{{count}} judul perlu diganti nama",
+    "files_other": "{{count}} file dan folder",
+    "named_other": "{{count}} sudah bernama benar",
+    "locked_other": "{{count}} di Jangan sentuh",
+    "none": "Setiap judul sudah diberi nama seperti yang diminta Plex. Tidak ada yang perlu diganti.",
+    "kind": {
+      "all": "Semua",
+      "movie": "Film",
+      "series": "Acara"
+    },
+    "search": "Cari judul",
+    "pickAll": "Pilih semua yang tampil",
+    "pickNone": "Jangan pilih yang tampil",
+    "pick": "Pilih {{name}}",
+    "changes_other": "{{count}} perubahan",
+    "folder": "folder",
+    "open": "Buka",
+    "more_other": "Tampilkan {{count}} lagi",
+    "blocked": {
+      "readOnly": "Folder pustaka hanya-baca",
+      "sameName": "Judul lain memakai nama ini",
+      "moving": "Sedang dipindahkan ke folder lain"
+    },
+    "go_other": "Ganti nama {{count}} judul",
+    "goSub": "Box Office mengganti namanya satu per satu di latar belakang. Matinee tetap menyimpan apa yang sudah ditonton.",
+    "last": "Penggantian nama terakhir",
+    "running": "Mengganti nama… {{done}} dari {{total}}",
+    "renamed_other": "{{count}} judul sudah diganti nama.",
+    "failed_other": "{{count}} judul tidak bisa diganti nama dan dibiarkan seperti semula",
+    "putBack_other": "Kembalikan semua {{count}} judul",
+    "keep": "Simpan nama baru",
+    "keepSub": "Menyimpan hanya mengosongkan daftar ini; tidak ada yang dihapus.",
+    "deciding": "Sedang diproses…"
   }
 }
