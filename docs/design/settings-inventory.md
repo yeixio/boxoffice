@@ -57,7 +57,7 @@ Quality check (`#quality-check`), Problem files (`#problems`), the titles file (
 
 | Name | Description | Where | Scope | Level | Default | Dependencies | Impact |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Built-in downloader on | Download with Box Office's own Usenet downloader | Settings → Downloads → `#downloads` | Application | Basic | Off | A news server | Behaviour |
+| Built-in downloader on | Download with Box Office's own Usenet downloader | Settings → Downloads → `#downloads` | Application | Basic | Off | A news server, or torrents on | Behaviour |
 | Paused | Stop downloading for now | Downloads page; Settings → Downloads | Application | Basic | Off | — | Behaviour |
 | Speed limit | Highest download speed | Settings → Downloads → `#downloads` | Application | Basic | 0 (no limit) | Overridden by the speed schedule | Behaviour |
 | Import when done | Move finished downloads into the library | Settings → Downloads → `#downloads` | Application | Basic | Off | Root folders | Data |
@@ -69,6 +69,14 @@ Quality check (`#quality-check`), Problem files (`#problems`), the titles file (
 | News servers | Usenet servers, connections, block/backup use | Settings → Downloads → `#news-servers` | Resource | Basic | None | — | Security (stores a password) |
 | Download apps | SABnzbd, NZBGet, qBittorrent and the like | Settings → Downloads → `#download-clients` | Resource | Basic | None | — | Security (stores a password or key) |
 | PlayOn Cloud | Bring in finished PlayOn Cloud recordings; the account's email and password | Settings → Downloads → `#playon` | Application | Advanced | Off | A PlayOn Cloud account; counts toward the data cap | Behaviour, Security (stores a password) |
+| Download torrents | Search Torznab indexers and download torrents with Box Office's own torrent engine (`torrents_enabled`) | Settings → Downloads → `#torrents` | Application | Basic | Off | A Torznab indexer; peers see the internet address | Behaviour, Security |
+| Prefer Usenet | Between equally good releases, take the Usenet one (`torrents_no_preference` off) | Settings → Downloads → `#torrents` | Application | Advanced | On | Download torrents | Behaviour |
+| Seed until it's shared | Seeding ratio goal (`torrents_seed_ratio`) | Settings → Downloads → `#torrents` | Application | Advanced | 1.0 | Never below the indexer's minimum ratio | Behaviour, Data (deletes the torrent's own copy when done) |
+| Or seed for | Seeding time goal in hours (`torrents_seed_hours`) | Settings → Downloads → `#torrents` | Application | Advanced | 24 | Never below the indexer's minimum seed time | Behaviour |
+| At once | Torrents downloading at the same time (`torrents_active`) | Settings → Downloads → `#torrents` | Application | Advanced | 3 | — | Behaviour |
+| Fewest seeders | Turn down torrents fewer people share whole (`torrents_min_seeders`) | Settings → Downloads → `#torrents` | Application | Advanced | 1 | — | Behaviour |
+| Upload limit | Highest torrent upload speed (`torrents_upload_kb`) | Settings → Downloads → `#torrents` | Application | Advanced | 0 (no limit) | Counts toward the data cap | Behaviour |
+| Torrent port | TCP and UDP port other peers connect to (`torrents_port`) | Settings → Downloads → `#torrents` | Application | Admin | 6881 | Takes effect on restart; forward it on the router | Security |
 
 ## Searching
 

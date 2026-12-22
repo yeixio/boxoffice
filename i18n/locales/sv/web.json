@@ -130,7 +130,11 @@
     "inQueue": "I kön",
     "grab": "Hämta",
     "preferred": "Profilen föredrar: {{words}}",
-    "avoided": "Profilen undviker: {{words}}. Väljs bara när det inte finns något annat i den här kvaliteten."
+    "avoided": "Profilen undviker: {{words}}. Väljs bara när det inte finns något annat i den här kvaliteten.",
+    "torrent": "Torrent",
+    "seeders": "Seeders: {{n}}",
+    "seedersSort": "Seeders",
+    "freeleech": "Freeleech"
   },
   "remove": {
     "deletesFolder_one": "Tar bort mappen <code>{{folder}}</code> och allt i den: <strong>{{count}} fil</strong>, <strong>{{size}}</strong>.",
@@ -1578,6 +1582,29 @@
       "nameHint": "Lämna tomt för att namnge den efter appen.",
       "use": "Använd",
       "categoryPlaceholder": "movies, tv"
+    },
+    "tor": {
+      "title": "Torrenter",
+      "sub": "Box Office laddar ner torrenter själv, bredvid Usenet, och delar dem sedan vidare ett tag. Av tills du slår på det.",
+      "enable": "Ladda ner torrenter",
+      "enableHint": "Sök även i dina Torznab-indexerare och ta torrenterna de hittar. Alla som delar en torrent kan se din internetadress; om det spelar roll för dig, kör Box Office bakom ett VPN.",
+      "preferUsenet": "Föredra Usenet",
+      "preferUsenetHint": "När en Usenet-release och en torrent är lika bra, ta Usenet-releasen.",
+      "ratio": "Seeda tills delad",
+      "ratioHint": "Hur många gånger dess storlek som skickas till andra. 0 för inget mål.",
+      "ratioSuffix": "gånger dess storlek",
+      "hours": "Eller seeda i",
+      "hoursHint": "Seedningen slutar vid det som nås först, men aldrig före det indexeraren kräver. Båda på 0 slutar så fort den är nedladdad. Det torrenter skickar räknas mot datataket.",
+      "hoursSuffix": "timmar",
+      "active": "Samtidigt",
+      "activeHint": "Hur många torrenter som laddas ner samtidigt. Usenet-nedladdningar fortsätter bredvid.",
+      "seeders": "Minst seeders",
+      "seedersHint": "Avvisa torrenter som för få delar helt: de är långsamma eller blir aldrig klara.",
+      "upload": "Uppladdningsgräns",
+      "uploadHint": "Lämna 0 för ingen gräns. Nedladdning följer hastighetsgränsen och schemat ovan.",
+      "port": "Port",
+      "portHint": "Där andras torrentappar når Box Office, TCP och UDP. Vidarebefordra den i routern för snabbare nedladdningar. En ändring gäller när Box Office startar om.",
+      "listening": "Lyssnar på port {{port}}."
     }
   },
   "move": {
@@ -1851,7 +1878,18 @@
     },
     "pinnedTop": "Flyttad till toppen",
     "pinnedBottom": "Flyttad till botten",
-    "unpin": "Tillbaka till sin plats i ordningen"
+    "unpin": "Tillbaka till sin plats i ordningen",
+    "torrent": "Torrent",
+    "seeding": {
+      "title": "Seedar",
+      "sub": "Torrenter som delar det de laddade ner. Var och en slutar av sig själv när den delat nog, och dess egen kopia av filerna tas bort. Det som kom in i biblioteket stannar.",
+      "shared": "Delat {{ratio}}× dess storlek",
+      "seeded": "seedat {{time}}",
+      "goal": "mål {{goal}}",
+      "checking": "Kontrollerar sina filer",
+      "held": "Väntar",
+      "stop": "Sluta seeda"
+    }
   },
   "req": {
     "tabs": {

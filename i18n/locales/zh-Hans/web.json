@@ -121,7 +121,11 @@
     "inQueue": "在队列中",
     "grab": "抓取",
     "preferred": "画质配置优先：{{words}}",
-    "avoided": "画质配置避开：{{words}}。只在这个画质没有其他选择时才选。"
+    "avoided": "画质配置避开：{{words}}。只在这个画质没有其他选择时才选。",
+    "torrent": "种子",
+    "seeders": "做种者：{{n}}",
+    "seedersSort": "做种者",
+    "freeleech": "Freeleech"
   },
   "remove": {
     "deletesFolder_other": "删除文件夹 <code>{{folder}}</code> 及其中所有内容：<strong>{{count}} 个文件</strong>，<strong>{{size}}</strong>。",
@@ -1488,6 +1492,29 @@
       "nameHint": "留空则以应用名命名。",
       "use": "使用",
       "categoryPlaceholder": "movies, tv"
+    },
+    "tor": {
+      "title": "种子",
+      "sub": "Box Office 会在 Usenet 之外自己下载种子，并在之后做种一段时间。打开之前保持关闭。",
+      "enable": "下载种子",
+      "enableHint": "同时搜索你的 Torznab 索引器，并获取它们找到的种子。共享种子的每个人都能看到你的网络地址；如果你在意，请让 Box Office 通过 VPN 运行。",
+      "preferUsenet": "优先 Usenet",
+      "preferUsenetHint": "Usenet 发布和种子同样好时，选择 Usenet 的。",
+      "ratio": "做种到分享率",
+      "ratioHint": "向他人发送其大小的多少倍。0 表示没有目标。",
+      "ratioSuffix": "倍于其大小",
+      "hours": "或做种时长",
+      "hoursHint": "做种在先达到的那个目标停止，但绝不会早于索引器的要求。两者都为 0 则下载完即停止。种子发送的数据计入流量上限。",
+      "hoursSuffix": "小时",
+      "active": "同时",
+      "activeHint": "同时下载多少个种子。Usenet 下载在旁边照常进行。",
+      "seeders": "最少做种者",
+      "seedersHint": "拒绝完整共享人数太少的种子：它们很慢，或永远下不完。",
+      "upload": "上传限速",
+      "uploadHint": "保持 0 表示不限速。下载遵循上方的限速和时间表。",
+      "port": "端口",
+      "portHint": "其他人的种子应用通过此端口连接 Box Office（TCP 和 UDP）。在路由器上转发它可加快下载。更改在 Box Office 重启后生效。",
+      "listening": "正在监听端口 {{port}}。"
     }
   },
   "move": {
@@ -1754,7 +1781,18 @@
     },
     "pinnedTop": "已移到顶部",
     "pinnedBottom": "已移到底部",
-    "unpin": "回到顺序中的位置"
+    "unpin": "回到顺序中的位置",
+    "torrent": "种子",
+    "seeding": {
+      "title": "做种中",
+      "sub": "正在分享已下载内容的种子。每个分享足够后会自动停止，并删除它自己的那份文件。已进入媒体库的保留。",
+      "shared": "已分享其大小的 {{ratio}}×",
+      "seeded": "已做种 {{time}}",
+      "goal": "目标 {{goal}}",
+      "checking": "正在检查文件",
+      "held": "等待中",
+      "stop": "停止做种"
+    }
   },
   "req": {
     "tabs": {

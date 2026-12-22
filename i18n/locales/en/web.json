@@ -130,7 +130,11 @@
     "inQueue": "In the queue",
     "grab": "Grab",
     "preferred": "The profile prefers: {{words}}",
-    "avoided": "The profile avoids: {{words}}. Picked only when there's nothing else of this quality."
+    "avoided": "The profile avoids: {{words}}. Picked only when there's nothing else of this quality.",
+    "torrent": "Torrent",
+    "seeders": "Seeders: {{n}}",
+    "seedersSort": "Seeders",
+    "freeleech": "Freeleech"
   },
   "remove": {
     "deletesFolder_one": "Deletes the folder <code>{{folder}}</code> and everything in it: <strong>{{count}} file</strong>, <strong>{{size}}</strong>.",
@@ -1578,6 +1582,29 @@
       "nameHint": "Leave it blank to name it after the app.",
       "use": "Use it",
       "categoryPlaceholder": "movies, tv"
+    },
+    "tor": {
+      "title": "Torrents",
+      "sub": "Box Office downloads torrents itself, beside Usenet, and shares them back for a while. Off until you turn it on.",
+      "enable": "Download torrents",
+      "enableHint": "Search your Torznab indexers too, and take the torrents they find. Everyone sharing a torrent can see your internet address; if that matters to you, run Box Office behind a VPN.",
+      "preferUsenet": "Prefer Usenet",
+      "preferUsenetHint": "When a Usenet release and a torrent are equally good, take the Usenet one.",
+      "ratio": "Seed until it's shared",
+      "ratioHint": "How many times its size to send to others. 0 for no goal.",
+      "ratioSuffix": "times its size",
+      "hours": "Or seed for",
+      "hoursHint": "Seeding stops at whichever comes first, but never before the indexer asks. Both at 0 stops once it's downloaded. What torrents send counts toward the data cap.",
+      "hoursSuffix": "hours",
+      "active": "At once",
+      "activeHint": "How many torrents download at the same time. Usenet downloads go on beside them.",
+      "seeders": "Fewest seeders",
+      "seedersHint": "Turn down torrents fewer people share whole: they're slow, or never finish.",
+      "upload": "Upload limit",
+      "uploadHint": "Leave it at 0 for no limit. Downloading follows the speed limit and schedule above.",
+      "port": "Port",
+      "portHint": "Where other people's torrent apps reach Box Office, TCP and UDP. Forward it on your router for faster downloads. A change takes effect when Box Office restarts.",
+      "listening": "Listening on port {{port}}."
     }
   },
   "move": {
@@ -1851,7 +1878,18 @@
     },
     "pinnedTop": "Moved to the top",
     "pinnedBottom": "Moved to the bottom",
-    "unpin": "Back to its place in the download order"
+    "unpin": "Back to its place in the download order",
+    "torrent": "Torrent",
+    "seeding": {
+      "title": "Seeding",
+      "sub": "Torrents sharing what they downloaded. Each stops by itself once it has shared enough, and its own copy of the files goes. What went into the library stays.",
+      "shared": "Shared {{ratio}}× its size",
+      "seeded": "seeded {{time}}",
+      "goal": "goal {{goal}}",
+      "checking": "Checking its files",
+      "held": "Waiting",
+      "stop": "Stop seeding"
+    }
   },
   "req": {
     "tabs": {

@@ -9,7 +9,7 @@ import { api, del, get, post, put, type Status, type MediaType, type MediaTypeKe
 import { bytes, day } from '../format'
 import { AddRulesCard } from './AddRules'
 import { monitorOptions, useProfiles, useQualities, useRootFolders, useShowDefaults } from '../hooks'
-import { AutoSearchSettings, Connections, DataCapSettingsCard, DownloadSettings, NumberField } from './Connections'
+import { AutoSearchSettings, Connections, DataCapSettingsCard, DownloadSettings, NumberField, TorrentSettingsCard } from './Connections'
 import { SpeedScheduleCard } from './SpeedSchedule'
 import { DownloadOrderCard } from './DownloadOrder'
 import { ScanButton, scannable } from './LibraryScan'
@@ -90,6 +90,13 @@ const sections: SectionDef[] = [
     id: 'downloads',
     cards: [
       { id: 'downloads', el: <DownloadSettings />, inner: true, terms: ['Usenet', 'NZB'] },
+      {
+        id: 'torrents',
+        el: <TorrentSettingsCard />,
+        inner: true,
+        keys: ['conn.tor.preferUsenet', 'conn.tor.ratio', 'conn.tor.hours', 'conn.tor.active', 'conn.tor.seeders', 'conn.tor.upload', 'conn.tor.port'],
+        terms: ['BitTorrent', 'torrent', 'Torznab', 'qBittorrent', 'Transmission', 'Deluge', 'seed', 'seeding', 'ratio', 'magnet', 'VPN', 'port forwarding', 'peers'],
+      },
       { id: 'speed-schedule', el: <SpeedScheduleCard />, inner: true, keys: ['speed.from', 'speed.to', 'speed.full', 'speed.limit', 'speed.pause', 'speed.add', 'speed.example'], terms: ['bandwidth', 'throttle', 'speed limit', 'MB/s'] },
       { id: 'download-order', el: <DownloadOrderCard />, inner: true, keys: ['order.newDays', 'order.preempt', 'order.groups.upgrades', 'order.groups.fixes'], terms: ['priority', 'prioritize', 'queue', 'PROPER', 'REPACK'] },
       {

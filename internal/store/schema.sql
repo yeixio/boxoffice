@@ -316,6 +316,30 @@ CREATE TABLE IF NOT EXISTS downloads (
 );
 CREATE INDEX IF NOT EXISTS downloads_status ON downloads (status, position);
 
+-- Torrents Box Office downloads and seeds itself, by the download they're
+-- for. A torrent outlives its download's place in the history: it seeds
+-- from its own folder (under the downloads folder's _torrents) until it's
+-- shared as much as asked, then its files go. The .torrent itself is kept
+-- beside the NZBs, by download id.
+CREATE TABLE IF NOT EXISTS torrents (
+	download_id   BIGINT PRIMARY KEY,
+	name          TEXT NOT NULL,
+	info_hash     TEXT NOT NULL,
+	magnet        TEXT NOT NULL DEFAULT '',  -- what it was added from, until its files are known
+	folder        TEXT NOT NULL DEFAULT '',  -- its folder in _torrents
+	size          BIGINT NOT NULL DEFAULT 0,
+	indexer       TEXT NOT NULL DEFAULT '',
+	private       INTEGER NOT NULL DEFAULT 0,
+	state         TEXT NOT NULL DEFAULT 'downloading', -- downloading, seeding, done
+	uploaded      BIGINT NOT NULL DEFAULT 0, -- bytes sent to others, all told
+	downloaded    BIGINT NOT NULL DEFAULT 0,
+	min_ratio     DOUBLE PRECISION NOT NULL DEFAULT 0, -- what the indexer asks it be shared to, if it asks
+	min_seed_secs BIGINT NOT NULL DEFAULT 0,
+	seeded_secs   BIGINT NOT NULL DEFAULT 0, -- time spent seeding, all told
+	added_at      BIGINT NOT NULL,
+	finished_at   BIGINT NOT NULL DEFAULT 0  -- when it stopped seeding
+);
+
 -- What Box Office tells people about: a download starting, a title arriving
 -- in the library, a download that failed or looked unsafe. Matinee reads
 -- them (GET /radarr/api/v3/boxoffice/notifications) and passes them on to

@@ -130,7 +130,7 @@ func (s *Service) syncRSS(ctx context.Context) RSSResult {
 	now := time.Now()
 	asked := 0
 	for _, ix := range all {
-		if !ix.EnableRSS || ix.Protocol != "usenet" || ix.APIKey == "" {
+		if !ix.EnableRSS || ix.APIKey == "" || ix.Protocol != "usenet" && (ix.Protocol != store.ProtocolTorrent || !s.torrents().Enabled) {
 			continue
 		}
 		if sts[ix.ID].Resting(now) {
@@ -350,7 +350,9 @@ func (s *Service) takeFromFeed(ctx context.Context, a AutoSettings, releases []R
 	}
 	var out Results
 	for _, r := range releases {
-		r.Protocol = "usenet"
+		if r.Protocol == "" {
+			r.Protocol = "usenet"
+		}
 		if season, eps, ok := releaseEpisode(r.Title); ok {
 			var matched int64 // the one show it's taken for
 			for _, sw := range shows {

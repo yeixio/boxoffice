@@ -130,7 +130,11 @@
     "inQueue": "Jonossa",
     "grab": "Nouda",
     "preferred": "Profiili suosii: {{words}}",
-    "avoided": "Profiili välttää: {{words}}. Valitaan vain, kun tässä laadussa ei ole muuta."
+    "avoided": "Profiili välttää: {{words}}. Valitaan vain, kun tässä laadussa ei ole muuta.",
+    "torrent": "Torrent",
+    "seeders": "Jakajia: {{n}}",
+    "seedersSort": "Jakajat",
+    "freeleech": "Freeleech"
   },
   "remove": {
     "deletesFolder_one": "Poistaa kansion <code>{{folder}}</code> ja kaiken sen sisällön: <strong>{{count}} tiedosto</strong>, <strong>{{size}}</strong>.",
@@ -1578,6 +1582,29 @@
       "nameHint": "Jätä tyhjäksi nimetäksesi sen sovelluksen mukaan.",
       "use": "Käytä",
       "categoryPlaceholder": "movies, tv"
+    },
+    "tor": {
+      "title": "Torrentit",
+      "sub": "Box Office lataa torrentit itse Usenetin rinnalla ja jakaa niitä sitten jonkin aikaa. Pois päältä, kunnes kytket sen päälle.",
+      "enable": "Lataa torrentteja",
+      "enableHint": "Hae myös Torznab-indeksoijistasi ja ota niiden löytämät torrentit. Kaikki torrentin jakajat näkevät internetosoitteesi; jos se on sinulle tärkeää, käytä Box Officea VPN:n takana.",
+      "preferUsenet": "Suosi Usenetiä",
+      "preferUsenetHint": "Kun Usenet-julkaisu ja torrent ovat yhtä hyviä, ota Usenet-julkaisu.",
+      "ratio": "Jaa, kunnes jaettu",
+      "ratioHint": "Kuinka monta kertaa sen koko lähetetään muille. 0, jos tavoitetta ei ole.",
+      "ratioSuffix": "kertaa sen koko",
+      "hours": "Tai jaa ajan",
+      "hoursHint": "Jakaminen loppuu siihen, kumpi täyttyy ensin, mutta ei koskaan ennen kuin indeksoija pyytää. Molemmat nollassa lopettaa heti latauksen jälkeen. Torrenttien lähettämä data lasketaan datakattoon.",
+      "hoursSuffix": "tuntia",
+      "active": "Yhtä aikaa",
+      "activeHint": "Kuinka monta torrenttia latautuu samanaikaisesti. Usenet-lataukset jatkuvat rinnalla.",
+      "seeders": "Vähintään jakajia",
+      "seedersHint": "Hylkää torrentit, joita harva jakaa kokonaisena: ne ovat hitaita tai eivät valmistu koskaan.",
+      "upload": "Lähetysraja",
+      "uploadHint": "Jätä 0, jos rajaa ei ole. Lataaminen noudattaa yllä olevaa nopeusrajaa ja aikataulua.",
+      "port": "Portti",
+      "portHint": "Tästä muiden torrent-sovellukset tavoittavat Box Officen, TCP ja UDP. Ohjaa se reitittimessä nopeampia latauksia varten. Muutos tulee voimaan, kun Box Office käynnistyy uudelleen.",
+      "listening": "Kuuntelee porttia {{port}}."
     }
   },
   "move": {
@@ -1851,7 +1878,18 @@
     },
     "pinnedTop": "Siirretty ylös",
     "pinnedBottom": "Siirretty alas",
-    "unpin": "Takaisin paikalleen järjestyksessä"
+    "unpin": "Takaisin paikalleen järjestyksessä",
+    "torrent": "Torrent",
+    "seeding": {
+      "title": "Jakaa",
+      "sub": "Torrentit, jotka jakavat lataamaansa. Kukin loppuu itsestään jaettuaan tarpeeksi, ja sen oma kopio tiedostoista poistetaan. Kirjastoon menneet jäävät.",
+      "shared": "Jaettu {{ratio}}× sen koko",
+      "seeded": "jaettu {{time}}",
+      "goal": "tavoite {{goal}}",
+      "checking": "Tarkistaa tiedostojaan",
+      "held": "Odottaa",
+      "stop": "Lopeta jakaminen"
+    }
   },
   "req": {
     "tabs": {

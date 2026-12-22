@@ -5,7 +5,7 @@ import { Trans, useTranslation } from 'react-i18next'
 import { useState, type ReactNode } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { AlertTriangle, CircleCheck, Pencil, Plus, Trash2 } from 'lucide-react'
-import { del, get, post, put, type AutoSearch, type Connections as ConnectionsData, type DataCapSettings, type DownloadClient, type IndexerCaps, type Indexer, type IndexerState, type UsenetServer } from '../api'
+import { del, get, post, put, type AutoSearch, type Connections as ConnectionsData, type DataCapSettings, type DownloadClient, type IndexerCaps, type Indexer, type IndexerState, type TorrentSettings, type UsenetServer } from '../api'
 import { bytes, clock, gb, when } from '../format'
 import { formatList, formatLocale } from '../i18n'
 import { Badge, Button, Card, ErrorNote, Field, Input, Modal, Select, Toggle } from '../ui'
@@ -48,7 +48,7 @@ export function DownloadSettings() {
             <>
               {t('conn.dl.enable')}
               <span className="block text-xs text-muted">
-                {d.data.newsServers === 0 ? t('conn.dl.addServer') : t('conn.dl.enableHint')}
+                {d.data.newsServers === 0 && !d.data.torrents?.enabled ? t('conn.dl.addServer') : t('conn.dl.enableHint')}
               </span>
             </>
           }
@@ -133,9 +133,123 @@ export function DownloadSettings() {
   )
 }
 
+// ---- torrents ----
+
+export function TorrentSettingsCard() {
+  const qc = useQueryClient()
+  const { t } = useTranslation()
+  const d = useDownloads()
+  const [upload, setUpload] = useState<string | null>(null)
+  const save = useMutation({
+    mutationFn: (s: Partial<TorrentSettings>) => put('/downloads/torrents', { ...d.data!.torrents, ...s }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['downloads'] }),
+  })
+  if (!d.data?.torrents) return null
+  const s = d.data.torrents
+  return (
+    <Card>
+      <h2 id="torrents" className="mb-1 scroll-mt-24 font-display text-lg font-semibold">
+        {t('conn.tor.title')}
+      </h2>
+      <p className="mb-4 text-sm text-muted">{t('conn.tor.sub')}</p>
+      <div className="flex flex-col gap-4">
+        <Toggle
+          checked={s.enabled}
+          onChange={(v) => save.mutate({ enabled: v })}
+          disabled={save.isPending}
+          label={
+            <>
+              {t('conn.tor.enable')}
+              <span className="block text-xs text-muted">{t('conn.tor.enableHint')}</span>
+            </>
+          }
+        />
+        <Toggle
+          checked={s.preferUsenet}
+          onChange={(v) => save.mutate({ preferUsenet: v })}
+          disabled={save.isPending}
+          label={
+            <>
+              {t('conn.tor.preferUsenet')}
+              <span className="block text-xs text-muted">{t('conn.tor.preferUsenetHint')}</span>
+            </>
+          }
+        />
+        <NumberField
+          label={t('conn.tor.ratio')}
+          hint={t('conn.tor.ratioHint')}
+          value={s.seedRatio}
+          min={0}
+          max={100}
+          step={0.1}
+          suffix={t('conn.tor.ratioSuffix')}
+          busy={save.isPending}
+          onSave={(v) => save.mutate({ seedRatio: v })}
+        />
+        <NumberField
+          label={t('conn.tor.hours')}
+          hint={t('conn.tor.hoursHint')}
+          value={s.seedHours}
+          min={0}
+          max={8760}
+          suffix={t('conn.tor.hoursSuffix')}
+          busy={save.isPending}
+          onSave={(v) => save.mutate({ seedHours: Math.round(v) })}
+        />
+        <NumberField
+          label={t('conn.tor.active')}
+          hint={t('conn.tor.activeHint')}
+          value={s.active}
+          min={1}
+          max={20}
+          busy={save.isPending}
+          onSave={(v) => save.mutate({ active: Math.round(v) })}
+        />
+        <NumberField
+          label={t('conn.tor.seeders')}
+          hint={t('conn.tor.seedersHint')}
+          value={s.minSeeders}
+          min={0}
+          max={1000}
+          busy={save.isPending}
+          onSave={(v) => save.mutate({ minSeeders: Math.round(v) })}
+        />
+        <Field label={t('conn.tor.upload')} hint={t('conn.tor.uploadHint')}>
+          {(id) => (
+            <div className="flex flex-wrap items-center gap-2">
+              <Input id={id} type="number" min={0} step={0.1} value={upload ?? String(toMB(s.uploadLimit))} onChange={(e) => setUpload(e.target.value)} className="max-w-32" />
+              <span className="text-sm text-muted">{t('speed.mbs')}</span>
+              {upload !== null && upload.trim() !== '' && toKB(Number(upload) || 0) !== s.uploadLimit && (
+                <Button busy={save.isPending} onClick={() => save.mutate({ uploadLimit: toKB(Number(upload) || 0) }, { onSuccess: () => setUpload(null) })}>
+                  {t('common.save')}
+                </Button>
+              )}
+            </div>
+          )}
+        </Field>
+        <NumberField
+          label={t('conn.tor.port')}
+          hint={
+            <>
+              {t('conn.tor.portHint')}
+              {d.data.torrentPort > 0 && <> {t('conn.tor.listening', { port: d.data.torrentPort })}</>}
+            </>
+          }
+          value={s.port}
+          min={1}
+          max={65535}
+          busy={save.isPending}
+          onSave={(v) => save.mutate({ port: Math.round(v) })}
+        />
+        <ErrorNote error={save.error} />
+      </div>
+    </Card>
+  )
+}
+
 // ---- the monthly data cap ----
 
-export function NumberField({ label, hint, value, onSave, min = 1, max, busy, suffix }: { label: string; hint: ReactNode; value: number; onSave: (v: number) => void; min?: number; max?: number; busy: boolean; suffix?: string }) {
+export function NumberField({ label, hint, value, onSave, min = 1, max, step, busy, suffix }: { label: string; hint: ReactNode; value: number; onSave: (v: number) => void; min?: number; max?: number; step?: number; busy: boolean; suffix?: string }) {
   const { t } = useTranslation()
   const [v, setV] = useState<string | null>(null)
   const n = Number(v)
@@ -144,7 +258,7 @@ export function NumberField({ label, hint, value, onSave, min = 1, max, busy, su
     <Field label={label} hint={hint}>
       {(id) => (
         <div className="flex flex-wrap items-center gap-2">
-          <Input id={id} type="number" min={min} max={max} value={v ?? String(value)} onChange={(e) => setV(e.target.value)} className="max-w-32" />
+          <Input id={id} type="number" min={min} max={max} step={step} value={v ?? String(value)} onChange={(e) => setV(e.target.value)} className="max-w-32" />
           {suffix && <span className="text-sm text-muted">{suffix}</span>}
           {ok && (
             <Button

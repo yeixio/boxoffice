@@ -23,6 +23,7 @@ function releaseSorts(releases: Candidate[], qualities?: Quality[]): SortOption<
     { key: 'size', label: 'releases.size', value: (r) => r.size || undefined, dir: 'desc', says: words.size },
     { key: 'age', label: 'releases.posted', value: (r) => r.publishedAt, dir: 'desc', says: words.date },
     { key: 'grabs', label: 'releases.grabs', value: (r) => r.grabs, dir: 'desc', says: words.count },
+    ...(releases.some((r) => r.protocol === 'torrent') ? [{ key: 'seeders', label: 'releases.seedersSort', value: (r: Candidate) => r.seeders, dir: 'desc' as const, says: words.count }] : []),
   ]
 }
 
@@ -71,8 +72,11 @@ export function Releases({ path, title, onClose }: { path: string; title: string
                           {r.fix && <Badge tone="ok">{t('releases.fixesCopy', { word: r.fix })}</Badge>}
                           {r.newUntil && <Badge tone="gold">{t('releases.new')}</Badge>}
                           {!r.pack && r.episodes && r.episodes.length > 1 && <Badge>{t('releases.episodes', { count: r.episodes.length })}</Badge>}
+                          {r.protocol === 'torrent' && <Badge>{t('releases.torrent')}</Badge>}
+                          {r.freeleech && <Badge tone="ok">{t('releases.freeleech')}</Badge>}
                           <span>{bytes(r.size)}</span>
                           <span>{r.indexer}</span>
+                          {r.protocol === 'torrent' && <span>{t('releases.seeders', { n: r.seeders ?? 0 })}</span>}
                           {r.publishedAt && <span>{day(r.publishedAt)}</span>}
                           {!!r.grabs && <span>{t('releases.grabCount', { count: r.grabs })}</span>}
                         </div>
@@ -90,7 +94,7 @@ export function Releases({ path, title, onClose }: { path: string; title: string
                           <CircleCheck className="size-4" /> {t('releases.inQueue')}
                         </Link>
                       ) : (
-                        <Button variant={r.accepted ? 'primary' : 'plain'} busy={grab.isPending && grab.variables === r.key} disabled={r.protocol !== 'usenet'} onClick={() => grab.mutate(r.key)}>
+                        <Button variant={r.accepted ? 'primary' : 'plain'} busy={grab.isPending && grab.variables === r.key} disabled={r.protocol !== 'usenet' && r.protocol !== 'torrent'} onClick={() => grab.mutate(r.key)}>
                           <DownloadIcon className="size-4" aria-hidden /> {t('releases.grab')}
                         </Button>
                       )}

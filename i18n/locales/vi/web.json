@@ -121,7 +121,11 @@
     "inQueue": "Trong hàng đợi",
     "grab": "Tải",
     "preferred": "Hồ sơ ưu tiên: {{words}}",
-    "avoided": "Hồ sơ tránh: {{words}}. Chỉ được chọn khi không còn gì khác ở chất lượng này."
+    "avoided": "Hồ sơ tránh: {{words}}. Chỉ được chọn khi không còn gì khác ở chất lượng này.",
+    "torrent": "Torrent",
+    "seeders": "Seeder: {{n}}",
+    "seedersSort": "Seeder",
+    "freeleech": "Freeleech"
   },
   "remove": {
     "deletesFolder_other": "Xóa thư mục <code>{{folder}}</code> và mọi thứ bên trong: <strong>{{count}} tệp</strong>, <strong>{{size}}</strong>.",
@@ -1488,6 +1492,29 @@
       "nameHint": "Để trống để đặt tên theo ứng dụng.",
       "use": "Dùng",
       "categoryPlaceholder": "movies, tv"
+    },
+    "tor": {
+      "title": "Torrent",
+      "sub": "Box Office tự tải torrent, song song với Usenet, rồi chia sẻ lại một thời gian. Tắt cho đến khi bạn bật.",
+      "enable": "Tải torrent",
+      "enableHint": "Tìm cả trên các trình lập chỉ mục Torznab của bạn và lấy torrent chúng tìm được. Mọi người chia sẻ torrent đều thấy địa chỉ internet của bạn; nếu điều đó quan trọng, hãy chạy Box Office sau VPN.",
+      "preferUsenet": "Ưu tiên Usenet",
+      "preferUsenetHint": "Khi một bản Usenet và một torrent tốt như nhau, lấy bản Usenet.",
+      "ratio": "Chia sẻ đến khi gửi",
+      "ratioHint": "Gửi cho người khác bao nhiêu lần dung lượng của nó. 0 là không có mục tiêu.",
+      "ratioSuffix": "lần dung lượng",
+      "hours": "Hoặc chia sẻ trong",
+      "hoursHint": "Chia sẻ dừng ở mốc nào đạt trước, nhưng không bao giờ trước mức trình lập chỉ mục yêu cầu. Cả hai bằng 0 thì dừng ngay khi tải xong. Những gì torrent gửi đi được tính vào hạn mức dữ liệu.",
+      "hoursSuffix": "giờ",
+      "active": "Cùng lúc",
+      "activeHint": "Bao nhiêu torrent tải cùng lúc. Các tải Usenet vẫn chạy bên cạnh.",
+      "seeders": "Ít seeder nhất",
+      "seedersHint": "Từ chối torrent có quá ít người chia sẻ trọn vẹn: chúng chậm hoặc không bao giờ xong.",
+      "upload": "Giới hạn tải lên",
+      "uploadHint": "Để 0 nếu không giới hạn. Việc tải xuống theo giới hạn tốc độ và lịch ở trên.",
+      "port": "Cổng",
+      "portHint": "Nơi ứng dụng torrent của người khác kết nối tới Box Office, TCP và UDP. Chuyển tiếp nó trên router để tải nhanh hơn. Thay đổi có hiệu lực khi Box Office khởi động lại.",
+      "listening": "Đang nghe trên cổng {{port}}."
     }
   },
   "move": {
@@ -1754,7 +1781,18 @@
     },
     "pinnedTop": "Đã chuyển lên đầu",
     "pinnedBottom": "Đã chuyển xuống cuối",
-    "unpin": "Về chỗ của nó trong thứ tự"
+    "unpin": "Về chỗ của nó trong thứ tự",
+    "torrent": "Torrent",
+    "seeding": {
+      "title": "Đang chia sẻ",
+      "sub": "Các torrent đang chia sẻ những gì đã tải. Mỗi cái tự dừng khi đã chia sẻ đủ, và bản sao tệp riêng của nó bị xóa. Những gì đã vào thư viện vẫn giữ.",
+      "shared": "Đã gửi {{ratio}}× dung lượng",
+      "seeded": "đã chia sẻ {{time}}",
+      "goal": "mục tiêu {{goal}}",
+      "checking": "Đang kiểm tra tệp",
+      "held": "Đang chờ",
+      "stop": "Dừng chia sẻ"
+    }
   },
   "req": {
     "tabs": {
