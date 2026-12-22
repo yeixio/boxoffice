@@ -22,6 +22,52 @@ spec:
         {{- toYaml .Values.podSecurityContext | nindent 8 }}
       terminationGracePeriodSeconds: 30
       containers:
+        {{- if .Values.vpn.enabled }}
+        # The VPN for the whole pod (see vpn in values.yaml).
+        - name: vpn
+          image: "{{ .Values.vpn.image.repository }}:{{ .Values.vpn.image.tag }}"
+          imagePullPolicy: {{ .Values.vpn.image.pullPolicy }}
+          securityContext:
+            runAsUser: 0
+            runAsGroup: 0
+            runAsNonRoot: false
+            capabilities:
+              add: [NET_ADMIN]
+          lifecycle:
+            postStart:
+              exec:
+                # Rules left by a gluetun that stopped abruptly stop the
+                # next one starting (gluetun's Kubernetes notes).
+                command: ["/bin/sh", "-c", "(ip rule del table 51820; ip -6 rule del table 51820) || true"]
+          env:
+            - name: VPN_SERVICE_PROVIDER
+              value: {{ required "vpn.provider is needed, such as nordvpn" .Values.vpn.provider | quote }}
+            - name: VPN_TYPE
+              value: {{ .Values.vpn.type | quote }}
+            {{- with .Values.vpn.countries }}
+            - name: SERVER_COUNTRIES
+              value: {{ . | quote }}
+            {{- end }}
+            # Box Office's own port stays open to the cluster: the ingress,
+            # Matinee and the kubelet's health checks.
+            - name: FIREWALL_INPUT_PORTS
+              value: "7272"
+            - name: FIREWALL_OUTBOUND_SUBNETS
+              value: {{ .Values.vpn.outboundSubnets | quote }}
+            {{- with .Values.vpn.env }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+          envFrom:
+            - secretRef:
+                name: {{ required "vpn.existingSecret is needed: the VPN's key or password" .Values.vpn.existingSecret }}
+          volumeMounts:
+            - name: tun
+              mountPath: /dev/net/tun
+          {{- with .Values.vpn.resources }}
+          resources:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+        {{- end }}
         - name: boxoffice
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
@@ -103,6 +149,12 @@ spec:
               mountPath: {{ . }}
             {{- end }}
       volumes:
+        {{- if .Values.vpn.enabled }}
+        - name: tun
+          hostPath:
+            path: /dev/net/tun
+            type: CharDevice
+        {{- end }}
         - name: data
           persistentVolumeClaim:
             claimName: {{ .Values.persistence.existingClaim | default (printf "%s-data" (include "boxoffice.fullname" .)) }}

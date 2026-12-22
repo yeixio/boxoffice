@@ -1616,7 +1616,14 @@
       "vpnDown": "A torrentek várnak: {{why}}",
       "vpnNetwork": "VPN-hálózat",
       "vpnNetworkHint": "Hagyd üresen a kereséshez (tun0, wg0 és hasonlók), vagy add meg, amit a VPN-ed létrehoz.",
-      "vpnNetworkPlaceholder": "magától megtalálja"
+      "vpnNetworkPlaceholder": "magától megtalálja",
+      "vpnActive": "VPN aktív",
+      "vpnInactive": "Nincs VPN",
+      "vpnSeen": "Más torrentezők ezt látják: {{ip}}.",
+      "vpnSeenIn": "Más torrentezők ezt látják: {{ip}} ({{country}}).",
+      "vpnSeenProblem": "De egy próba rajta keresztül nem sikerült: {{why}}",
+      "vpnChecked": "Ellenőrizve: {{when}}",
+      "vpnCheck": "Ellenőrzés most"
     }
   },
   "move": {

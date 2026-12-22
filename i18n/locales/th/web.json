@@ -1526,7 +1526,14 @@
       "vpnDown": "ทอร์เรนต์กำลังรอ: {{why}}",
       "vpnNetwork": "เครือข่าย VPN",
       "vpnNetworkHint": "เว้นว่างเพื่อค้นหาเอง (tun0, wg0 และอื่นๆ) หรือใส่ชื่อเครือข่ายที่ VPN ของคุณสร้าง",
-      "vpnNetworkPlaceholder": "ค้นหาเอง"
+      "vpnNetworkPlaceholder": "ค้นหาเอง",
+      "vpnActive": "VPN ทำงานอยู่",
+      "vpnInactive": "ไม่มี VPN",
+      "vpnSeen": "ผู้ใช้ทอร์เรนต์คนอื่นเห็น {{ip}}",
+      "vpnSeenIn": "ผู้ใช้ทอร์เรนต์คนอื่นเห็น {{ip}} ใน{{country}}",
+      "vpnSeenProblem": "แต่การทดสอบผ่าน VPN ล้มเหลว: {{why}}",
+      "vpnChecked": "ตรวจเมื่อ {{when}}",
+      "vpnCheck": "ตรวจเดี๋ยวนี้"
     }
   },
   "move": {

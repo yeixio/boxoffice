@@ -1616,7 +1616,14 @@
       "vpnDown": "Torrents venter: {{why}}",
       "vpnNetwork": "VPN-netværk",
       "vpnNetworkHint": "Lad det stå tomt for at finde det (tun0, wg0 og lignende), eller skriv det, din VPN laver.",
-      "vpnNetworkPlaceholder": "findes af sig selv"
+      "vpnNetworkPlaceholder": "findes af sig selv",
+      "vpnActive": "VPN aktiv",
+      "vpnInactive": "Ingen VPN",
+      "vpnSeen": "Andre torrentbrugere ser {{ip}}.",
+      "vpnSeenIn": "Andre torrentbrugere ser {{ip}}, i {{country}}.",
+      "vpnSeenProblem": "Men en test gennem den mislykkedes: {{why}}",
+      "vpnChecked": "Tjekket {{when}}",
+      "vpnCheck": "Tjek nu"
     }
   },
   "move": {

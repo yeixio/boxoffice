@@ -1526,7 +1526,14 @@
       "vpnDown": "种子正在等待：{{why}}",
       "vpnNetwork": "VPN 网络",
       "vpnNetworkHint": "留空则自动查找（tun0、wg0 等），也可填写你的 VPN 创建的网络名。",
-      "vpnNetworkPlaceholder": "自动查找"
+      "vpnNetworkPlaceholder": "自动查找",
+      "vpnActive": "VPN 已启用",
+      "vpnInactive": "没有 VPN",
+      "vpnSeen": "其他种子用户看到的是 {{ip}}。",
+      "vpnSeenIn": "其他种子用户看到的是 {{ip}}（{{country}}）。",
+      "vpnSeenProblem": "但通过它的检查失败了：{{why}}",
+      "vpnChecked": "检查于 {{when}}",
+      "vpnCheck": "立即检查"
     }
   },
   "move": {

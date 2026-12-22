@@ -1526,7 +1526,14 @@
       "vpnDown": "Torrent menunggu: {{why}}",
       "vpnNetwork": "Jaringan VPN",
       "vpnNetworkHint": "Biarkan kosong agar ditemukan (tun0, wg0 dan sejenisnya), atau tulis yang dibuat VPN Anda.",
-      "vpnNetworkPlaceholder": "ditemukan sendiri"
+      "vpnNetworkPlaceholder": "ditemukan sendiri",
+      "vpnActive": "VPN aktif",
+      "vpnInactive": "Tanpa VPN",
+      "vpnSeen": "Pengguna torrent lain melihat {{ip}}.",
+      "vpnSeenIn": "Pengguna torrent lain melihat {{ip}}, di {{country}}.",
+      "vpnSeenProblem": "Tetapi percobaan lewat VPN gagal: {{why}}",
+      "vpnChecked": "Diperiksa {{when}}",
+      "vpnCheck": "Periksa sekarang"
     }
   },
   "move": {

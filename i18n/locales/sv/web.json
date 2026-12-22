@@ -1616,7 +1616,14 @@
       "vpnDown": "Torrenter väntar: {{why}}",
       "vpnNetwork": "VPN-nätverk",
       "vpnNetworkHint": "Lämna tomt för att hitta det (tun0, wg0 och liknande), eller ange det din VPN skapar.",
-      "vpnNetworkPlaceholder": "hittas av sig självt"
+      "vpnNetworkPlaceholder": "hittas av sig självt",
+      "vpnActive": "VPN aktiv",
+      "vpnInactive": "Ingen VPN",
+      "vpnSeen": "Andra torrentanvändare ser {{ip}}.",
+      "vpnSeenIn": "Andra torrentanvändare ser {{ip}}, i {{country}}.",
+      "vpnSeenProblem": "Men ett test genom den misslyckades: {{why}}",
+      "vpnChecked": "Kontrollerad {{when}}",
+      "vpnCheck": "Kontrollera nu"
     }
   },
   "move": {

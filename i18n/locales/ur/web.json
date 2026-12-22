@@ -1616,7 +1616,14 @@
       "vpnDown": "ٹورینٹس انتظار میں ہیں: {{why}}",
       "vpnNetwork": "VPN نیٹ ورک",
       "vpnNetworkHint": "تلاش کے لیے خالی چھوڑیں (tun0، wg0 وغیرہ)، یا وہ نام لکھیں جو آپ کا VPN بناتا ہے۔",
-      "vpnNetworkPlaceholder": "خود مل جاتا ہے"
+      "vpnNetworkPlaceholder": "خود مل جاتا ہے",
+      "vpnActive": "VPN فعال",
+      "vpnInactive": "کوئی VPN نہیں",
+      "vpnSeen": "دوسرے ٹورینٹ صارفین {{ip}} دیکھتے ہیں۔",
+      "vpnSeenIn": "دوسرے ٹورینٹ صارفین {{country}} میں {{ip}} دیکھتے ہیں۔",
+      "vpnSeenProblem": "لیکن اس کے ذریعے جانچ ناکام ہوئی: {{why}}",
+      "vpnChecked": "جانچا گیا {{when}}",
+      "vpnCheck": "ابھی جانچیں"
     }
   },
   "move": {

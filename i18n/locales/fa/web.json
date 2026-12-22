@@ -1616,7 +1616,14 @@
       "vpnDown": "تورنت‌ها منتظرند: {{why}}",
       "vpnNetwork": "شبکهٔ VPN",
       "vpnNetworkHint": "برای پیدا شدنش خالی بگذارید (tun0، wg0 و مانند آن‌ها)، یا نام شبکه‌ای را که VPN شما می‌سازد بنویسید.",
-      "vpnNetworkPlaceholder": "خودش پیدا می‌شود"
+      "vpnNetworkPlaceholder": "خودش پیدا می‌شود",
+      "vpnActive": "VPN فعال است",
+      "vpnInactive": "بدون VPN",
+      "vpnSeen": "دیگر کاربران تورنت {{ip}} را می‌بینند.",
+      "vpnSeenIn": "دیگر کاربران تورنت {{ip}} را در {{country}} می‌بینند.",
+      "vpnSeenProblem": "اما آزمایشی از راه آن ناموفق بود: {{why}}",
+      "vpnChecked": "بررسی‌شده {{when}}",
+      "vpnCheck": "بررسی کن"
     }
   },
   "move": {

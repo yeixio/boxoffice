@@ -1616,7 +1616,14 @@
       "vpnDown": "Torrents wachten: {{why}}",
       "vpnNetwork": "VPN-netwerk",
       "vpnNetworkHint": "Laat leeg om het te vinden (tun0, wg0 en dergelijke), of noem het netwerk dat je VPN maakt.",
-      "vpnNetworkPlaceholder": "vanzelf gevonden"
+      "vpnNetworkPlaceholder": "vanzelf gevonden",
+      "vpnActive": "VPN actief",
+      "vpnInactive": "Geen VPN",
+      "vpnSeen": "Andere torrentgebruikers zien {{ip}}.",
+      "vpnSeenIn": "Andere torrentgebruikers zien {{ip}}, in {{country}}.",
+      "vpnSeenProblem": "Maar een test via de VPN mislukte: {{why}}",
+      "vpnChecked": "Gecontroleerd {{when}}",
+      "vpnCheck": "Nu controleren"
     }
   },
   "move": {

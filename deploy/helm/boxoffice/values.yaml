@@ -138,6 +138,41 @@ securityContext:
   capabilities:
     drop: [ALL]
 
+# A VPN for the whole pod, so torrents (which wait for one by default) can
+# run: a gluetun container (https://github.com/qdm12/gluetun) beside Box
+# Office connects to the VPN service and gives the pod a tun0 (OpenVPN) or
+# wg0 (WireGuard) network with a firewall that lets nothing out another
+# way. Everything Box Office does then goes through the VPN (Usenet and
+# metadata too), except the subnets below. Gluetun knows NordVPN, ProtonVPN,
+# Mullvad, Surfshark, ExpressVPN, Private Internet Access, CyberGhost,
+# Windscribe, IVPN and many more; see its wiki for each one's settings.
+vpn:
+  enabled: false
+  image:
+    repository: ghcr.io/qdm12/gluetun
+    tag: v3.41.3
+    pullPolicy: IfNotPresent
+  # gluetun's VPN_SERVICE_PROVIDER, such as nordvpn, protonvpn, mullvad.
+  provider: ""
+  # wireguard or openvpn.
+  type: wireguard
+  # A secret, made by hand, whose keys become gluetun's settings: for
+  # WireGuard WIREGUARD_PRIVATE_KEY (and WIREGUARD_ADDRESSES where the
+  # service asks), for OpenVPN OPENVPN_USER and OPENVPN_PASSWORD.
+  existingSecret: ""
+  # gluetun's SERVER_COUNTRIES, such as "Netherlands,Switzerland"; empty
+  # lets it choose.
+  countries: ""
+  # Reached without the VPN: the cluster's pods and services (k3s's
+  # defaults here) and the home network, for the database, Matinee and
+  # the like. They mustn't overlap the VPN's own addresses.
+  outboundSubnets: "10.42.0.0/16,10.43.0.0/16,192.168.0.0/16"
+  # More of gluetun's settings, as env entries.
+  env: []
+  resources: {}
+  #  requests: {cpu: 10m, memory: 32Mi}
+  #  limits: {memory: 256Mi}
+
 nodeSelector: {}
 tolerations: []
 affinity: {}

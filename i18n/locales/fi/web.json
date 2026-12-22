@@ -1616,7 +1616,14 @@
       "vpnDown": "Torrentit odottavat: {{why}}",
       "vpnNetwork": "VPN-verkko",
       "vpnNetworkHint": "Jätä tyhjäksi, niin se löydetään (tun0, wg0 ja vastaavat), tai anna VPN:si luoman verkon nimi.",
-      "vpnNetworkPlaceholder": "löydetään itse"
+      "vpnNetworkPlaceholder": "löydetään itse",
+      "vpnActive": "VPN päällä",
+      "vpnInactive": "Ei VPN:ää",
+      "vpnSeen": "Muut torrent-käyttäjät näkevät osoitteen {{ip}}.",
+      "vpnSeenIn": "Muut torrent-käyttäjät näkevät osoitteen {{ip}} (maa: {{country}}).",
+      "vpnSeenProblem": "Mutta testi sen kautta epäonnistui: {{why}}",
+      "vpnChecked": "Tarkistettu {{when}}",
+      "vpnCheck": "Tarkista nyt"
     }
   },
   "move": {

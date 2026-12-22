@@ -1526,7 +1526,14 @@
       "vpnDown": "トレントは待機中: {{why}}",
       "vpnNetwork": "VPN ネットワーク",
       "vpnNetworkHint": "空欄なら自動で探します (tun0、wg0 など)。VPN が作るネットワーク名を指定することもできます。",
-      "vpnNetworkPlaceholder": "自動で検出"
+      "vpnNetworkPlaceholder": "自動で検出",
+      "vpnActive": "VPN 有効",
+      "vpnInactive": "VPN なし",
+      "vpnSeen": "他のトレントユーザーには {{ip}} が見えます。",
+      "vpnSeenIn": "他のトレントユーザーには {{ip}} ({{country}}) が見えます。",
+      "vpnSeenProblem": "ただし VPN 経由の確認に失敗しました: {{why}}",
+      "vpnChecked": "{{when}} に確認",
+      "vpnCheck": "今すぐ確認"
     }
   },
   "move": {

@@ -1526,7 +1526,14 @@
       "vpnDown": "Torrent đang chờ: {{why}}",
       "vpnNetwork": "Mạng VPN",
       "vpnNetworkHint": "Để trống để tự tìm (tun0, wg0 và tương tự), hoặc nhập tên mạng mà VPN của bạn tạo.",
-      "vpnNetworkPlaceholder": "tự tìm"
+      "vpnNetworkPlaceholder": "tự tìm",
+      "vpnActive": "VPN đang bật",
+      "vpnInactive": "Không có VPN",
+      "vpnSeen": "Người dùng torrent khác thấy {{ip}}.",
+      "vpnSeenIn": "Người dùng torrent khác thấy {{ip}}, ở {{country}}.",
+      "vpnSeenProblem": "Nhưng một lần thử qua VPN đã thất bại: {{why}}",
+      "vpnChecked": "Đã kiểm tra {{when}}",
+      "vpnCheck": "Kiểm tra ngay"
     }
   },
   "move": {

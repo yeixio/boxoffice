@@ -668,6 +668,11 @@ export type TorrentVPN = {
   ip?: string
   // Why torrents wait for it (in English), or absent.
   problem?: string
+  // The address (and its country code) the internet sees through it.
+  seenIp?: string
+  seenCountry?: string
+  seenProblem?: string
+  checkedAt?: string
 }
 // A torrent sharing what it downloaded.
 export type Seeding = {

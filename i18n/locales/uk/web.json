@@ -1796,7 +1796,14 @@
       "vpnDown": "Торренти чекають: {{why}}",
       "vpnNetwork": "Мережа VPN",
       "vpnNetworkHint": "Залиште порожнім, щоб знайти її (tun0, wg0 тощо), або вкажіть ту, яку створює ваш VPN.",
-      "vpnNetworkPlaceholder": "знаходиться сама"
+      "vpnNetworkPlaceholder": "знаходиться сама",
+      "vpnActive": "VPN активний",
+      "vpnInactive": "Немає VPN",
+      "vpnSeen": "Інші користувачі торрентів бачать {{ip}}.",
+      "vpnSeenIn": "Інші користувачі торрентів бачать {{ip}} (країна: {{country}}).",
+      "vpnSeenProblem": "Але перевірка через нього не вдалася: {{why}}",
+      "vpnChecked": "Перевірено {{when}}",
+      "vpnCheck": "Перевірити"
     }
   },
   "move": {
