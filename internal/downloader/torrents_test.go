@@ -83,7 +83,22 @@ func share(t *testing.T, e *Engine, id int64, seed *torrent.Torrent) {
 		c, j := e.tor.c, e.tor.jobs[id]
 		e.tor.mu.Unlock()
 		if c != nil && j != nil {
-			seed.AddClientPeer(c)
+			// Offered again now and then: on a busy computer the first
+			// try can come before the engine's torrent is ready for it.
+			stop := make(chan struct{})
+			t.Cleanup(func() { close(stop) })
+			go func() {
+				tick := time.NewTicker(500 * time.Millisecond)
+				defer tick.Stop()
+				for {
+					seed.AddClientPeer(c)
+					select {
+					case <-stop:
+						return
+					case <-tick.C:
+					}
+				}
+			}()
 			return
 		}
 		time.Sleep(20 * time.Millisecond)
