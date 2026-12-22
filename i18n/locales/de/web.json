@@ -811,7 +811,11 @@
     "editions_other": "{{count}} Ausgaben",
     "lookFor": "Danach suchen",
     "lookingFor": "Wird gesucht",
-    "alsoLooks": "Box Office sucht auch selbst nach gesuchten Büchern, ein paar pro Stunde."
+    "alsoLooks": "Box Office sucht auch selbst nach gesuchten Büchern, ein paar pro Stunde.",
+    "readBy": "Gelesen von {{names}}",
+    "abridged": "Gekürzt",
+    "copyRuns": "Dauer {{length}}",
+    "copyShort": "Die Kopie auf der Festplatte dauert {{have}}, deutlich kürzer als die {{full}} des Hörbuchs. Vielleicht fehlen Teile, oder es ist eine gekürzte Lesung."
   },
   "discover": {
     "sub": "Was beliebt ist und bald erscheint, und mehr von dem, was du hast.",

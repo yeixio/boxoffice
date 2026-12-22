@@ -5,7 +5,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { BookOpen, CircleCheck, Headphones, Library, ListFilter, Lock, Plus, RefreshCw, Search, Trash2 } from 'lucide-react'
 import { del, get, patch, post, put, type Author, type AuthorDetail, type Book, type BookFormat, type LookupAuthor } from '../api'
-import { bytes, day } from '../format'
+import { bytes, day, runtime } from '../format'
 import { Releases } from '../Releases'
 import { useRootFolders } from '../hooks'
 import { SortControl, sortList, useSort, words, type SortOption } from '../sort'
@@ -274,8 +274,14 @@ export function AuthorPage({ format }: { format: BookFormat }) {
   })
   const shown = useMemo(() => {
     const q = text.trim().toLowerCase()
-    return (author.data?.bookList ?? []).filter((b) => !q || b.title.toLowerCase().includes(q) || b.series?.toLowerCase().includes(q))
-  }, [author.data, text])
+    return (author.data?.bookList ?? []).filter(
+      (b) =>
+        !q ||
+        b.title.toLowerCase().includes(q) ||
+        b.series?.toLowerCase().includes(q) ||
+        (format === 'audiobook' && b.narrators?.some((n) => n.toLowerCase().includes(q))),
+    )
+  }, [author.data, text, format])
   const groups = useMemo(() => groupSeries(shown), [shown])
   // A link to one book (from Downloads, say) opens it.
   useEffect(() => {
@@ -474,6 +480,7 @@ function BookGrid({
           const on = f.wants(b)
           const file = f.file(b)
           const place = seriesPlace(b, !inSeries)
+          const readBy = format === 'audiobook' && b.narrators?.length ? t('books.readBy', { names: b.narrators.join(', ') }) : ''
           return (
             <li key={b.id} id={`book-${b.id}`}>
               <button type="button" className="relative block w-full text-start" onClick={() => onOpen(b.id)} aria-label={t('books.open', { title: b.title })}>
@@ -492,8 +499,13 @@ function BookGrid({
                   {place}
                 </div>
               )}
+              {readBy && (
+                <div className="mt-0.5 truncate text-xs text-muted" title={readBy}>
+                  {readBy}
+                </div>
+              )}
               <div className="mt-1 flex items-center justify-between gap-2 text-xs text-muted">
-                <span>{b.year || t('artist.noDate')}</span>
+                <span>{[b.year || t('artist.noDate'), format === 'audiobook' ? runtime(b.minutes) : ''].filter(Boolean).join(' · ')}</span>
                 <button
                   type="button"
                   disabled={busy}
@@ -537,6 +549,11 @@ function BookDialog({
   const qc = useQueryClient()
   const file = f.file(b)
   const on = f.wants(b)
+  const audio = format === 'audiobook'
+  const diskMinutes = Math.round((b.diskSeconds ?? 0) / 60)
+  // A copy much shorter than the audiobook is likely missing parts, or
+  // an abridged reading of an unabridged book.
+  const short = audio && !!file && !!b.minutes && diskMinutes > 0 && !b.abridged && diskMinutes < b.minutes * 0.85
   const search = useMutation({
     mutationFn: () => post(`/books/${b.id}/search`, { format }),
     onSuccess: () => qc.invalidateQueries({ queryKey: ['jobs'] }),
@@ -550,15 +567,20 @@ function BookDialog({
         <div className="min-w-0 flex-1 text-sm">
           {b.subtitle && <p className="mb-1 text-muted">{b.subtitle}</p>}
           {b.series && <p className="mb-1 font-medium">{seriesPlace(b, true)}</p>}
-          <p className="text-muted">{[b.year, b.editions ? t('books.editions', { count: b.editions }) : ''].filter(Boolean).join(' · ')}</p>
+          {audio && b.narrators?.length ? <p className="mb-1">{t('books.readBy', { names: b.narrators.join(', ') })}</p> : null}
+          <p className="text-muted">
+            {[b.year, audio ? runtime(b.minutes) : '', b.editions ? t('books.editions', { count: b.editions }) : ''].filter(Boolean).join(' · ')}
+          </p>
           <div className="mt-3 flex flex-wrap gap-2">
             {file ? <Badge tone="ok">{t('common.onDisk')}</Badge> : on ? <Badge tone="gold">{t('common.wanted')}</Badge> : <Badge>{t('artist.notWanted')}</Badge>}
+            {audio && b.abridged && <Badge>{t('books.abridged')}</Badge>}
           </div>
           {file && (
             <p className="mt-2 break-all text-xs text-muted">
-              {file.path} · {bytes(file.size)}
+              {[file.path, bytes(file.size), audio && diskMinutes ? t('books.copyRuns', { length: runtime(diskMinutes) }) : ''].filter(Boolean).join(' · ')}
             </p>
           )}
+          {short && <p className="mt-2 text-xs text-gold">{t('books.copyShort', { have: runtime(diskMinutes), full: runtime(b.minutes) })}</p>}
         </div>
       </div>
       <div className="mt-5 flex flex-col gap-4">

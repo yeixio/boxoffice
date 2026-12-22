@@ -765,7 +765,11 @@
     "editions_other": "{{count}} 个版本",
     "lookFor": "寻找",
     "lookingFor": "正在寻找",
-    "alsoLooks": "Box Office 也会自己寻找想要的书，每小时几本。"
+    "alsoLooks": "Box Office 也会自己寻找想要的书，每小时几本。",
+    "readBy": "朗读：{{names}}",
+    "abridged": "删节版",
+    "copyRuns": "时长 {{length}}",
+    "copyShort": "磁盘上的副本时长 {{have}}，比有声书的 {{full}} 短很多。可能缺少部分内容，或是删节版朗读。"
   },
   "discover": {
     "sub": "热门和即将上映的作品，以及与你已有内容相似的作品。",

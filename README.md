@@ -272,6 +272,8 @@ Most settings live in the web UI under **Settings**. The server itself takes a f
 | `BOXOFFICE_MUSICBRAINZ_URL` | | `https://musicbrainz.org/ws/2` | A MusicBrainz mirror to look music up on, if you run one |
 | `BOXOFFICE_OPENLIBRARY_URL` | | `https://openlibrary.org` | Another Open Library to look books up on, if you run one |
 | `BOXOFFICE_WIKIDATA_URL` | | `https://query.wikidata.org` | Another Wikidata query service for author photos and book series, or `off` to use Open Library's only |
+| `BOXOFFICE_AUDIBLE_URL` | | `https://api.audible.com` | The Audible catalogue audiobooks' narrators and lengths are found in, such as `https://api.audible.co.uk` for books sold in the UK, or `off` not to look them up |
+| `BOXOFFICE_AUDNEXUS_URL` | | `https://api.audnex.us` | Another Audnexus for audiobooks' narrators and lengths, or `off` to use Audible's catalogue only |
 | `BOXOFFICE_MAME_RELEASES_URL`, `BOXOFFICE_LIBRETRO_DB_URL`, `BOXOFFICE_GAME_ART_URL` | | MAME's releases on GitHub, libretro's database and thumbnails | Other copies of the game lists and box art the Games section uses. See [Games](docs/games.md) |
 | `BOXOFFICE_PLACES_URL` | | GeoNames' `cities15000.zip` | Another copy of the list of towns photos' places are named from (a URL or a file), or `off`. See [Home videos and photos](docs/home-media.md#places) |
 | `BOXOFFICE_EBOOK_CONVERT` | | `ebook-convert` on the `PATH`, if there | Calibre's `ebook-convert`, so ebooks a Kindle won't take by email (AZW3, MOBI) are turned into EPUB before they're sent. See [Sending ebooks to e-readers](docs/ereaders.md) |

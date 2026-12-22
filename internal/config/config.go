@@ -41,6 +41,15 @@ type Config struct {
 	// and series up on, in place of query.wikidata.org, or "off" not to
 	// ask Wikidata at all; BOXOFFICE_WIKIDATA_URL.
 	Wikidata string
+	// Audible is the Audible catalogue audiobooks are looked up in, in
+	// place of https://api.audible.com (https://api.audible.co.uk for
+	// books sold in the UK, say), or "off" not to look audiobooks up at
+	// all; BOXOFFICE_AUDIBLE_URL.
+	Audible string
+	// Audnexus is another Audnexus for audiobooks' narrators and
+	// lengths, in place of https://api.audnex.us, or "off" to take
+	// Audible's catalogue's only; BOXOFFICE_AUDNEXUS_URL.
+	Audnexus string
 	// MAMEReleases is where MAME's lists are downloaded from, in place of
 	// MAME's releases on GitHub; BOXOFFICE_MAME_RELEASES_URL.
 	MAMEReleases string
@@ -87,6 +96,8 @@ func load(args []string, env func(string) string) (Config, error) {
 		MusicBrainz:  strings.TrimRight(env("BOXOFFICE_MUSICBRAINZ_URL"), "/"),
 		OpenLibrary:  strings.TrimRight(env("BOXOFFICE_OPENLIBRARY_URL"), "/"),
 		Wikidata:     strings.TrimRight(env("BOXOFFICE_WIKIDATA_URL"), "/"),
+		Audible:      strings.TrimRight(env("BOXOFFICE_AUDIBLE_URL"), "/"),
+		Audnexus:     strings.TrimRight(env("BOXOFFICE_AUDNEXUS_URL"), "/"),
 		EbookConvert: env("BOXOFFICE_EBOOK_CONVERT"),
 		MAMEReleases: strings.TrimRight(env("BOXOFFICE_MAME_RELEASES_URL"), "/"),
 		LibretroDB:   strings.TrimRight(env("BOXOFFICE_LIBRETRO_DB_URL"), "/"),

@@ -811,7 +811,11 @@
     "editions_other": "{{count}} edities",
     "lookFor": "Zoeken",
     "lookingFor": "Wordt gezocht",
-    "alsoLooks": "Box Office zoekt ook zelf naar gewenste boeken, een paar per uur."
+    "alsoLooks": "Box Office zoekt ook zelf naar gewenste boeken, een paar per uur.",
+    "readBy": "Voorgelezen door {{names}}",
+    "abridged": "Verkort",
+    "copyRuns": "duurt {{length}}",
+    "copyShort": "De kopie op de schijf duurt {{have}}, veel korter dan de {{full}} van het luisterboek. Misschien ontbreken er delen, of is het een verkorte voorlezing."
   },
   "discover": {
     "sub": "Wat populair is en binnenkort komt, en meer zoals wat je hebt.",

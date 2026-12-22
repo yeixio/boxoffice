@@ -12,6 +12,7 @@ import (
 	"strings"
 	"sync"
 
+	"github.com/yeixio/boxoffice/internal/audible"
 	"github.com/yeixio/boxoffice/internal/catalog"
 	"github.com/yeixio/boxoffice/internal/downloader"
 	"github.com/yeixio/boxoffice/internal/jobs"
@@ -45,7 +46,12 @@ type Service struct {
 	// Wikidata fills in author photos and series Open Library doesn't
 	// have, when set.
 	Wikidata *wikidata.Client
-	Log      *slog.Logger
+	// Audible looks up who reads audiobooks and how long they run, when
+	// set.
+	Audible *audible.Client
+	// ProbeAudio reads an audio file's length and tags; ffprobe when nil.
+	ProbeAudio func(ctx context.Context, path string) (FileInfo, error)
+	Log        *slog.Logger
 
 	wakeOnce sync.Once
 	wake     chan struct{}
@@ -278,6 +284,9 @@ func (s *Service) Want(ctx context.Context, bookID int64, format string, on bool
 	b, err := s.Store.Book(ctx, bookID)
 	if err == nil && on {
 		s.searchSoon(ctx, b, format)
+		if format == store.Audiobook && b.AudioAt.IsZero() {
+			s.kick() // who reads it and how long it runs
+		}
 	}
 	return b, err
 }

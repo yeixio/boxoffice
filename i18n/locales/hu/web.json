@@ -811,7 +811,11 @@
     "editions_other": "{{count}} kiadás",
     "lookFor": "Keresd meg",
     "lookingFor": "Keresés folyamatban",
-    "alsoLooks": "A Box Office magától is keresi a keresett könyveket, óránként néhányat."
+    "alsoLooks": "A Box Office magától is keresi a keresett könyveket, óránként néhányat.",
+    "readBy": "Felolvassa: {{names}}",
+    "abridged": "Rövidített",
+    "copyRuns": "hossza {{length}}",
+    "copyShort": "A lemezen lévő példány {{have}} hosszú, jóval rövidebb a hangoskönyv {{full}} hosszánál. Lehet, hogy hiányoznak részei, vagy rövidített felolvasás."
   },
   "discover": {
     "sub": "Mi népszerű és mi érkezik hamarosan, és több abból, amit szeretsz.",

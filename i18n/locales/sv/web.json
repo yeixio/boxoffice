@@ -811,7 +811,11 @@
     "editions_other": "{{count}} utgåvor",
     "lookFor": "Leta efter den",
     "lookingFor": "Letar efter den",
-    "alsoLooks": "Box Office letar också själv efter önskade böcker, några i timmen."
+    "alsoLooks": "Box Office letar också själv efter önskade böcker, några i timmen.",
+    "readBy": "Uppläst av {{names}}",
+    "abridged": "Förkortad",
+    "copyRuns": "längd {{length}}",
+    "copyShort": "Kopian på disken är {{have}}, mycket kortare än ljudbokens {{full}}. Delar kanske saknas, eller så är det en förkortad uppläsning."
   },
   "discover": {
     "sub": "Vad som är populärt och på väg, och mer i stil med det du har.",
