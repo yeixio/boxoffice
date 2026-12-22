@@ -139,7 +139,11 @@
     "inQueue": "În coadă",
     "grab": "Descarcă",
     "preferred": "Profilul preferă: {{words}}",
-    "avoided": "Profilul evită: {{words}}. Aleasă doar când nu există altceva de această calitate."
+    "avoided": "Profilul evită: {{words}}. Aleasă doar când nu există altceva de această calitate.",
+    "torrent": "Torrent",
+    "seeders": "Seederi: {{n}}",
+    "seedersSort": "Seederi",
+    "freeleech": "Freeleech"
   },
   "remove": {
     "deletesFolder_one": "Șterge dosarul <code>{{folder}}</code> și tot ce conține: <strong>{{count}} fișier</strong>, <strong>{{size}}</strong>.",
@@ -1347,7 +1351,38 @@
     "omdbStep2": "Deschide linkul din e-mailul trimis de OMDb ca să activezi cheia.",
     "omdbStep3": "Lipește aici cheia din acel e-mail și salvează.",
     "omdbKey": "Cheie API OMDb",
-    "omdbRemove": "Elimină cheia"
+    "omdbRemove": "Elimină cheia",
+    "encryption": {
+      "title": "Criptare post-cuantică",
+      "sub": "Dacă o folosesc adresa la care ai deschis Box Office, serverele tale de știri și indexatorii.",
+      "aboutLabel": "Ce este criptarea post-cuantică?",
+      "about": "Criptarea îți păstrează private descărcările și căutările pe drumul lor prin internet. Criptarea post-cuantică își stabilește cheile într-un mod pe care nici un viitor calculator cuantic nu îl poate sparge, așa că traficul înregistrat azi nu poate fi decriptat mai târziu. Box Office o oferă la fiecare conexiune pe care o face și este folosită oriunde cealaltă parte o acceptă.",
+      "checking": "Se verifică…",
+      "state": {
+        "on": "Activată",
+        "partly": "Activată parțial",
+        "off": "Dezactivată",
+        "unknown": "Nu s-a putut verifica",
+        "none": "Nefolosită"
+      },
+      "on": "Tot ce s-a verificat folosește criptare post-cuantică.",
+      "partly": "Unele folosesc criptare post-cuantică, altele nu. Box Office o oferă mereu, deci decid cele marcate Standard: furnizorul serverului de știri sau al indexatorului, ori reverse proxy-ul din fața Box Office.",
+      "off": "Niciunul nu folosește încă criptare post-cuantică. Box Office o oferă mereu, deci decide cealaltă parte. Un reverse proxy sau un ingress în fața Box Office o poate activa de obicei.",
+      "unknown": "Box Office nu s-a putut conecta pentru a verifica.",
+      "none": "Încă nu e nimic de verificat: niciun server de știri sau indexator, iar pagina a fost deschisă prin http simplu.",
+      "kind": {
+        "current": "Această adresă",
+        "newsServer": "Server de știri",
+        "indexer": "Indexator"
+      },
+      "pq": "Post-cuantică",
+      "classic": "Standard",
+      "plain": "Necriptată",
+      "plainHint": "Oricine de pe traseu poate vedea ce circulă spre și dinspre cele marcate Necriptat. Activează TLS pentru ele dacă furnizorul îl oferă; serverele de știri îl folosesc de obicei pe portul 563.",
+      "notChecked": "Neverificată",
+      "howTo": "Cum o activezi",
+      "learnMore": "Află mai multe"
+    }
   },
   "mediaTypes": {
     "music": {
@@ -1637,6 +1672,29 @@
       "nameHint": "Lasă gol pentru a-l numi după aplicație.",
       "use": "Folosește",
       "categoryPlaceholder": "movies, tv"
+    },
+    "tor": {
+      "title": "Torrente",
+      "sub": "Box Office descarcă singur torrente, alături de Usenet, și apoi le distribuie o vreme. Oprit până îl pornești.",
+      "enable": "Descarcă torrente",
+      "enableHint": "Caută și în indexerele tale Torznab și ia torrentele găsite. Toți cei care distribuie un torrent îți văd adresa de internet; dacă asta contează, rulează Box Office în spatele unui VPN.",
+      "preferUsenet": "Preferă Usenet",
+      "preferUsenetHint": "Când o lansare Usenet și un torrent sunt la fel de bune, ia-o pe cea Usenet.",
+      "ratio": "Distribuie până trimite",
+      "ratioHint": "De câte ori mărimea lui să trimită altora. 0 pentru niciun obiectiv.",
+      "ratioSuffix": "ori mărimea lui",
+      "hours": "Sau distribuie timp de",
+      "hoursHint": "Distribuirea se oprește la ce se atinge mai întâi, dar niciodată înainte de cât cere indexerul. Ambele pe 0 o opresc după descărcare. Ce trimit torrentele contează la limita de date.",
+      "hoursSuffix": "ore",
+      "active": "Deodată",
+      "activeHint": "Câte torrente se descarcă în același timp. Descărcările Usenet continuă alături.",
+      "seeders": "Cei mai puțini seederi",
+      "seedersHint": "Refuză torrentele pe care prea puțini le distribuie întregi: sunt lente sau nu se termină.",
+      "upload": "Limită de încărcare",
+      "uploadHint": "Lasă 0 pentru fără limită. Descărcarea urmează limita de viteză și programul de mai sus.",
+      "port": "Port",
+      "portHint": "Pe aici aplicațiile torrent ale altora ajung la Box Office, TCP și UDP. Redirecționează-l în router pentru descărcări mai rapide. O schimbare se aplică la repornirea Box Office.",
+      "listening": "Ascultă pe portul {{port}}."
     }
   },
   "move": {
@@ -1917,7 +1975,18 @@
     },
     "pinnedTop": "Mutată sus",
     "pinnedBottom": "Mutată jos",
-    "unpin": "Înapoi la locul ei în ordine"
+    "unpin": "Înapoi la locul ei în ordine",
+    "torrent": "Torrent",
+    "seeding": {
+      "title": "Distribuire",
+      "sub": "Torrente care distribuie ce au descărcat. Fiecare se oprește singur când a distribuit destul, iar copia proprie a fișierelor dispare. Ce a intrat în bibliotecă rămâne.",
+      "shared": "Trimis {{ratio}}× mărimea",
+      "seeded": "distribuit {{time}}",
+      "goal": "obiectiv {{goal}}",
+      "checking": "Își verifică fișierele",
+      "held": "Așteaptă",
+      "stop": "Oprește distribuirea"
+    }
   },
   "req": {
     "tabs": {

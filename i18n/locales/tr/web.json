@@ -130,7 +130,11 @@
     "inQueue": "Kuyrukta",
     "grab": "İndir",
     "preferred": "Profilin tercihi: {{words}}",
-    "avoided": "Profil kaçınıyor: {{words}}. Yalnızca bu kalitede başka bir şey yoksa seçilir."
+    "avoided": "Profil kaçınıyor: {{words}}. Yalnızca bu kalitede başka bir şey yoksa seçilir.",
+    "torrent": "Torrent",
+    "seeders": "Seeder: {{n}}",
+    "seedersSort": "Seeder",
+    "freeleech": "Freeleech"
   },
   "remove": {
     "deletesFolder_one": "<code>{{folder}}</code> klasörünü ve içindeki her şeyi siler: <strong>{{count}} dosya</strong>, <strong>{{size}}</strong>.",
@@ -1270,7 +1274,38 @@
     "omdbStep2": "Anahtarı açmak için OMDb'nin gönderdiği e-postadaki bağlantıyı açın.",
     "omdbStep3": "O e-postadaki anahtarı buraya yapıştırıp kaydedin.",
     "omdbKey": "OMDb API anahtarı",
-    "omdbRemove": "Anahtarı kaldır"
+    "omdbRemove": "Anahtarı kaldır",
+    "encryption": {
+      "title": "Kuantum sonrası şifreleme",
+      "sub": "Box Office'i açtığınız adresin, haber sunucularınızın ve dizinleyicilerinizin bunu kullanıp kullanmadığı.",
+      "aboutLabel": "Kuantum sonrası şifreleme nedir?",
+      "about": "Şifreleme, indirmelerinizi ve aramalarınızı internet üzerindeki yolculukları boyunca gizli tutar. Kuantum sonrası şifreleme, anahtarlarını gelecekteki bir kuantum bilgisayarın bile kıramayacağı bir şekilde belirler; bu yüzden bugün kaydedilen trafik daha sonra çözülemez. Box Office bunu yaptığı her bağlantıda sunar ve karşı taraf desteklediği her yerde kullanılır.",
+      "checking": "Denetleniyor…",
+      "state": {
+        "on": "Açık",
+        "partly": "Kısmen açık",
+        "off": "Kapalı",
+        "unknown": "Kontrol edilemedi",
+        "none": "Kullanılmıyor"
+      },
+      "on": "Kontrol edilen her şey kuantum sonrası şifreleme kullanıyor.",
+      "partly": "Bazıları kuantum sonrası şifreleme kullanıyor, bazıları kullanmıyor. Box Office bunu her zaman sunar; bu yüzden Standart olarak işaretlenenler karar verir: haber sunucusunun veya dizinleyicinin sağlayıcısı ya da Box Office'in önündeki ters vekil sunucu.",
+      "off": "Bunların hiçbiri henüz kuantum sonrası şifreleme kullanmıyor. Box Office bunu her zaman sunar; karar karşı tarafındır. Box Office'in önündeki bir ters vekil sunucu veya ingress genellikle bunu açabilir.",
+      "unknown": "Box Office kontrol etmek için bağlanamadı.",
+      "none": "Henüz kontrol edilecek bir şey yok: haber sunucusu veya dizinleyici yok ve bu sayfa düz http ile açıldı.",
+      "kind": {
+        "current": "Bu adres",
+        "newsServer": "Haber sunucusu",
+        "indexer": "Dizinleyici"
+      },
+      "pq": "Kuantum sonrası",
+      "classic": "Standart",
+      "plain": "Şifrelenmemiş",
+      "plainHint": "Yol üzerindeki herkes Şifrelenmemiş olarak işaretlenenlere gidip geleni görebilir. Sağlayıcı sunuyorsa onlar için TLS'yi açın; haber sunucuları genellikle 563 numaralı bağlantı noktasını kullanır.",
+      "notChecked": "Kontrol edilmedi",
+      "howTo": "Nasıl açılır",
+      "learnMore": "Daha fazla bilgi"
+    }
   },
   "mediaTypes": {
     "music": {
@@ -1547,6 +1582,29 @@
       "nameHint": "Uygulamadan adlandırılması için boş bırakın.",
       "use": "Kullan",
       "categoryPlaceholder": "movies, tv"
+    },
+    "tor": {
+      "title": "Torrentler",
+      "sub": "Box Office torrentleri Usenet'in yanında kendisi indirir ve sonra bir süre paylaşır. Siz açana kadar kapalıdır.",
+      "enable": "Torrent indir",
+      "enableHint": "Torznab dizinleyicilerinizde de ara ve buldukları torrentleri al. Bir torrenti paylaşan herkes internet adresinizi görebilir; bu sizin için önemliyse Box Office'i bir VPN arkasında çalıştırın.",
+      "preferUsenet": "Usenet'i tercih et",
+      "preferUsenetHint": "Bir Usenet sürümü ile bir torrent eşit derecede iyiyse Usenet sürümünü al.",
+      "ratio": "Şu kadar paylaşana dek",
+      "ratioHint": "Boyutunun kaç katı başkalarına gönderilsin. Hedef yoksa 0.",
+      "ratioSuffix": "katı boyutunun",
+      "hours": "Ya da şu süre paylaş",
+      "hoursHint": "Paylaşım hangisi önce gelirse orada durur, ama dizinleyicinin istediğinden önce asla. İkisi de 0 ise indirince durur. Torrentlerin gönderdiği veri kotasına sayılır.",
+      "hoursSuffix": "saat",
+      "active": "Aynı anda",
+      "activeHint": "Aynı anda kaç torrent insin. Usenet indirmeleri yanında sürer.",
+      "seeders": "En az seeder",
+      "seedersHint": "Az kişinin tamamını paylaştığı torrentleri reddet: yavaştırlar ya da hiç bitmezler.",
+      "upload": "Yükleme sınırı",
+      "uploadHint": "Sınırsız için 0 bırakın. İndirme yukarıdaki hız sınırına ve programa uyar.",
+      "port": "Bağlantı noktası",
+      "portHint": "Başkalarının torrent uygulamaları Box Office'e buradan ulaşır, TCP ve UDP. Daha hızlı indirmek için yönlendiricinizde yönlendirin. Değişiklik Box Office yeniden başlayınca geçerli olur.",
+      "listening": "{{port}} numaralı bağlantı noktasında dinliyor."
     }
   },
   "move": {
@@ -1820,7 +1878,18 @@
     },
     "pinnedTop": "En üste taşındı",
     "pinnedBottom": "En alta taşındı",
-    "unpin": "Sıradaki yerine geri koy"
+    "unpin": "Sıradaki yerine geri koy",
+    "torrent": "Torrent",
+    "seeding": {
+      "title": "Paylaşılıyor",
+      "sub": "İndirdiğini paylaşan torrentler. Her biri yeterince paylaşınca kendiliğinden durur ve dosyaların kendi kopyası silinir. Kitaplığa girenler kalır.",
+      "shared": "Boyutunun {{ratio}}× katı paylaşıldı",
+      "seeded": "{{time}} paylaşıldı",
+      "goal": "hedef {{goal}}",
+      "checking": "Dosyalarını denetliyor",
+      "held": "Bekliyor",
+      "stop": "Paylaşmayı durdur"
+    }
   },
   "req": {
     "tabs": {

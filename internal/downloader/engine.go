@@ -18,6 +18,7 @@ import (
 
 	"github.com/yeixio/boxoffice/internal/quality"
 	"github.com/yeixio/boxoffice/internal/store"
+	"github.com/yeixio/boxoffice/internal/torrent"
 	"github.com/yeixio/boxoffice/internal/usenet/nzb"
 )
 
@@ -55,7 +56,11 @@ type Engine struct {
 	// Imported hears of a download, or a file picked in the downloads
 	// folder, that went into the library: on its own or by hand.
 	Imported func(ctx context.Context, d store.Download)
+	// TorrentConfig changes how the torrent client is started (tests keep
+	// it to this computer); nil starts it as the settings say.
+	TorrentConfig func(torrent.Config) torrent.Config
 
+	tor   torrents
 	meter meter
 	limit limiter
 	data  dataCounter
@@ -146,6 +151,8 @@ func (e *Engine) init() {
 		e.unpackNeed = map[int64]int64{}
 		e.forced = map[int64]bool{}
 		e.post = make(chan struct{}, 1)
+		e.tor.jobs = map[int64]*torrentJob{}
+		e.tor.fetching = map[int64]bool{}
 	})
 }
 
@@ -304,7 +311,15 @@ func (e *Engine) Retry(ctx context.Context, id int64) error {
 	if !d.Finished() {
 		return errors.New("only a finished download can be tried again")
 	}
-	if _, err := os.Stat(e.nzbPath(id)); err != nil {
+	if d.Protocol == store.ProtocolTorrent {
+		rec, err := e.Store.TorrentFor(ctx, id)
+		if err != nil || rec.State == store.TorrentSeeding {
+			return errors.New("the torrent for this download is gone, so search for the release again")
+		}
+		if _, err := os.Stat(e.torrentPath(id)); err != nil && rec.Magnet == "" {
+			return errors.New("the .torrent for this download is gone, so search for the release again")
+		}
+	} else if _, err := os.Stat(e.nzbPath(id)); err != nil {
 		return errors.New("the NZB for this download is gone, so search for the release again")
 	}
 	e.init()
@@ -325,10 +340,14 @@ func (e *Engine) CanReprocess(d store.Download) bool {
 	// One that failed before all its files came, or for articles gone
 	// from the news servers, has nothing whole to unpack: only
 	// downloading it again can help.
-	if d.Status != store.DownloadFailed || d.Quarantined != "" || !d.Fetched || d.Missing || len(d.DoneFiles) == 0 || d.Folder == "" {
+	if d.Status != store.DownloadFailed || d.Quarantined != "" || !d.Fetched || d.Missing || d.Folder == "" {
 		return false
 	}
-	if _, err := os.Stat(e.nzbPath(d.ID)); err != nil {
+	if d.Protocol == store.ProtocolTorrent {
+		// A torrent's files are all in its folder once it's fetched.
+	} else if len(d.DoneFiles) == 0 {
+		return false
+	} else if _, err := os.Stat(e.nzbPath(d.ID)); err != nil {
 		return false
 	}
 	dir, ok := e.inside(d.Folder)
@@ -483,6 +502,9 @@ func (e *Engine) Remove(ctx context.Context, id int64, deleteFiles bool) error {
 		return err
 	}
 	os.Remove(e.nzbPath(id))
+	if d.Protocol == store.ProtocolTorrent {
+		e.removeTorrent(ctx, d, deleteFiles)
+	}
 	if deleteFiles {
 		e.removeFolder(d)
 	} else if dir, ok := e.inside(d.Folder); ok && d.Folder != "" {
@@ -668,7 +690,7 @@ func (e *Engine) makeWay(ctx context.Context) {
 		if d.Status == store.DownloadQueued || d.Status == store.DownloadDownloading {
 			waiting[d.ID] = true
 		}
-		if first == 0 && d.Status == store.DownloadQueued {
+		if first == 0 && d.Status == store.DownloadQueued && d.Protocol != store.ProtocolTorrent {
 			first, firstD = d.ID, &queue[i]
 		}
 		if d.ID == r.id {
@@ -728,6 +750,14 @@ func (e *Engine) ClearHistory(ctx context.Context) error {
 	list, err := e.Store.ClearDownloadHistory(ctx)
 	for _, d := range list {
 		os.Remove(e.nzbPath(d.ID))
+		if d.Protocol == store.ProtocolTorrent {
+			// One still seeding keeps its .torrent, to seed again after a
+			// restart; it's forgotten once it stops.
+			if rec, err := e.Store.TorrentFor(ctx, d.ID); err != nil || rec.State != store.TorrentSeeding {
+				os.Remove(e.torrentPath(d.ID))
+				e.Store.DeleteTorrent(ctx, d.ID)
+			}
+		}
 	}
 	return err
 }
@@ -896,7 +926,13 @@ func (e *Engine) Run(ctx context.Context) {
 	var wg sync.WaitGroup
 	defer func() {
 		wg.Wait()
+		e.closeTorrents()
 		e.saveData(context.WithoutCancel(ctx))
+	}()
+	wg.Add(1)
+	go func() {
+		defer wg.Done()
+		e.resumeSeeding(ctx)
 	}()
 	for n := 0; ; n++ {
 		if n%6 == 0 {
@@ -909,6 +945,8 @@ func (e *Engine) Run(ctx context.Context) {
 			}
 		}
 		e.startNext(ctx, &wg)
+		e.startTorrents(ctx, &wg)
+		e.tickTorrents(ctx)
 		select {
 		case <-ctx.Done():
 			e.mu.Lock()
@@ -962,7 +1000,9 @@ func (e *Engine) startNext(ctx context.Context, wg *sync.WaitGroup) {
 	if err != nil {
 		return
 	}
-	i := slices.IndexFunc(queue, func(d store.Download) bool { return d.Status == store.DownloadQueued })
+	i := slices.IndexFunc(queue, func(d store.Download) bool {
+		return d.Status == store.DownloadQueued && d.Protocol != store.ProtocolTorrent
+	})
 	if i < 0 {
 		return
 	}
@@ -1059,7 +1099,13 @@ func (e *Engine) process(ctx context.Context, r *running, d store.Download, srv 
 		e.Wake()
 	}
 	defer finish()
-	job, err := e.fetch(ctx, r, &d, srv)
+	var job *fetchJob
+	var err error
+	if d.Protocol == store.ProtocolTorrent {
+		job, err = e.fetchTorrent(ctx, r, &d)
+	} else {
+		job, err = e.fetch(ctx, r, &d, srv)
+	}
 	if err == nil {
 		d.Fetched = true
 		e.Store.SetDownloadFetched(context.WithoutCancel(ctx), d.ID)
@@ -1150,6 +1196,9 @@ func (e *Engine) process(ctx context.Context, r *running, d store.Download, srv 
 		}
 		if e.dropHopeless(bg, d, err) {
 			msg += ". Its files were deleted, as they can't be used"
+		}
+		if d.Protocol == store.ProtocolTorrent {
+			e.torrentFailed(d.ID)
 		}
 		e.Store.SetDownloadStatus(bg, d.ID, store.DownloadFailed, msg)
 		switch {

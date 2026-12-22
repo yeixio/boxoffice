@@ -1,6 +1,7 @@
 package api
 
 import (
+	"cmp"
 	"context"
 	"fmt"
 	"net/http"
@@ -98,7 +99,7 @@ func (s *Server) carryOutShown(ctx context.Context, p library.Plan, subject stri
 // block puts the releases on the blocklist.
 func (s *Server) block(ctx context.Context, list []store.Download) {
 	for _, d := range list {
-		s.Store.Block(ctx, store.Blocked{Kind: d.Kind, TitleID: d.TitleID, SourceTitle: d.Name, Quality: d.Quality, Protocol: "usenet",
+		s.Store.Block(ctx, store.Blocked{Kind: d.Kind, TitleID: d.TitleID, SourceTitle: d.Name, Quality: d.Quality, Protocol: cmp.Or(d.Protocol, "usenet"),
 			Indexer: d.Indexer, Reason: "Its files were deleted from the library", At: time.Now()})
 	}
 }

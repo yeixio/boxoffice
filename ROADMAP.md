@@ -14,7 +14,7 @@ Box Office already replaces Radarr, Sonarr and NZBGet for one household. The wor
 
 ## Next: everything a library needs
 
-- **Torrents:** downloading through a torrent client, alongside Usenet. Torznab indexers and torrent clients already come across in Move in and are kept for this.
+- **Torrents through a torrent app:** handing torrents to qBittorrent, Deluge, Transmission or rTorrent instead of the built-in torrent downloader. These apps already come across in Move in and are kept for this.
 - **Requests without Matinee:** a simple, brandable page where everyone in the house asks for movies and shows and reports problems, separate from the admin pages. People using Matinee already do this in Matinee.
 - **Native Matinee integration,** beyond the Radarr- and Sonarr-compatible API.
 

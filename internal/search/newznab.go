@@ -16,6 +16,7 @@ import (
 	"time"
 
 	"github.com/yeixio/boxoffice/internal/store"
+	"github.com/yeixio/boxoffice/internal/torrent"
 )
 
 // Release is one result from an indexer.
@@ -39,7 +40,23 @@ type Release struct {
 	IMDBID string `json:"-"`
 	TMDBID int64  `json:"-"`
 	TVDBID int64  `json:"-"`
+	// Torrents (Torznab): how many share it whole (seeders) and in part
+	// (peers), its info hash and magnet link, and how long the indexer
+	// asks it be seeded, if it asks: shared MinRatio times its size, or
+	// for MinSeed seconds.
+	Seeders  int     `json:"seeders,omitempty"`
+	Peers    int     `json:"peers,omitempty"`
+	InfoHash string  `json:"infoHash,omitempty"`
+	Magnet   string  `json:"-"` // may carry a private tracker's key
+	MinRatio float64 `json:"minRatio,omitempty"`
+	MinSeed  int64   `json:"minSeed,omitempty"`
+	// Freeleech is a private tracker not counting the download against
+	// the account (downloadvolumefactor 0).
+	Freeleech bool `json:"freeleech,omitempty"`
 }
+
+// IsTorrent says whether the release is a torrent.
+func (r Release) IsTorrent() bool { return r.Protocol == store.ProtocolTorrent }
 
 // Query is what to search for.
 type Query struct {
@@ -366,6 +383,30 @@ func parseFeed(body []byte, ix store.Indexer) ([]Release, Limits, error) {
 				r.TMDBID, _ = strconv.ParseInt(a.Value, 10, 64)
 			case "tvdbid":
 				r.TVDBID, _ = strconv.ParseInt(a.Value, 10, 64)
+			case "seeders":
+				r.Seeders, _ = strconv.Atoi(a.Value)
+			case "peers":
+				// Torznab's peers counts seeders too.
+				r.Peers, _ = strconv.Atoi(a.Value)
+			case "infohash":
+				r.InfoHash = strings.ToLower(strings.TrimSpace(a.Value))
+			case "magneturl":
+				if v := strings.TrimSpace(a.Value); strings.HasPrefix(strings.ToLower(v), "magnet:") {
+					r.Magnet = v
+				}
+			case "minimumratio":
+				r.MinRatio, _ = strconv.ParseFloat(a.Value, 64)
+			case "minimumseedtime":
+				r.MinSeed, _ = strconv.ParseInt(a.Value, 10, 64)
+			case "downloadvolumefactor":
+				if f, err := strconv.ParseFloat(a.Value, 64); err == nil && f == 0 {
+					r.Freeleech = true
+				}
+			}
+		}
+		if strings.HasPrefix(strings.ToLower(r.Link), "magnet:") {
+			if r.Magnet == "" {
+				r.Magnet = r.Link
 			}
 		}
 		if r.GUID == "" {
@@ -474,3 +515,87 @@ func (c *Client) FetchNZB(ctx context.Context, ix store.Indexer, r Release) ([]b
 	}
 	return data, nil
 }
+
+// FetchTorrent gets a torrent release's .torrent file, or its magnet link
+// when that's all there is: the release's own, or where its download link
+// sends Box Office (Jackett and Prowlarr do that for magnet-only sites).
+func (c *Client) FetchTorrent(ctx context.Context, ix store.Indexer, r Release) (torrent.Source, error) {
+	if torrent.IsMagnet(r.Link) {
+		return torrent.Source{Magnet: strings.TrimSpace(r.Link)}, nil
+	}
+	u, err := url.Parse(r.Link)
+	if err != nil || (u.Scheme != "http" && u.Scheme != "https") {
+		if r.Magnet != "" {
+			return torrent.Source{Magnet: r.Magnet}, nil
+		}
+		return torrent.Source{}, errors.New("the release has no torrent link")
+	}
+	req, err := http.NewRequestWithContext(ctx, "GET", u.String(), nil)
+	if err != nil {
+		return torrent.Source{}, err
+	}
+	req.Header.Set("User-Agent", "BoxOffice")
+	if err := c.wait(ctx, ix); err != nil {
+		return torrent.Source{}, err
+	}
+	hc := *c.http()
+	var magnet string
+	// A redirect to a magnet link can't be followed; it's the answer.
+	tr := hc.Transport
+	if tr == nil {
+		tr = http.DefaultTransport
+	}
+	hc.Transport = roundTripFunc(func(req *http.Request) (*http.Response, error) {
+		res, err := tr.RoundTrip(req)
+		if err == nil && res.StatusCode >= 300 && res.StatusCode < 400 && torrent.IsMagnet(res.Header.Get("Location")) {
+			magnet = res.Header.Get("Location")
+			res.Body.Close()
+			return &http.Response{StatusCode: http.StatusOK, Body: io.NopCloser(strings.NewReader("")), Header: http.Header{}, Request: req}, nil
+		}
+		return res, err
+	})
+	res, err := hc.Do(req)
+	if err != nil {
+		if ctx.Err() != nil {
+			return torrent.Source{}, ctx.Err()
+		}
+		if r.Magnet != "" {
+			return torrent.Source{Magnet: r.Magnet}, nil
+		}
+		return torrent.Source{}, &IndexerError{Msg: fmt.Sprintf("%s can't be reached: %v", ix.Name, scrub(err, ix.APIKey))}
+	}
+	defer res.Body.Close()
+	if magnet != "" {
+		return torrent.Source{Magnet: magnet}, nil
+	}
+	if res.StatusCode >= 400 {
+		if err := statusError(ix, res); res.StatusCode == http.StatusTooManyRequests {
+			return torrent.Source{}, err
+		}
+		if r.Magnet != "" {
+			return torrent.Source{Magnet: r.Magnet}, nil
+		}
+		return torrent.Source{}, fmt.Errorf("%s wouldn't give the torrent: %s", ix.Name, res.Status)
+	}
+	data, err := io.ReadAll(io.LimitReader(res.Body, 16<<20))
+	if err != nil {
+		return torrent.Source{}, err
+	}
+	if _, _, _, err := torrent.Check(torrent.Source{Metainfo: data}); err != nil {
+		if len(data) < 4096 {
+			var ae apiError
+			if xml.Unmarshal(data, &ae) == nil && ae.XMLName.Local == "error" {
+				return torrent.Source{}, newznabError(ix, ae)
+			}
+		}
+		if r.Magnet != "" {
+			return torrent.Source{Magnet: r.Magnet}, nil
+		}
+		return torrent.Source{}, fmt.Errorf("%s sent something that isn't a .torrent file", ix.Name)
+	}
+	return torrent.Source{Metainfo: data}, nil
+}
+
+type roundTripFunc func(*http.Request) (*http.Response, error)
+
+func (f roundTripFunc) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }

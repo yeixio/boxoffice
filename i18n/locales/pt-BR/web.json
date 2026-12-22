@@ -139,7 +139,11 @@
     "inQueue": "Na fila",
     "grab": "Capturar",
     "preferred": "O perfil prefere: {{words}}",
-    "avoided": "O perfil evita: {{words}}. Escolhido só quando não há mais nada desta qualidade."
+    "avoided": "O perfil evita: {{words}}. Escolhido só quando não há mais nada desta qualidade.",
+    "torrent": "Torrent",
+    "seeders": "Seeders: {{n}}",
+    "seedersSort": "Seeders",
+    "freeleech": "Freeleech"
   },
   "remove": {
     "deletesFolder_one": "Exclui a pasta <code>{{folder}}</code> e tudo o que há nela: <strong>{{count}} arquivo</strong>, <strong>{{size}}</strong>.",
@@ -1347,7 +1351,38 @@
     "omdbStep2": "Abra o link no e-mail que o OMDb enviar para ativar a chave.",
     "omdbStep3": "Cole aqui a chave desse e-mail e salve.",
     "omdbKey": "Chave da API do OMDb",
-    "omdbRemove": "Remover chave"
+    "omdbRemove": "Remover chave",
+    "encryption": {
+      "title": "Criptografia pós-quântica",
+      "sub": "Se o endereço em que você abriu o Box Office, seus servidores de notícias e seus indexadores a usam.",
+      "aboutLabel": "O que é criptografia pós-quântica?",
+      "about": "A criptografia mantém seus downloads e buscas privados no caminho pela internet. A criptografia pós-quântica combina suas chaves de um jeito que nem um futuro computador quântico consegue quebrar, então o tráfego gravado hoje não poderá ser decifrado depois. O Box Office a oferece em toda conexão que faz, e ela é usada sempre que o outro lado tem suporte.",
+      "checking": "Verificando…",
+      "state": {
+        "on": "Ativada",
+        "partly": "Ativada em parte",
+        "off": "Desativada",
+        "unknown": "Não foi possível verificar",
+        "none": "Sem uso"
+      },
+      "on": "Tudo o que foi verificado usa criptografia pós-quântica.",
+      "partly": "Alguns usam criptografia pós-quântica e outros não. O Box Office sempre a oferece, então quem decide são os marcados como Padrão: o provedor do servidor de notícias ou do indexador, ou o proxy reverso na frente do Box Office.",
+      "off": "Nenhum deles usa criptografia pós-quântica ainda. O Box Office sempre a oferece, então o outro lado decide. Um proxy reverso ou ingress na frente do Box Office normalmente consegue ativá-la.",
+      "unknown": "O Box Office não conseguiu se conectar para verificar.",
+      "none": "Ainda não há nada para verificar: nenhum servidor de notícias ou indexador, e esta página foi aberta por http simples.",
+      "kind": {
+        "current": "Este endereço",
+        "newsServer": "Servidor de notícias",
+        "indexer": "Indexador"
+      },
+      "pq": "Pós-quântica",
+      "classic": "Padrão",
+      "plain": "Sem criptografia",
+      "plainHint": "Qualquer um no caminho pode ver o que vai e vem dos marcados como Sem criptografia. Ative o TLS para eles se o provedor oferecer; servidores de notícias costumam usar a porta 563.",
+      "notChecked": "Não verificado",
+      "howTo": "Como ativar",
+      "learnMore": "Saiba mais"
+    }
   },
   "mediaTypes": {
     "music": {
@@ -1637,6 +1672,29 @@
       "nameHint": "Deixe em branco para nomeá-lo pelo app.",
       "use": "Usar",
       "categoryPlaceholder": "movies, tv"
+    },
+    "tor": {
+      "title": "Torrents",
+      "sub": "O Box Office baixa torrents sozinho, ao lado da Usenet, e depois os compartilha por um tempo. Desligado até você ligar.",
+      "enable": "Baixar torrents",
+      "enableHint": "Pesquisar também nos seus indexadores Torznab e pegar os torrents que eles encontrarem. Todos que compartilham um torrent veem seu endereço de internet; se isso importa, rode o Box Office atrás de uma VPN.",
+      "preferUsenet": "Preferir Usenet",
+      "preferUsenetHint": "Quando um lançamento da Usenet e um torrent forem igualmente bons, pegar o da Usenet.",
+      "ratio": "Semear até compartilhar",
+      "ratioHint": "Quantas vezes o tamanho dele enviar a outros. 0 para nenhuma meta.",
+      "ratioSuffix": "vezes o tamanho",
+      "hours": "Ou semear por",
+      "hoursHint": "A semeadura para no que vier primeiro, mas nunca antes do que o indexador pede. Os dois em 0 param assim que baixar. O que os torrents enviam conta no limite de dados.",
+      "hoursSuffix": "horas",
+      "active": "Ao mesmo tempo",
+      "activeHint": "Quantos torrents baixam ao mesmo tempo. Os downloads da Usenet continuam ao lado.",
+      "seeders": "Mínimo de seeders",
+      "seedersHint": "Recusar torrents que poucas pessoas compartilham inteiros: são lentos ou nunca terminam.",
+      "upload": "Limite de envio",
+      "uploadHint": "Deixe em 0 para sem limite. O download segue o limite de velocidade e o horário acima.",
+      "port": "Porta",
+      "portHint": "Onde os apps de torrent de outras pessoas alcançam o Box Office, TCP e UDP. Encaminhe-a no roteador para downloads mais rápidos. Uma mudança vale quando o Box Office reinicia.",
+      "listening": "Escutando na porta {{port}}."
     }
   },
   "move": {
@@ -1917,7 +1975,18 @@
     },
     "pinnedTop": "Movido para o topo",
     "pinnedBottom": "Movido para o fim",
-    "unpin": "Voltar ao seu lugar na ordem"
+    "unpin": "Voltar ao seu lugar na ordem",
+    "torrent": "Torrent",
+    "seeding": {
+      "title": "Semeando",
+      "sub": "Torrents compartilhando o que baixaram. Cada um para sozinho quando já compartilhou o bastante, e a cópia própria dos arquivos é apagada. O que entrou na biblioteca fica.",
+      "shared": "Compartilhado {{ratio}}× o tamanho",
+      "seeded": "semeado por {{time}}",
+      "goal": "meta {{goal}}",
+      "checking": "Verificando os arquivos",
+      "held": "Aguardando",
+      "stop": "Parar de semear"
+    }
   },
   "req": {
     "tabs": {

@@ -130,7 +130,11 @@
     "inQueue": "A sorban",
     "grab": "Letöltés",
     "preferred": "A profil előnyben részesíti: {{words}}",
-    "avoided": "A profil kerüli: {{words}}. Csak akkor kerül kiválasztásra, ha ebben a minőségben nincs más."
+    "avoided": "A profil kerüli: {{words}}. Csak akkor kerül kiválasztásra, ha ebben a minőségben nincs más.",
+    "torrent": "Torrent",
+    "seeders": "Seederek: {{n}}",
+    "seedersSort": "Seederek",
+    "freeleech": "Freeleech"
   },
   "remove": {
     "deletesFolder_one": "Törli a(z) <code>{{folder}}</code> mappát és mindent, ami benne van: <strong>{{count}} fájl</strong>, <strong>{{size}}</strong>.",
@@ -1270,7 +1274,38 @@
     "omdbStep2": "A kulcs bekapcsolásához nyisd meg az OMDb e-mailjében lévő linket.",
     "omdbStep3": "Illeszd be ide az e-mailben kapott kulcsot, és mentsd.",
     "omdbKey": "OMDb API-kulcs",
-    "omdbRemove": "Kulcs eltávolítása"
+    "omdbRemove": "Kulcs eltávolítása",
+    "encryption": {
+      "title": "Posztkvantum titkosítás",
+      "sub": "Használja-e a cím, amelyen a Box Office-t megnyitottad, a hírszervereid és az indexelőid.",
+      "aboutLabel": "Mi az a posztkvantum titkosítás?",
+      "about": "A titkosítás magánjellegűen tartja a letöltéseidet és kereséseidet az interneten keresztül. A kvantumbiztos titkosítás úgy egyezik meg a kulcsokról, hogy még egy jövőbeli kvantumszámítógép sem tudja feltörni, így a ma rögzített forgalmat később sem lehet visszafejteni. A Box Office minden kapcsolatánál felajánlja, és mindenhol használatba kerül, ahol a másik fél támogatja.",
+      "checking": "Ellenőrzés…",
+      "state": {
+        "on": "Be",
+        "partly": "Részben be",
+        "off": "Ki",
+        "unknown": "Nem sikerült ellenőrizni",
+        "none": "Nincs használatban"
+      },
+      "on": "Minden ellenőrzött elem kvantumbiztos titkosítást használ.",
+      "partly": "Némelyik kvantumbiztos titkosítást használ, némelyik nem. A Box Office mindig felajánlja, így a Szabványos jelölésűek döntenek: a hírszerver vagy az indexelő szolgáltatója, vagy a Box Office előtti fordított proxy.",
+      "off": "Egyik sem használ még kvantumbiztos titkosítást. A Box Office mindig felajánlja, így a másik fél dönt. A Box Office előtti fordított proxy vagy ingress általában be tudja kapcsolni.",
+      "unknown": "A Box Office nem tudott csatlakozni az ellenőrzéshez.",
+      "none": "Még nincs mit ellenőrizni: nincs hírszerver vagy indexelő, és ezt az oldalt sima http-n nyitották meg.",
+      "kind": {
+        "current": "Ez a cím",
+        "newsServer": "Hírszerver",
+        "indexer": "Indexelő"
+      },
+      "pq": "Posztkvantum",
+      "classic": "Normál",
+      "plain": "Titkosítatlan",
+      "plainHint": "Útközben bárki láthatja, mi megy a Nem titkosított jelölésűekhez és tőlük. Kapcsold be náluk a TLS-t, ha a szolgáltató kínálja; a hírszerverek általában az 563-as porton fogadják.",
+      "notChecked": "Nincs ellenőrizve",
+      "howTo": "Bekapcsolás",
+      "learnMore": "További információ"
+    }
   },
   "mediaTypes": {
     "music": {
@@ -1547,6 +1582,29 @@
       "nameHint": "Hagyd üresen, hogy az alkalmazásról kapjon nevet.",
       "use": "Használat",
       "categoryPlaceholder": "movies, tv"
+    },
+    "tor": {
+      "title": "Torrentek",
+      "sub": "A Box Office maga tölti le a torrenteket a Usenet mellett, és utána egy ideig visszaosztja őket. Ki van kapcsolva, amíg be nem kapcsolod.",
+      "enable": "Torrentek letöltése",
+      "enableHint": "A Torznab-indexelőidben is keres, és elveszi a talált torrenteket. Mindenki, aki egy torrentet oszt, látja az internetcímedet; ha ez számít, futtasd a Box Office-t VPN mögött.",
+      "preferUsenet": "Usenet előnyben",
+      "preferUsenetHint": "Ha egy Usenet-kiadás és egy torrent egyformán jó, a Usenet-kiadást veszi.",
+      "ratio": "Osztás, amíg el nem küldi",
+      "ratioHint": "Hányszor a méretét küldje el másoknak. 0, ha nincs cél.",
+      "ratioSuffix": "-szor a méretét",
+      "hours": "Vagy osztás ennyi ideig",
+      "hoursHint": "Az osztás annál áll le, ami előbb teljesül, de soha nem az indexelő kérése előtt. Mindkettő 0-n a letöltés után leáll. Amit a torrentek küldenek, beleszámít az adatkeretbe.",
+      "hoursSuffix": "óra",
+      "active": "Egyszerre",
+      "activeHint": "Hány torrent töltődik egyszerre. A Usenet-letöltések mellettük folytatódnak.",
+      "seeders": "Legkevesebb seeder",
+      "seedersHint": "Elutasítja azokat a torrenteket, amelyeket túl kevesen osztanak teljesen: lassúak, vagy sosem érnek véget.",
+      "upload": "Feltöltési korlát",
+      "uploadHint": "Hagyd 0-n a korlát nélküli működéshez. A letöltés a fenti sebességkorlátot és ütemezést követi.",
+      "port": "Port",
+      "portHint": "Ezen érik el mások torrentalkalmazásai a Box Office-t, TCP-n és UDP-n. Irányítsd át a routereden a gyorsabb letöltésért. A változás a Box Office újraindításakor lép életbe.",
+      "listening": "Figyel a(z) {{port}} porton."
     }
   },
   "move": {
@@ -1820,7 +1878,18 @@
     },
     "pinnedTop": "A tetejére téve",
     "pinnedBottom": "Az aljára téve",
-    "unpin": "Vissza a helyére a sorrendben"
+    "unpin": "Vissza a helyére a sorrendben",
+    "torrent": "Torrent",
+    "seeding": {
+      "title": "Osztás",
+      "sub": "Torrentek, amelyek osztják, amit letöltöttek. Mindegyik magától leáll, ha eleget osztott, és a fájlok saját másolata törlődik. Ami a könyvtárba került, marad.",
+      "shared": "Elküldve {{ratio}}× a méretének",
+      "seeded": "osztva {{time}}",
+      "goal": "cél {{goal}}",
+      "checking": "Ellenőrzi a fájljait",
+      "held": "Várakozik",
+      "stop": "Osztás leállítása"
+    }
   },
   "req": {
     "tabs": {

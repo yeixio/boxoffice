@@ -159,6 +159,7 @@ func migrateSchema(ctx context.Context, db schemaRunner, postgres bool) error {
 		{"downloads", "partial", "TEXT NOT NULL DEFAULT '{}'"},
 		{"downloads", "reason", "TEXT NOT NULL DEFAULT ''"},
 		{"downloads", "pinned", "INTEGER NOT NULL DEFAULT 0"},
+		{"downloads", "protocol", "TEXT NOT NULL DEFAULT ''"},
 		{"media_files", "media", "TEXT NOT NULL DEFAULT ''"},
 		{"media_files", "probed_at", "BIGINT NOT NULL DEFAULT 0"},
 		{"media_files", "probed_size", "BIGINT NOT NULL DEFAULT 0"},

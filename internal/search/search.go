@@ -21,6 +21,7 @@ import (
 	"github.com/yeixio/boxoffice/internal/namefix"
 	"github.com/yeixio/boxoffice/internal/quality"
 	"github.com/yeixio/boxoffice/internal/store"
+	"github.com/yeixio/boxoffice/internal/torrent"
 )
 
 // Service searches the indexers for titles on the wanted list.
@@ -41,6 +42,40 @@ type Service struct {
 	shows map[int64]episodesCache
 	// regrabMu keeps two replacements from both taking the day's last room.
 	regrabMu sync.Mutex
+	// tset is the torrent settings, read now and then.
+	tset   downloader.TorrentSettings
+	tsetAt time.Time
+}
+
+// torrents is the torrent settings, read again every few seconds.
+func (s *Service) torrents() downloader.TorrentSettings {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if time.Since(s.tsetAt) > 5*time.Second && s.Store != nil {
+		if ts, err := downloader.LoadTorrentSettings(context.Background(), s.Store); err == nil {
+			s.tset, s.tsetAt = ts, time.Now()
+		}
+	}
+	return s.tset
+}
+
+// torrentWhyNot says why a torrent release can't be taken, or "": torrents
+// are off, or too few people share it.
+func (s *Service) torrentWhyNot(r Release) string {
+	if !r.IsTorrent() {
+		return ""
+	}
+	ts := s.torrents()
+	switch {
+	case !ts.Enabled:
+		return "torrent downloads are off; turn them on in Settings, under Downloads"
+	case r.Seeders < ts.MinSeeders:
+		if r.Seeders == 0 {
+			return "nobody is sharing it whole (no seeders)"
+		}
+		return fmt.Sprintf("only %d %s sharing it whole, and the settings ask for %d", r.Seeders, plural(r.Seeders, "person is", "people are"), ts.MinSeeders)
+	}
+	return ""
 }
 
 type cached struct {
@@ -100,6 +135,7 @@ type Candidate struct {
 	episodes   []int64
 	priority   int
 	formatRank int
+	protoRank  int // 1 for Usenet, when it's preferred to torrents
 	langRank   int // 1 when its name says it's in the language asked for
 	fitRank    int // for a replacement, how near it is to the copy's quality (quality.ReplacementFit)
 	prefRank   int // how the profile's release preferences score its name (quality.PrefMatch.Score)
@@ -126,7 +162,7 @@ func (r Results) MarshalJSON() ([]byte, error) {
 }
 
 // ErrNoIndexers means there's nowhere to search.
-var ErrNoIndexers = errors.New("there are no Usenet indexers to search; add one in Settings")
+var ErrNoIndexers = errors.New("there are no indexers to search; add one in Settings")
 
 func (s *Service) indexers(ctx context.Context) ([]store.Indexer, []string, error) {
 	all, err := s.Store.Indexers(ctx)
@@ -143,7 +179,8 @@ func (s *Service) indexers(ctx context.Context) ([]store.Indexer, []string, erro
 	for _, ix := range all {
 		switch {
 		case !ix.EnableSearch:
-		case ix.Protocol != "usenet":
+		case ix.Protocol == store.ProtocolTorrent && !s.torrents().Enabled:
+		case ix.Protocol != "usenet" && ix.Protocol != store.ProtocolTorrent:
 		case ix.APIKey == "" && ix.MissingSecret:
 			notes = append(notes, fmt.Sprintf("%s needs its API key; add it in Settings", ix.Name))
 		case sts[ix.ID].Resting(now):
@@ -611,8 +648,8 @@ func (s *Service) judge(ctx context.Context, r Release, p quality.Profile, has b
 	q := quality.Parse(r.Title)
 	c := Candidate{Release: r, Quality: q.ID, Accepted: true, Edition: quality.Edition(r.Title)}
 	c.Key = key(r)
-	if r.Protocol != "usenet" {
-		c.reject("torrent downloads aren't supported yet")
+	if why := s.torrentWhyNot(r); why != "" {
+		c.reject(why)
 	}
 	if blocked[strings.ToLower(r.Title)] {
 		c.reject("it's on the blocklist")
@@ -670,8 +707,12 @@ func (s *Service) rank(ctx context.Context, out *Results) {
 		seen[k] = true
 		return false
 	})
+	usenetFirst := s.torrents().PreferUsenet
 	for i := range out.Releases {
 		out.Releases[i].priority = pri[out.Releases[i].IndexerID]
+		if usenetFirst && !out.Releases[i].IsTorrent() {
+			out.Releases[i].protoRank = 1
+		}
 	}
 	s.holdYoung(ctx, out)
 	slices.SortStableFunc(out.Releases, func(a, b Candidate) int {
@@ -691,8 +732,13 @@ func (s *Service) rank(ctx context.Context, out *Results) {
 			return b.prefRank - a.prefRank
 		case a.formatRank != b.formatRank:
 			return b.formatRank - a.formatRank
+		case a.protoRank != b.protoRank:
+			return b.protoRank - a.protoRank
 		case a.priority != b.priority:
 			return a.priority - b.priority
+		case a.IsTorrent() && b.IsTorrent() && a.Seeders != b.Seeders:
+			// Of two torrents, the one more people share comes faster.
+			return b.Seeders - a.Seeders
 		case a.Grabs != b.Grabs:
 			return b.Grabs - a.Grabs
 		}
@@ -800,8 +846,8 @@ func (s *Service) grab(ctx context.Context, c Candidate) (store.Download, error)
 	if !set.Enabled {
 		return store.Download{}, ErrOff
 	}
-	if c.Protocol != "usenet" {
-		return store.Download{}, errors.New("torrent downloads aren't supported yet")
+	if c.IsTorrent() && !s.torrents().Enabled {
+		return store.Download{}, errors.New("torrent downloads are off; turn them on in Settings, under Downloads")
 	}
 	if c.kind != "" && c.titleID != 0 {
 		if err := s.Store.CheckUnlocked(ctx, c.kind, c.titleID); err != nil {
@@ -837,7 +883,13 @@ func (s *Service) grab(ctx context.Context, c Candidate) (store.Download, error)
 			return store.Download{}, err
 		}
 	}
-	data, err := s.Client.FetchNZB(ctx, ix, c.Release)
+	var data []byte
+	var src torrent.Source
+	if c.IsTorrent() {
+		src, err = s.Client.FetchTorrent(ctx, ix, c.Release)
+	} else {
+		data, err = s.Client.FetchNZB(ctx, ix, c.Release)
+	}
 	if ctx.Err() == nil {
 		var ie *IndexerError
 		if errors.As(err, &ie) {
@@ -845,18 +897,25 @@ func (s *Service) grab(ctx context.Context, c Candidate) (store.Download, error)
 		}
 		if err == nil {
 			if e := s.Store.CountIndexerUse(context.WithoutCancel(ctx), ix.ID, 0, 1, 0); e != nil {
-				s.logger().Warn("couldn't count an NZB download", "indexer", ix.Name, "err", e)
+				s.logger().Warn("couldn't count a release download", "indexer", ix.Name, "err", e)
 			}
 		}
 	}
 	if err != nil {
-		s.logger().Warn("couldn't fetch the NZB", "release", c.Title, "indexer", ix.Name, "err", err)
+		s.logger().Warn("couldn't fetch the release", "release", c.Title, "indexer", ix.Name, "err", err)
 		return store.Download{}, err
 	}
 	q, _ := quality.ByID(c.Quality)
 	s.logger().Info("grabbing a release", "release", c.Title, "indexer", ix.Name, "quality", q.Name, "size", c.Size, "kind", c.kind, "title", c.titleID)
-	d, err := s.Engine.Add(ctx, store.Download{Name: c.Title, Kind: c.kind, TitleID: c.titleID, EpisodeIDs: c.episodes, Quality: c.Quality,
-		Indexer: c.Indexer, Source: "search", Password: c.Password, Edition: c.Edition, Mode: c.mode, Reason: s.reasonFor(ctx, c, upgrade, regrab)}, data)
+	want := store.Download{Name: c.Title, Kind: c.kind, TitleID: c.titleID, EpisodeIDs: c.episodes, Quality: c.Quality,
+		Indexer: c.Indexer, Source: "search", Password: c.Password, Edition: c.Edition, Mode: c.mode, Reason: s.reasonFor(ctx, c, upgrade, regrab)}
+	var d store.Download
+	if c.IsTorrent() {
+		want.Size = c.Size
+		d, err = s.Engine.AddTorrent(ctx, want, downloader.TorrentRelease{Source: src, MinRatio: c.MinRatio, MinSeed: time.Duration(c.MinSeed) * time.Second})
+	} else {
+		d, err = s.Engine.Add(ctx, want, data)
+	}
 	if err == nil && upgrade {
 		if e := s.Store.CountAutoUpgrade(context.WithoutCancel(ctx)); e != nil {
 			s.logger().Warn("couldn't count an automatic upgrade", "release", c.Title, "err", e)

@@ -148,7 +148,11 @@
     "inQueue": "Ve frontě",
     "grab": "Stáhnout",
     "preferred": "Profil upřednostňuje: {{words}}",
-    "avoided": "Profil se vyhýbá: {{words}}. Vybere se jen tehdy, když v této kvalitě není nic jiného."
+    "avoided": "Profil se vyhýbá: {{words}}. Vybere se jen tehdy, když v této kvalitě není nic jiného.",
+    "torrent": "Torrent",
+    "seeders": "Seedy: {{n}}",
+    "seedersSort": "Seedy",
+    "freeleech": "Freeleech"
   },
   "remove": {
     "deletesFolder_one": "Smaže složku <code>{{folder}}</code> a vše v ní: <strong>{{count}} soubor</strong>, <strong>{{size}}</strong>.",
@@ -1424,7 +1428,38 @@
     "omdbStep2": "Klíč zapnete otevřením odkazu v e-mailu od OMDb.",
     "omdbStep3": "Vložte sem klíč z toho e-mailu a uložte.",
     "omdbKey": "Klíč API OMDb",
-    "omdbRemove": "Odebrat klíč"
+    "omdbRemove": "Odebrat klíč",
+    "encryption": {
+      "title": "Postkvantové šifrování",
+      "sub": "Zda ho používá adresa, na které jste Box Office otevřeli, vaše news servery a indexery.",
+      "aboutLabel": "Co je postkvantové šifrování?",
+      "about": "Šifrování chrání vaše stahování a hledání na cestě internetem. Postkvantové šifrování se na klíčích dohodne tak, že je neprolomí ani budoucí kvantový počítač, takže provoz, který někdo zaznamená dnes, nepůjde později rozšifrovat. Box Office ho nabízí u každého spojení, které navazuje, a používá se všude, kde ho druhá strana podporuje.",
+      "checking": "Kontrola…",
+      "state": {
+        "on": "Zapnuto",
+        "partly": "Částečně zapnuto",
+        "off": "Vypnuto",
+        "unknown": "Nelze ověřit",
+        "none": "Nepoužívá se"
+      },
+      "on": "Vše zkontrolované používá postkvantové šifrování.",
+      "partly": "Některé používají postkvantové šifrování a jiné ne. Box Office ho vždy nabízí, takže rozhodují ty označené jako Standardní: poskytovatel news serveru nebo indexeru, nebo reverzní proxy před Box Office.",
+      "off": "Žádné z nich zatím postkvantové šifrování nepoužívá. Box Office ho vždy nabízí, takže rozhoduje druhá strana. Reverzní proxy nebo ingress před Box Office ho obvykle umí zapnout.",
+      "unknown": "Box Office se nemohl připojit, aby to zkontroloval.",
+      "none": "Zatím není co kontrolovat: žádné news servery ani indexery a tato stránka byla otevřena přes obyčejné http.",
+      "kind": {
+        "current": "Tato adresa",
+        "newsServer": "News server",
+        "indexer": "Indexer"
+      },
+      "pq": "Postkvantové",
+      "classic": "Standardní",
+      "plain": "Nešifrované",
+      "plainHint": "Kdokoli po cestě vidí, co jde do a z těch označených jako Nešifrováno. Zapněte pro ně TLS, pokud ho poskytovatel nabízí; news servery ho obvykle mají na portu 563.",
+      "notChecked": "Neověřeno",
+      "howTo": "Jak ho zapnout",
+      "learnMore": "Další informace"
+    }
   },
   "mediaTypes": {
     "music": {
@@ -1727,6 +1762,29 @@
       "nameHint": "Nechte prázdné, chcete-li ho pojmenovat podle aplikace.",
       "use": "Použít",
       "categoryPlaceholder": "movies, tv"
+    },
+    "tor": {
+      "title": "Torrenty",
+      "sub": "Box Office stahuje torrenty sám, vedle Usenetu, a pak je chvíli sdílí dál. Vypnuto, dokud to nezapnete.",
+      "enable": "Stahovat torrenty",
+      "enableHint": "Prohledávat i vaše indexery Torznab a brát torrenty, které najdou. Každý, kdo torrent sdílí, vidí vaši internetovou adresu; pokud vám na tom záleží, provozujte Box Office za VPN.",
+      "preferUsenet": "Upřednostnit Usenet",
+      "preferUsenetHint": "Když jsou vydání z Usenetu a torrent stejně dobré, vzít to z Usenetu.",
+      "ratio": "Sdílet, dokud neodešle",
+      "ratioHint": "Kolikrát svou velikost poslat ostatním. 0 bez cíle.",
+      "ratioSuffix": "krát svou velikost",
+      "hours": "Nebo sdílet po",
+      "hoursHint": "Sdílení skončí tím, co nastane dřív, ale nikdy dřív, než žádá indexer. Obojí na 0 skončí hned po stažení. Co torrenty odešlou, se počítá do datového limitu.",
+      "hoursSuffix": "hodin",
+      "active": "Najednou",
+      "activeHint": "Kolik torrentů se stahuje současně. Stahování z Usenetu běží vedle.",
+      "seeders": "Nejméně seedů",
+      "seedersHint": "Odmítat torrenty, které celé sdílí příliš málo lidí: jsou pomalé nebo se nedokončí.",
+      "upload": "Limit odesílání",
+      "uploadHint": "Nechte 0 bez limitu. Stahování se řídí limitem rychlosti a rozvrhem výše.",
+      "port": "Port",
+      "portHint": "Kudy se torrentové aplikace ostatních dostanou k Box Office, TCP i UDP. Přesměrujte ho na routeru pro rychlejší stahování. Změna platí po restartu Box Office.",
+      "listening": "Naslouchá na portu {{port}}."
     }
   },
   "move": {
@@ -2014,7 +2072,18 @@
     },
     "pinnedTop": "Přesunuto nahoru",
     "pinnedBottom": "Přesunuto dolů",
-    "unpin": "Zpět na své místo v pořadí"
+    "unpin": "Zpět na své místo v pořadí",
+    "torrent": "Torrent",
+    "seeding": {
+      "title": "Sdílení",
+      "sub": "Torrenty, které sdílejí, co stáhly. Každý sám skončí, jakmile nasdílí dost, a jeho vlastní kopie souborů zmizí. Co přešlo do knihovny, zůstává.",
+      "shared": "Odesláno {{ratio}}× velikosti",
+      "seeded": "sdílí {{time}}",
+      "goal": "cíl {{goal}}",
+      "checking": "Kontroluje své soubory",
+      "held": "Čeká",
+      "stop": "Ukončit sdílení"
+    }
   },
   "req": {
     "tabs": {

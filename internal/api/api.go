@@ -135,6 +135,11 @@ type Server struct {
 	// Restart button in Settings; nil means it can't.
 	Restart func()
 
+	// TLSProbe makes the handshakes the post-quantum encryption check
+	// looks at; nil uses tlscheck.Probe.
+	TLSProbe tlsProbe
+	probes   probeCache
+
 	// TrustedProxies are the reverse proxies whose X-Forwarded-For says
 	// where a request really came from (see clientIP).
 	TrustedProxies []netip.Prefix
@@ -193,6 +198,7 @@ func (s *Server) Handler() http.Handler {
 
 		{"GET /api/v1/system", true, s.system},
 		{"GET /api/v1/timezone", true, s.timeZone},
+		{"GET /api/v1/encryption", true, s.encryption},
 		{"PUT /api/v1/timezone", true, s.setTimeZone},
 		{"GET /api/v1/settings", true, s.settings},
 		{"PUT /api/v1/settings", true, s.saveSettings},

@@ -139,7 +139,11 @@
     "inQueue": "En la cola",
     "grab": "Obtener",
     "preferred": "El perfil prefiere: {{words}}",
-    "avoided": "El perfil evita: {{words}}. Solo se elige cuando no hay nada más de esta calidad."
+    "avoided": "El perfil evita: {{words}}. Solo se elige cuando no hay nada más de esta calidad.",
+    "torrent": "Torrent",
+    "seeders": "Semillas: {{n}}",
+    "seedersSort": "Semillas",
+    "freeleech": "Freeleech"
   },
   "remove": {
     "deletesFolder_one": "Borra la carpeta <code>{{folder}}</code> y todo lo que contiene: <strong>{{count}} archivo</strong>, <strong>{{size}}</strong>.",
@@ -1347,7 +1351,38 @@
     "omdbStep2": "Abre el enlace del correo que te envía OMDb para activar la clave.",
     "omdbStep3": "Pega aquí la clave de ese correo y guarda.",
     "omdbKey": "Clave de la API de OMDb",
-    "omdbRemove": "Quitar clave"
+    "omdbRemove": "Quitar clave",
+    "encryption": {
+      "title": "Cifrado poscuántico",
+      "sub": "Si lo usan la dirección con la que abriste Box Office, tus servidores de noticias y tus indexadores.",
+      "aboutLabel": "¿Qué es el cifrado poscuántico?",
+      "about": "El cifrado mantiene privadas tus descargas y búsquedas mientras viajan por internet. El cifrado poscuántico acuerda sus claves de una forma que ni siquiera un futuro ordenador cuántico puede romper, así que el tráfico que alguien grabe hoy no podrá descifrarse después. Box Office lo ofrece en cada conexión que hace y se usa siempre que el otro lado lo admite.",
+      "checking": "Comprobando…",
+      "state": {
+        "on": "Activado",
+        "partly": "Activado en parte",
+        "off": "Desactivado",
+        "unknown": "No se pudo comprobar",
+        "none": "Sin uso"
+      },
+      "on": "Todo lo comprobado usa cifrado poscuántico.",
+      "partly": "Algunos usan cifrado poscuántico y otros no. Box Office siempre lo ofrece, así que deciden los marcados como Estándar: el proveedor del servidor de noticias o del indexador, o el proxy inverso delante de Box Office.",
+      "off": "Ninguno usa todavía cifrado poscuántico. Box Office siempre lo ofrece, así que decide el otro lado. Un proxy inverso o ingress delante de Box Office normalmente puede activarlo.",
+      "unknown": "Box Office no pudo conectarse para comprobarlo.",
+      "none": "Todavía no hay nada que comprobar: no hay servidores de noticias ni indexadores, y esta página se abrió por http simple.",
+      "kind": {
+        "current": "Esta dirección",
+        "newsServer": "Servidor de noticias",
+        "indexer": "Indexador"
+      },
+      "pq": "Poscuántico",
+      "classic": "Estándar",
+      "plain": "Sin cifrar",
+      "plainHint": "Cualquiera en el camino puede ver lo que va y viene de los marcados como Sin cifrar. Activa TLS en ellos si el proveedor lo ofrece; los servidores de noticias suelen usar el puerto 563.",
+      "notChecked": "Sin comprobar",
+      "howTo": "Cómo activarlo",
+      "learnMore": "Más información"
+    }
   },
   "mediaTypes": {
     "music": {
@@ -1637,6 +1672,29 @@
       "nameHint": "Déjalo en blanco para nombrarlo según la app.",
       "use": "Usarlo",
       "categoryPlaceholder": "películas, tv"
+    },
+    "tor": {
+      "title": "Torrents",
+      "sub": "Box Office descarga torrents por sí mismo, junto a Usenet, y los comparte después durante un tiempo. Desactivado hasta que lo actives.",
+      "enable": "Descargar torrents",
+      "enableHint": "Buscar también en tus indexadores Torznab y tomar los torrents que encuentren. Todos los que comparten un torrent pueden ver tu dirección de internet; si te importa, ejecuta Box Office detrás de una VPN.",
+      "preferUsenet": "Preferir Usenet",
+      "preferUsenetHint": "Cuando una publicación de Usenet y un torrent son igual de buenos, tomar la de Usenet.",
+      "ratio": "Compartir hasta",
+      "ratioHint": "Cuántas veces su tamaño enviar a otros. 0 para ningún objetivo.",
+      "ratioSuffix": "veces su tamaño",
+      "hours": "O compartir durante",
+      "hoursHint": "Se deja de compartir en lo que llegue primero, pero nunca antes de lo que pide el indexador. Ambos en 0 lo detienen al terminar la descarga. Lo que envían los torrents cuenta para el límite de datos.",
+      "hoursSuffix": "horas",
+      "active": "A la vez",
+      "activeHint": "Cuántos torrents se descargan al mismo tiempo. Las descargas de Usenet siguen a su lado.",
+      "seeders": "Mínimo de semillas",
+      "seedersHint": "Rechazar torrents que comparten completos pocas personas: son lentos o nunca terminan.",
+      "upload": "Límite de subida",
+      "uploadHint": "Déjalo en 0 para no limitar. La descarga sigue el límite de velocidad y el horario de arriba.",
+      "port": "Puerto",
+      "portHint": "Donde las aplicaciones de torrent de otros alcanzan Box Office, TCP y UDP. Redirígelo en tu router para descargas más rápidas. Un cambio se aplica al reiniciar Box Office.",
+      "listening": "Escuchando en el puerto {{port}}."
     }
   },
   "move": {
@@ -1917,7 +1975,18 @@
     },
     "pinnedTop": "Movida arriba",
     "pinnedBottom": "Movida abajo",
-    "unpin": "Volver a su lugar en el orden"
+    "unpin": "Volver a su lugar en el orden",
+    "torrent": "Torrent",
+    "seeding": {
+      "title": "Compartiendo",
+      "sub": "Torrents que comparten lo que descargaron. Cada uno se detiene solo cuando ha compartido lo suficiente, y se borra su propia copia de los archivos. Lo que entró en la biblioteca se queda.",
+      "shared": "Compartido {{ratio}}× su tamaño",
+      "seeded": "compartido {{time}}",
+      "goal": "objetivo {{goal}}",
+      "checking": "Comprobando sus archivos",
+      "held": "En espera",
+      "stop": "Dejar de compartir"
+    }
   },
   "req": {
     "tabs": {
