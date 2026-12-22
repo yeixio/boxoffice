@@ -134,6 +134,7 @@ type heldRelease struct {
 	Release
 	Link     string `json:"link"`
 	Password string `json:"password,omitempty"`
+	Magnet   string `json:"magnet,omitempty"`
 	IMDBID   string `json:"imdbId,omitempty"`
 	TMDBID   int64  `json:"tmdbId,omitempty"`
 	TVDBID   int64  `json:"tvdbId,omitempty"`
@@ -142,7 +143,7 @@ type heldRelease struct {
 }
 
 func (s *Service) hold(ctx context.Context, c Candidate, due time.Time) error {
-	h := heldRelease{Release: c.Release, Link: c.Link, Password: c.Password, IMDBID: c.IMDBID, TMDBID: c.TMDBID, TVDBID: c.TVDBID,
+	h := heldRelease{Release: c.Release, Link: c.Link, Password: c.Password, Magnet: c.Magnet, IMDBID: c.IMDBID, TMDBID: c.TMDBID, TVDBID: c.TVDBID,
 		Kind: c.kind, TitleID: c.titleID}
 	b, err := json.Marshal(h)
 	if err != nil {
@@ -160,7 +161,7 @@ func (s *Service) unheld(ctx context.Context, h store.HeldRelease) (r Release, k
 		return Release{}, "", 0, false
 	}
 	r = v.Release
-	r.Link, r.Password, r.IMDBID, r.TMDBID, r.TVDBID = v.Link, v.Password, v.IMDBID, v.TMDBID, v.TVDBID
+	r.Link, r.Password, r.Magnet, r.IMDBID, r.TMDBID, r.TVDBID = v.Link, v.Password, v.Magnet, v.IMDBID, v.TMDBID, v.TVDBID
 	switch v.Kind {
 	case "movie":
 		if m, err := s.Store.Movie(ctx, v.TitleID); err == nil {

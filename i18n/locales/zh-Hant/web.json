@@ -121,7 +121,11 @@
     "inQueue": "在佇列中",
     "grab": "抓取",
     "preferred": "畫質配置優先：{{words}}",
-    "avoided": "畫質配置避開：{{words}}。只在這個畫質沒有其他選擇時才選。"
+    "avoided": "畫質配置避開：{{words}}。只在這個畫質沒有其他選擇時才選。",
+    "torrent": "種子",
+    "seeders": "做種者：{{n}}",
+    "seedersSort": "做種者",
+    "freeleech": "Freeleech"
   },
   "remove": {
     "deletesFolder_other": "刪除資料夾 <code>{{folder}}</code> 及其中所有內容：<strong>{{count}} 個檔案</strong>，<strong>{{size}}</strong>。",
@@ -1457,6 +1461,29 @@
       "nameHint": "留空則以應用名命名。",
       "use": "使用",
       "categoryPlaceholder": "movies, tv"
+    },
+    "tor": {
+      "title": "種子",
+      "sub": "Box Office 會在 Usenet 之外自己下載種子，並在之後做種一段時間。開啟之前保持關閉。",
+      "enable": "下載種子",
+      "enableHint": "也搜尋你的 Torznab 索引器，並取得它們找到的種子。分享種子的每個人都能看到你的網路位址；如果你在意，請讓 Box Office 透過 VPN 執行。",
+      "preferUsenet": "優先 Usenet",
+      "preferUsenetHint": "Usenet 發布和種子一樣好時，選擇 Usenet 的。",
+      "ratio": "做種到分享率",
+      "ratioHint": "向他人傳送其大小的多少倍。0 表示沒有目標。",
+      "ratioSuffix": "倍於其大小",
+      "hours": "或做種時長",
+      "hoursHint": "做種在先達到的那個目標停止，但絕不會早於索引器的要求。兩者都為 0 則下載完即停止。種子傳送的資料計入流量上限。",
+      "hoursSuffix": "小時",
+      "active": "同時",
+      "activeHint": "同時下載幾個種子。Usenet 下載在旁邊照常進行。",
+      "seeders": "最少做種者",
+      "seedersHint": "拒絕完整分享人數太少的種子：它們很慢，或永遠下載不完。",
+      "upload": "上傳限速",
+      "uploadHint": "保持 0 表示不限速。下載遵循上方的限速和時間表。",
+      "port": "連接埠",
+      "portHint": "其他人的種子應用程式透過此連接埠連到 Box Office（TCP 和 UDP）。在路由器上轉送它可加快下載。變更在 Box Office 重新啟動後生效。",
+      "listening": "正在監聽連接埠 {{port}}。"
     }
   },
   "move": {
@@ -1723,7 +1750,18 @@
     },
     "pinnedTop": "已移到頂端",
     "pinnedBottom": "已移到底端",
-    "unpin": "回到順序中的位置"
+    "unpin": "回到順序中的位置",
+    "torrent": "種子",
+    "seeding": {
+      "title": "做種中",
+      "sub": "正在分享已下載內容的種子。每個分享足夠後會自動停止，並刪除它自己的那份檔案。已進入媒體庫的保留。",
+      "shared": "已分享其大小的 {{ratio}}×",
+      "seeded": "已做種 {{time}}",
+      "goal": "目標 {{goal}}",
+      "checking": "正在檢查檔案",
+      "held": "等待中",
+      "stop": "停止做種"
+    }
   },
   "req": {
     "tabs": {

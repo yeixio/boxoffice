@@ -121,7 +121,11 @@
     "inQueue": "Dalam antrean",
     "grab": "Ambil",
     "preferred": "Profil mengutamakan: {{words}}",
-    "avoided": "Profil menghindari: {{words}}. Hanya dipilih jika tidak ada yang lain dengan kualitas ini."
+    "avoided": "Profil menghindari: {{words}}. Hanya dipilih jika tidak ada yang lain dengan kualitas ini.",
+    "torrent": "Torrent",
+    "seeders": "Seeder: {{n}}",
+    "seedersSort": "Seeder",
+    "freeleech": "Freeleech"
   },
   "remove": {
     "deletesFolder_other": "Menghapus folder <code>{{folder}}</code> dan semua isinya: <strong>{{count}} file</strong>, <strong>{{size}}</strong>.",
@@ -1457,6 +1461,29 @@
       "nameHint": "Biarkan kosong untuk menamainya sesuai aplikasinya.",
       "use": "Gunakan",
       "categoryPlaceholder": "movies, tv"
+    },
+    "tor": {
+      "title": "Torrent",
+      "sub": "Box Office mengunduh torrent sendiri, di samping Usenet, lalu membagikannya kembali untuk sementara. Mati sampai Anda menyalakannya.",
+      "enable": "Unduh torrent",
+      "enableHint": "Cari juga di pengindeks Torznab Anda dan ambil torrent yang mereka temukan. Semua yang membagikan torrent bisa melihat alamat internet Anda; jika itu penting, jalankan Box Office di balik VPN.",
+      "preferUsenet": "Utamakan Usenet",
+      "preferUsenetHint": "Bila rilis Usenet dan torrent sama bagusnya, ambil yang Usenet.",
+      "ratio": "Bagikan sampai terkirim",
+      "ratioHint": "Berapa kali ukurannya dikirim ke orang lain. 0 tanpa target.",
+      "ratioSuffix": "kali ukurannya",
+      "hours": "Atau bagikan selama",
+      "hoursHint": "Berbagi berhenti di mana pun yang tercapai lebih dulu, tetapi tidak pernah sebelum yang diminta pengindeks. Keduanya 0 berhenti begitu selesai diunduh. Yang dikirim torrent dihitung dalam batas data.",
+      "hoursSuffix": "jam",
+      "active": "Sekaligus",
+      "activeHint": "Berapa torrent diunduh bersamaan. Unduhan Usenet tetap berjalan di sampingnya.",
+      "seeders": "Seeder paling sedikit",
+      "seedersHint": "Tolak torrent yang dibagikan utuh oleh terlalu sedikit orang: lambat, atau tak pernah selesai.",
+      "upload": "Batas unggah",
+      "uploadHint": "Biarkan 0 untuk tanpa batas. Pengunduhan mengikuti batas kecepatan dan jadwal di atas.",
+      "port": "Port",
+      "portHint": "Tempat aplikasi torrent orang lain menjangkau Box Office, TCP dan UDP. Teruskan di router Anda agar unduhan lebih cepat. Perubahan berlaku saat Box Office dimulai ulang.",
+      "listening": "Mendengarkan di port {{port}}."
     }
   },
   "move": {
@@ -1723,7 +1750,18 @@
     },
     "pinnedTop": "Dipindah ke atas",
     "pinnedBottom": "Dipindah ke bawah",
-    "unpin": "Kembali ke tempatnya dalam urutan"
+    "unpin": "Kembali ke tempatnya dalam urutan",
+    "torrent": "Torrent",
+    "seeding": {
+      "title": "Membagikan",
+      "sub": "Torrent yang membagikan apa yang diunduhnya. Masing-masing berhenti sendiri setelah cukup berbagi, dan salinan file miliknya dihapus. Yang masuk pustaka tetap ada.",
+      "shared": "Terkirim {{ratio}}× ukurannya",
+      "seeded": "dibagikan {{time}}",
+      "goal": "target {{goal}}",
+      "checking": "Memeriksa filenya",
+      "held": "Menunggu",
+      "stop": "Berhenti membagikan"
+    }
   },
   "req": {
     "tabs": {

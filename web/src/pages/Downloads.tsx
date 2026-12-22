@@ -32,8 +32,9 @@ import {
   put,
   type Download,
   type Downloads as DownloadsData,
+  type Seeding as SeedingItem,
 } from "../api";
-import { bytes, titleLink, when } from "../format";
+import { bytes, decimal, titleLink, when } from "../format";
 import i18n, { formatLocale } from "../i18n";
 import { useQualities } from "../hooks";
 import { SortControl, useSort, words, type SortOption } from "../sort";
@@ -319,7 +320,11 @@ export function Downloads() {
   if (d.isError) return <ErrorNote error={d.error} />;
   const data = d.data;
   const s = data.settings;
-  const active = data.queue.find((x) => x.status === "downloading");
+  // The Usenet download on now: it has the speed. Torrents say how
+  // they're doing themselves.
+  const active = data.queue.find(
+    (x) => x.status === "downloading" && x.protocol !== "torrent",
+  );
   const history = data.history;
   const historyTotal = data.historyTotal ?? history.length;
   const historyHidden = data.historyHidden ?? 0;
@@ -559,6 +564,8 @@ export function Downloads() {
         />
       </section>
 
+      {data.seeding?.length > 0 && <Seeding list={data.seeding} />}
+
       <section>
         <div className="mb-3 flex flex-wrap items-center gap-2">
           <h2 className="me-auto font-display text-xl font-semibold">
@@ -674,6 +681,76 @@ export function Downloads() {
 
 type Pick = { picked: boolean; toggle: () => void };
 
+// hours says a time in hours, to a tenth.
+function hours(secs: number, unit: string) {
+  return `${decimal(secs / 3600)} ${unit}`;
+}
+
+// Seeding lists the torrents sharing what they downloaded, with how far
+// they are toward their goal, and a way to stop each now.
+function Seeding({ list }: { list: SeedingItem[] }) {
+  const { t } = useTranslation();
+  const qc = useQueryClient();
+  const stop = useMutation({
+    mutationFn: (id: number) => post(`/downloads/seeding/${id}/stop`),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["downloads"] }),
+  });
+  const unit = t("conn.tor.hoursSuffix");
+  return (
+    <section className="mb-8">
+      <h2 className="font-display text-xl font-semibold">
+        {t("dl.seeding.title")}
+      </h2>
+      <p className="mb-3 text-sm text-muted">{t("dl.seeding.sub")}</p>
+      <ul className="flex flex-col gap-2">
+        {list.map((x) => {
+          const goals = [
+            x.goalRatio > 0 ? `${decimal(x.goalRatio, 2)}×` : "",
+            x.goalSecs > 0 ? hours(x.goalSecs, unit) : "",
+          ].filter(Boolean);
+          return (
+            <li
+              key={x.downloadId}
+              className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-line bg-card px-4 py-3"
+            >
+              <div className="min-w-0 flex-1 basis-60">
+                <div className="break-words text-sm font-medium">{x.name}</div>
+                <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted">
+                  {x.checking ? (
+                    <Badge tone="gold">{t("dl.seeding.checking")}</Badge>
+                  ) : x.held ? (
+                    <Badge tone="gold">{t("dl.seeding.held")}</Badge>
+                  ) : null}
+                  <span>
+                    {t("dl.seeding.shared", { ratio: decimal(x.ratio, 2) })}
+                  </span>
+                  <span>
+                    {t("dl.seeding.seeded", { time: hours(x.seededSecs, unit) })}
+                  </span>
+                  {goals.length > 0 && (
+                    <span>{t("dl.seeding.goal", { goal: goals.join(" / ") })}</span>
+                  )}
+                  <span>{bytes(x.size)}</span>
+                  {x.indexer && (
+                    <span>{t("dl.from", { indexer: x.indexer })}</span>
+                  )}
+                </div>
+              </div>
+              <Button
+                busy={stop.isPending && stop.variables === x.downloadId}
+                onClick={() => stop.mutate(x.downloadId)}
+              >
+                {t("dl.seeding.stop")}
+              </Button>
+            </li>
+          );
+        })}
+      </ul>
+      <ErrorNote error={stop.error} />
+    </section>
+  );
+}
+
 // Stats sums up the queue: how fast, how much is left and how long that
 // takes at this speed, and how much has come this month.
 function Stats({ data }: { data: DownloadsData }) {
@@ -758,7 +835,7 @@ function TurnOn({ data }: { data: DownloadsData }) {
       </h2>
       <p className="mb-3 text-sm text-muted">{t("dl.turnOn.sub")}</p>
       <ol className="mb-4 list-decimal space-y-1 ps-5 text-sm">
-        <li className={data.newsServers > 0 ? "text-muted line-through" : ""}>
+        <li className={data.newsServers > 0 || data.torrents?.enabled ? "text-muted line-through" : ""}>
           {t("dl.turnOn.step1")}
         </li>
         <li>{t("dl.turnOn.step2")}</li>
@@ -838,6 +915,7 @@ function QueueItem({
           <div className="break-words font-medium">{d.name}</div>
           <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted">
             <Badge tone={statusTone[d.status]}>{statusName(d.status)}</Badge>
+            {d.protocol === "torrent" && <Badge>{t("dl.torrent")}</Badge>}
             {q && q.id > 0 && <span>{q.name}</span>}
             {d.indexer && <span>{t("dl.from", { indexer: d.indexer })}</span>}
             {title(d)}
@@ -930,7 +1008,7 @@ function QueueItem({
           )}
         </span>
         <span>
-          {d.status === "downloading" && rate > 0
+          {d.status === "downloading" && rate > 0 && d.protocol !== "torrent"
             ? `${speed(rate)} · ${eta(d.size - d.doneBytes, rate)}`
             : d.message}
         </span>

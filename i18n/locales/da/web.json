@@ -130,7 +130,11 @@
     "inQueue": "I køen",
     "grab": "Hent",
     "preferred": "Profilen foretrækker: {{words}}",
-    "avoided": "Profilen undgår: {{words}}. Vælges kun, når der ikke er andet i denne kvalitet."
+    "avoided": "Profilen undgår: {{words}}. Vælges kun, når der ikke er andet i denne kvalitet.",
+    "torrent": "Torrent",
+    "seeders": "Seeders: {{n}}",
+    "seedersSort": "Seeders",
+    "freeleech": "Freeleech"
   },
   "remove": {
     "deletesFolder_one": "Sletter mappen <code>{{folder}}</code> og alt i den: <strong>{{count}} fil</strong>, <strong>{{size}}</strong>.",
@@ -1547,6 +1551,29 @@
       "nameHint": "Lad stå tomt for at navngive den efter appen.",
       "use": "Brug den",
       "categoryPlaceholder": "movies, tv"
+    },
+    "tor": {
+      "title": "Torrents",
+      "sub": "Box Office downloader selv torrents, ved siden af Usenet, og deler dem videre et stykke tid. Slået fra, indtil du slår det til.",
+      "enable": "Download torrents",
+      "enableHint": "Søg også i dine Torznab-indeksere, og tag de torrents, de finder. Alle, der deler en torrent, kan se din internetadresse; betyder det noget for dig, så kør Box Office bag en VPN.",
+      "preferUsenet": "Foretræk Usenet",
+      "preferUsenetHint": "Når en Usenet-udgivelse og en torrent er lige gode, tag Usenet-udgivelsen.",
+      "ratio": "Seed, indtil delt",
+      "ratioHint": "Hvor mange gange dens størrelse der sendes til andre. 0 for intet mål.",
+      "ratioSuffix": "gange dens størrelse",
+      "hours": "Eller seed i",
+      "hoursHint": "Seedningen stopper ved det, der nås først, men aldrig før indekseren kræver. Begge på 0 stopper, så snart den er downloadet. Det, torrents sender, tæller med i datagrænsen.",
+      "hoursSuffix": "timer",
+      "active": "Samtidig",
+      "activeHint": "Hvor mange torrents der downloader på samme tid. Usenet-downloads fortsætter ved siden af.",
+      "seeders": "Færrest seeders",
+      "seedersHint": "Afvis torrents, som for få deler helt: de er langsomme eller bliver aldrig færdige.",
+      "upload": "Uploadgrænse",
+      "uploadHint": "Lad den stå på 0 for ingen grænse. Download følger hastighedsgrænsen og tidsplanen ovenfor.",
+      "port": "Port",
+      "portHint": "Hvor andres torrent-apps når Box Office, TCP og UDP. Viderestil den i din router for hurtigere downloads. En ændring virker, når Box Office genstarter.",
+      "listening": "Lytter på port {{port}}."
     }
   },
   "move": {
@@ -1820,7 +1847,18 @@
     },
     "pinnedTop": "Flyttet til toppen",
     "pinnedBottom": "Flyttet til bunden",
-    "unpin": "Tilbage på sin plads i rækkefølgen"
+    "unpin": "Tilbage på sin plads i rækkefølgen",
+    "torrent": "Torrent",
+    "seeding": {
+      "title": "Seeder",
+      "sub": "Torrents, der deler det, de downloadede. Hver stopper af sig selv, når den har delt nok, og dens egen kopi af filerne slettes. Det, der kom ind i biblioteket, bliver.",
+      "shared": "Delt {{ratio}}× dens størrelse",
+      "seeded": "seedet {{time}}",
+      "goal": "mål {{goal}}",
+      "checking": "Tjekker sine filer",
+      "held": "Venter",
+      "stop": "Stop seedning"
+    }
   },
   "req": {
     "tabs": {

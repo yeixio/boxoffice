@@ -148,7 +148,11 @@
     "inQueue": "Ve frontě",
     "grab": "Stáhnout",
     "preferred": "Profil upřednostňuje: {{words}}",
-    "avoided": "Profil se vyhýbá: {{words}}. Vybere se jen tehdy, když v této kvalitě není nic jiného."
+    "avoided": "Profil se vyhýbá: {{words}}. Vybere se jen tehdy, když v této kvalitě není nic jiného.",
+    "torrent": "Torrent",
+    "seeders": "Seedy: {{n}}",
+    "seedersSort": "Seedy",
+    "freeleech": "Freeleech"
   },
   "remove": {
     "deletesFolder_one": "Smaže složku <code>{{folder}}</code> a vše v ní: <strong>{{count}} soubor</strong>, <strong>{{size}}</strong>.",
@@ -1727,6 +1731,29 @@
       "nameHint": "Nechte prázdné, chcete-li ho pojmenovat podle aplikace.",
       "use": "Použít",
       "categoryPlaceholder": "movies, tv"
+    },
+    "tor": {
+      "title": "Torrenty",
+      "sub": "Box Office stahuje torrenty sám, vedle Usenetu, a pak je chvíli sdílí dál. Vypnuto, dokud to nezapnete.",
+      "enable": "Stahovat torrenty",
+      "enableHint": "Prohledávat i vaše indexery Torznab a brát torrenty, které najdou. Každý, kdo torrent sdílí, vidí vaši internetovou adresu; pokud vám na tom záleží, provozujte Box Office za VPN.",
+      "preferUsenet": "Upřednostnit Usenet",
+      "preferUsenetHint": "Když jsou vydání z Usenetu a torrent stejně dobré, vzít to z Usenetu.",
+      "ratio": "Sdílet, dokud neodešle",
+      "ratioHint": "Kolikrát svou velikost poslat ostatním. 0 bez cíle.",
+      "ratioSuffix": "krát svou velikost",
+      "hours": "Nebo sdílet po",
+      "hoursHint": "Sdílení skončí tím, co nastane dřív, ale nikdy dřív, než žádá indexer. Obojí na 0 skončí hned po stažení. Co torrenty odešlou, se počítá do datového limitu.",
+      "hoursSuffix": "hodin",
+      "active": "Najednou",
+      "activeHint": "Kolik torrentů se stahuje současně. Stahování z Usenetu běží vedle.",
+      "seeders": "Nejméně seedů",
+      "seedersHint": "Odmítat torrenty, které celé sdílí příliš málo lidí: jsou pomalé nebo se nedokončí.",
+      "upload": "Limit odesílání",
+      "uploadHint": "Nechte 0 bez limitu. Stahování se řídí limitem rychlosti a rozvrhem výše.",
+      "port": "Port",
+      "portHint": "Kudy se torrentové aplikace ostatních dostanou k Box Office, TCP i UDP. Přesměrujte ho na routeru pro rychlejší stahování. Změna platí po restartu Box Office.",
+      "listening": "Naslouchá na portu {{port}}."
     }
   },
   "move": {
@@ -2014,7 +2041,18 @@
     },
     "pinnedTop": "Přesunuto nahoru",
     "pinnedBottom": "Přesunuto dolů",
-    "unpin": "Zpět na své místo v pořadí"
+    "unpin": "Zpět na své místo v pořadí",
+    "torrent": "Torrent",
+    "seeding": {
+      "title": "Sdílení",
+      "sub": "Torrenty, které sdílejí, co stáhly. Každý sám skončí, jakmile nasdílí dost, a jeho vlastní kopie souborů zmizí. Co přešlo do knihovny, zůstává.",
+      "shared": "Odesláno {{ratio}}× velikosti",
+      "seeded": "sdílí {{time}}",
+      "goal": "cíl {{goal}}",
+      "checking": "Kontroluje své soubory",
+      "held": "Čeká",
+      "stop": "Ukončit sdílení"
+    }
   },
   "req": {
     "tabs": {

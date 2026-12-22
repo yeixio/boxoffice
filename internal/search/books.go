@@ -208,8 +208,8 @@ func (s *Service) Book(ctx context.Context, id int64, format string) (Results, e
 func (s *Service) judgeBook(r Release, a store.Author, b store.Book, format string, blocked map[string]bool) Candidate {
 	c := Candidate{Release: r, Accepted: true, Key: key(r), kind: format, titleID: b.ID}
 	c.Format, c.formatRank = bookFormat(r.Title, format)
-	if r.Protocol != "usenet" {
-		c.reject("torrent downloads aren't supported yet")
+	if why := s.torrentWhyNot(r); why != "" {
+		c.reject(why)
 	}
 	if blocked[strings.ToLower(r.Title)] {
 		c.reject("it's on the blocklist")

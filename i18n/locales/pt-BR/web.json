@@ -139,7 +139,11 @@
     "inQueue": "Na fila",
     "grab": "Capturar",
     "preferred": "O perfil prefere: {{words}}",
-    "avoided": "O perfil evita: {{words}}. Escolhido só quando não há mais nada desta qualidade."
+    "avoided": "O perfil evita: {{words}}. Escolhido só quando não há mais nada desta qualidade.",
+    "torrent": "Torrent",
+    "seeders": "Seeders: {{n}}",
+    "seedersSort": "Seeders",
+    "freeleech": "Freeleech"
   },
   "remove": {
     "deletesFolder_one": "Exclui a pasta <code>{{folder}}</code> e tudo o que há nela: <strong>{{count}} arquivo</strong>, <strong>{{size}}</strong>.",
@@ -1637,6 +1641,29 @@
       "nameHint": "Deixe em branco para nomeá-lo pelo app.",
       "use": "Usar",
       "categoryPlaceholder": "movies, tv"
+    },
+    "tor": {
+      "title": "Torrents",
+      "sub": "O Box Office baixa torrents sozinho, ao lado da Usenet, e depois os compartilha por um tempo. Desligado até você ligar.",
+      "enable": "Baixar torrents",
+      "enableHint": "Pesquisar também nos seus indexadores Torznab e pegar os torrents que eles encontrarem. Todos que compartilham um torrent veem seu endereço de internet; se isso importa, rode o Box Office atrás de uma VPN.",
+      "preferUsenet": "Preferir Usenet",
+      "preferUsenetHint": "Quando um lançamento da Usenet e um torrent forem igualmente bons, pegar o da Usenet.",
+      "ratio": "Semear até compartilhar",
+      "ratioHint": "Quantas vezes o tamanho dele enviar a outros. 0 para nenhuma meta.",
+      "ratioSuffix": "vezes o tamanho",
+      "hours": "Ou semear por",
+      "hoursHint": "A semeadura para no que vier primeiro, mas nunca antes do que o indexador pede. Os dois em 0 param assim que baixar. O que os torrents enviam conta no limite de dados.",
+      "hoursSuffix": "horas",
+      "active": "Ao mesmo tempo",
+      "activeHint": "Quantos torrents baixam ao mesmo tempo. Os downloads da Usenet continuam ao lado.",
+      "seeders": "Mínimo de seeders",
+      "seedersHint": "Recusar torrents que poucas pessoas compartilham inteiros: são lentos ou nunca terminam.",
+      "upload": "Limite de envio",
+      "uploadHint": "Deixe em 0 para sem limite. O download segue o limite de velocidade e o horário acima.",
+      "port": "Porta",
+      "portHint": "Onde os apps de torrent de outras pessoas alcançam o Box Office, TCP e UDP. Encaminhe-a no roteador para downloads mais rápidos. Uma mudança vale quando o Box Office reinicia.",
+      "listening": "Escutando na porta {{port}}."
     }
   },
   "move": {
@@ -1917,7 +1944,18 @@
     },
     "pinnedTop": "Movido para o topo",
     "pinnedBottom": "Movido para o fim",
-    "unpin": "Voltar ao seu lugar na ordem"
+    "unpin": "Voltar ao seu lugar na ordem",
+    "torrent": "Torrent",
+    "seeding": {
+      "title": "Semeando",
+      "sub": "Torrents compartilhando o que baixaram. Cada um para sozinho quando já compartilhou o bastante, e a cópia própria dos arquivos é apagada. O que entrou na biblioteca fica.",
+      "shared": "Compartilhado {{ratio}}× o tamanho",
+      "seeded": "semeado por {{time}}",
+      "goal": "meta {{goal}}",
+      "checking": "Verificando os arquivos",
+      "held": "Aguardando",
+      "stop": "Parar de semear"
+    }
   },
   "req": {
     "tabs": {

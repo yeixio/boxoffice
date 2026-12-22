@@ -148,7 +148,11 @@
     "inQueue": "W kolejce",
     "grab": "Pobierz",
     "preferred": "Profil preferuje: {{words}}",
-    "avoided": "Profil omija: {{words}}. Wybierane tylko wtedy, gdy nie ma nic innego w tej jakości."
+    "avoided": "Profil omija: {{words}}. Wybierane tylko wtedy, gdy nie ma nic innego w tej jakości.",
+    "torrent": "Torrent",
+    "seeders": "Seederzy: {{n}}",
+    "seedersSort": "Seederzy",
+    "freeleech": "Freeleech"
   },
   "remove": {
     "deletesFolder_one": "Usuwa folder <code>{{folder}}</code> i wszystko w nim: <strong>{{count}} plik</strong>, <strong>{{size}}</strong>.",
@@ -1727,6 +1731,29 @@
       "nameHint": "Zostaw puste, aby nazwać go od aplikacji.",
       "use": "Użyj",
       "categoryPlaceholder": "movies, tv"
+    },
+    "tor": {
+      "title": "Torrenty",
+      "sub": "Box Office sam pobiera torrenty, obok Usenetu, a potem przez jakiś czas je udostępnia. Wyłączone, dopóki tego nie włączysz.",
+      "enable": "Pobieraj torrenty",
+      "enableHint": "Przeszukuj też indeksery Torznab i bierz znalezione torrenty. Każdy, kto udostępnia torrent, widzi Twój adres internetowy; jeśli to dla Ciebie ważne, uruchom Box Office za VPN.",
+      "preferUsenet": "Wolę Usenet",
+      "preferUsenetHint": "Gdy wydanie z Usenetu i torrent są równie dobre, bierz to z Usenetu.",
+      "ratio": "Udostępniaj, aż wyśle",
+      "ratioHint": "Ile razy swój rozmiar wysłać innym. 0 — bez celu.",
+      "ratioSuffix": "razy swój rozmiar",
+      "hours": "Albo udostępniaj przez",
+      "hoursHint": "Udostępnianie kończy się na tym, co nastąpi pierwsze, ale nigdy przed tym, czego żąda indekser. Oba na 0 kończą zaraz po pobraniu. To, co wysyłają torrenty, liczy się do limitu danych.",
+      "hoursSuffix": "godz.",
+      "active": "Naraz",
+      "activeHint": "Ile torrentów pobiera się jednocześnie. Pobieranie z Usenetu trwa obok.",
+      "seeders": "Najmniej seederów",
+      "seedersHint": "Odrzucaj torrenty, które w całości udostępnia za mało osób: są wolne albo nigdy się nie kończą.",
+      "upload": "Limit wysyłania",
+      "uploadHint": "Zostaw 0, by nie ograniczać. Pobieranie podlega limitowi prędkości i harmonogramowi powyżej.",
+      "port": "Port",
+      "portHint": "Przez niego aplikacje torrent innych osób łączą się z Box Office, TCP i UDP. Przekieruj go na routerze, by pobierać szybciej. Zmiana działa po ponownym uruchomieniu Box Office.",
+      "listening": "Nasłuchuje na porcie {{port}}."
     }
   },
   "move": {
@@ -2014,7 +2041,18 @@
     },
     "pinnedTop": "Przeniesione na górę",
     "pinnedBottom": "Przeniesione na dół",
-    "unpin": "Wróć na miejsce w kolejności"
+    "unpin": "Wróć na miejsce w kolejności",
+    "torrent": "Torrent",
+    "seeding": {
+      "title": "Udostępnianie",
+      "sub": "Torrenty udostępniające to, co pobrały. Każdy sam przestaje, gdy udostępni dość, a jego własna kopia plików znika. To, co trafiło do biblioteki, zostaje.",
+      "shared": "Wysłano {{ratio}}× rozmiaru",
+      "seeded": "udostępniany {{time}}",
+      "goal": "cel {{goal}}",
+      "checking": "Sprawdza swoje pliki",
+      "held": "Czeka",
+      "stop": "Zakończ udostępnianie"
+    }
   },
   "req": {
     "tabs": {

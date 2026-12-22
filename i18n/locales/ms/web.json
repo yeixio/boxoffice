@@ -121,7 +121,11 @@
     "inQueue": "Dalam baris gilir",
     "grab": "Ambil",
     "preferred": "Profil mengutamakan: {{words}}",
-    "avoided": "Profil mengelakkan: {{words}}. Hanya dipilih apabila tiada yang lain dengan kualiti ini."
+    "avoided": "Profil mengelakkan: {{words}}. Hanya dipilih apabila tiada yang lain dengan kualiti ini.",
+    "torrent": "Torrent",
+    "seeders": "Seeder: {{n}}",
+    "seedersSort": "Seeder",
+    "freeleech": "Freeleech"
   },
   "remove": {
     "deletesFolder_other": "Memadam folder <code>{{folder}}</code> dan semua isinya: <strong>{{count}} fail</strong>, <strong>{{size}}</strong>.",
@@ -1457,6 +1461,29 @@
       "nameHint": "Biarkan kosong untuk menamakannya mengikut aplikasi.",
       "use": "Guna",
       "categoryPlaceholder": "movies, tv"
+    },
+    "tor": {
+      "title": "Torrent",
+      "sub": "Box Office memuat turun torrent sendiri, di sebelah Usenet, kemudian berkongsinya semula untuk seketika. Mati sehingga anda menghidupkannya.",
+      "enable": "Muat turun torrent",
+      "enableHint": "Cari juga dalam pengindeks Torznab anda dan ambil torrent yang ditemui. Semua yang berkongsi torrent boleh melihat alamat internet anda; jika itu penting, jalankan Box Office di sebalik VPN.",
+      "preferUsenet": "Utamakan Usenet",
+      "preferUsenetHint": "Apabila keluaran Usenet dan torrent sama baik, ambil yang Usenet.",
+      "ratio": "Kongsi sehingga dihantar",
+      "ratioHint": "Berapa kali saiznya dihantar kepada orang lain. 0 tanpa sasaran.",
+      "ratioSuffix": "kali saiznya",
+      "hours": "Atau kongsi selama",
+      "hoursHint": "Perkongsian berhenti pada yang dicapai dahulu, tetapi tidak sebelum yang diminta pengindeks. Kedua-duanya 0 berhenti sebaik dimuat turun. Apa yang dihantar torrent dikira dalam had data.",
+      "hoursSuffix": "jam",
+      "active": "Serentak",
+      "activeHint": "Berapa torrent dimuat turun serentak. Muat turun Usenet terus berjalan di sebelahnya.",
+      "seeders": "Seeder paling sedikit",
+      "seedersHint": "Tolak torrent yang dikongsi penuh oleh terlalu sedikit orang: perlahan, atau tidak pernah siap.",
+      "upload": "Had muat naik",
+      "uploadHint": "Biarkan 0 untuk tiada had. Muat turun mengikut had kelajuan dan jadual di atas.",
+      "port": "Port",
+      "portHint": "Tempat aplikasi torrent orang lain mencapai Box Office, TCP dan UDP. Majukannya pada penghala untuk muat turun lebih pantas. Perubahan berkuat kuasa apabila Box Office dimulakan semula.",
+      "listening": "Mendengar pada port {{port}}."
     }
   },
   "move": {
@@ -1723,7 +1750,18 @@
     },
     "pinnedTop": "Dialih ke atas",
     "pinnedBottom": "Dialih ke bawah",
-    "unpin": "Kembali ke tempatnya dalam susunan"
+    "unpin": "Kembali ke tempatnya dalam susunan",
+    "torrent": "Torrent",
+    "seeding": {
+      "title": "Berkongsi",
+      "sub": "Torrent yang berkongsi apa yang dimuat turunnya. Setiap satu berhenti sendiri selepas cukup berkongsi, dan salinan failnya sendiri dipadam. Yang masuk ke pustaka kekal.",
+      "shared": "Dihantar {{ratio}}× saiznya",
+      "seeded": "dikongsi {{time}}",
+      "goal": "sasaran {{goal}}",
+      "checking": "Memeriksa failnya",
+      "held": "Menunggu",
+      "stop": "Henti berkongsi"
+    }
   },
   "req": {
     "tabs": {

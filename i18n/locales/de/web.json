@@ -130,7 +130,11 @@
     "inQueue": "In der Warteschlange",
     "grab": "Holen",
     "preferred": "Das Profil bevorzugt: {{words}}",
-    "avoided": "Das Profil meidet: {{words}}. Wird nur gewählt, wenn es in dieser Qualität nichts anderes gibt."
+    "avoided": "Das Profil meidet: {{words}}. Wird nur gewählt, wenn es in dieser Qualität nichts anderes gibt.",
+    "torrent": "Torrent",
+    "seeders": "Seeder: {{n}}",
+    "seedersSort": "Seeder",
+    "freeleech": "Freeleech"
   },
   "remove": {
     "deletesFolder_one": "Löscht den Ordner <code>{{folder}}</code> mit allem darin: <strong>{{count}} Datei</strong>, <strong>{{size}}</strong>.",
@@ -1547,6 +1551,29 @@
       "nameHint": "Leer lassen, um ihn nach der App zu benennen.",
       "use": "Übernehmen",
       "categoryPlaceholder": "filme, tv"
+    },
+    "tor": {
+      "title": "Torrents",
+      "sub": "Box Office lädt Torrents selbst herunter, neben Usenet, und teilt sie eine Weile weiter. Aus, bis du es einschaltest.",
+      "enable": "Torrents herunterladen",
+      "enableHint": "Auch deine Torznab-Indexer durchsuchen und gefundene Torrents nehmen. Alle, die einen Torrent teilen, sehen deine Internetadresse; wenn dir das wichtig ist, betreibe Box Office hinter einem VPN.",
+      "preferUsenet": "Usenet bevorzugen",
+      "preferUsenetHint": "Sind ein Usenet-Release und ein Torrent gleich gut, das Usenet-Release nehmen.",
+      "ratio": "Seeden, bis geteilt",
+      "ratioHint": "Wie oft seine Größe an andere gesendet wird. 0 für kein Ziel.",
+      "ratioSuffix": "mal seine Größe",
+      "hours": "Oder seeden für",
+      "hoursHint": "Das Seeden endet bei dem, was zuerst erreicht ist, aber nie vor dem, was der Indexer verlangt. Beide auf 0 beendet es nach dem Download. Was Torrents senden, zählt zum Datenlimit.",
+      "hoursSuffix": "Stunden",
+      "active": "Gleichzeitig",
+      "activeHint": "Wie viele Torrents gleichzeitig laden. Usenet-Downloads laufen daneben weiter.",
+      "seeders": "Mindestens Seeder",
+      "seedersHint": "Torrents ablehnen, die weniger Leute vollständig teilen: Sie sind langsam oder werden nie fertig.",
+      "upload": "Upload-Limit",
+      "uploadHint": "0 für kein Limit. Das Herunterladen folgt dem Tempolimit und Zeitplan oben.",
+      "port": "Port",
+      "portHint": "Hier erreichen die Torrent-Apps anderer Leute Box Office, TCP und UDP. Leite ihn im Router weiter für schnellere Downloads. Eine Änderung gilt nach einem Neustart von Box Office.",
+      "listening": "Lauscht auf Port {{port}}."
     }
   },
   "move": {
@@ -1820,7 +1847,18 @@
     },
     "pinnedTop": "Nach oben verschoben",
     "pinnedBottom": "Nach unten verschoben",
-    "unpin": "Zurück an seinen Platz in der Reihenfolge"
+    "unpin": "Zurück an seinen Platz in der Reihenfolge",
+    "torrent": "Torrent",
+    "seeding": {
+      "title": "Seeden",
+      "sub": "Torrents, die teilen, was sie heruntergeladen haben. Jeder hört von selbst auf, sobald er genug geteilt hat, und seine eigene Kopie der Dateien wird gelöscht. Was in die Mediathek kam, bleibt.",
+      "shared": "{{ratio}}× seine Größe geteilt",
+      "seeded": "{{time}} geseedet",
+      "goal": "Ziel {{goal}}",
+      "checking": "Prüft seine Dateien",
+      "held": "Wartet",
+      "stop": "Seeden beenden"
+    }
   },
   "req": {
     "tabs": {

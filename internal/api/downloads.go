@@ -1,6 +1,7 @@
 package api
 
 import (
+	"cmp"
 	"context"
 	"errors"
 	"fmt"
@@ -14,6 +15,7 @@ import (
 	"github.com/yeixio/boxoffice/internal/downloader"
 	"github.com/yeixio/boxoffice/internal/search"
 	"github.com/yeixio/boxoffice/internal/store"
+	"github.com/yeixio/boxoffice/internal/torrent"
 )
 
 // ---- downloads ----
@@ -38,6 +40,9 @@ func (s *Server) downloadRoutes() []route {
 		{"POST /api/v1/downloads/nzb/check", true, s.checkNZB},
 		{"POST /api/v1/downloads/nzb/add", true, s.addCheckedNZB},
 		{"PUT /api/v1/downloads/settings", true, s.saveDownloadSettings},
+		{"PUT /api/v1/downloads/torrents", true, s.saveTorrentSettings},
+		{"POST /api/v1/downloads/torrent", true, s.addTorrent},
+		{"POST /api/v1/downloads/seeding/{id}/stop", true, act(func(r *http.Request, id int64) error { return badRequest(s.Downloads.StopSeeding(r.Context(), id)) })},
 		{"PUT /api/v1/downloads/cap", true, s.saveDataCap},
 		{"PUT /api/v1/downloads/schedule", true, s.saveSpeedSchedule},
 		{"PUT /api/v1/downloads/priority", true, s.saveQueuePriority},
@@ -118,7 +123,7 @@ func (s *Server) removeDownload(ctx context.Context, id int64, deleteFiles, bloc
 	}
 	if block && d.Kind != "" {
 		if err := s.Store.Block(context.WithoutCancel(ctx), store.Blocked{Kind: d.Kind, TitleID: d.TitleID, SourceTitle: d.Name, Quality: d.Quality,
-			Protocol: "usenet", Indexer: d.Indexer, Reason: "Removed from the downloads by hand", At: time.Now()}); err != nil {
+			Protocol: cmp.Or(d.Protocol, "usenet"), Indexer: d.Indexer, Reason: "Removed from the downloads by hand", At: time.Now()}); err != nil {
 			return fmt.Errorf("it was removed, but couldn't go on the blocklist: %w", err)
 		}
 	}
@@ -285,7 +290,16 @@ func (s *Server) downloads(w http.ResponseWriter, r *http.Request) error {
 	if err != nil {
 		return err
 	}
+	torrents, err := downloader.LoadTorrentSettings(ctx, s.Store)
+	if err != nil {
+		return err
+	}
+	seeding, err := s.Downloads.Seeding(ctx)
+	if err != nil {
+		return err
+	}
 	out := map[string]any{
+		"torrents": torrents, "seeding": seeding, "torrentPort": s.Downloads.TorrentPort(),
 		"schedule": sched, "speedNow": speedNow, "priority": priority,
 		"settings": set, "queue": queue, "history": history, "speed": live.Speed, "servers": live.Servers,
 		"newsServers": enabled, "folder": folder, "cap": dataCap, "historyTotal": historyTotal, "historyHidden": historyHidden,
@@ -437,8 +451,12 @@ func (s *Server) saveDownloadSettings(w http.ResponseWriter, r *http.Request) er
 		if err != nil {
 			return err
 		}
-		if !hasEnabled(servers) {
-			return errorf(http.StatusBadRequest, "add a news server first (Settings, News servers): downloading needs one to download from")
+		ts, err := downloader.LoadTorrentSettings(ctx, s.Store)
+		if err != nil {
+			return err
+		}
+		if !hasEnabled(servers) && !ts.Enabled {
+			return errorf(http.StatusBadRequest, "add a news server first (Settings, News servers), or turn on torrents: downloading needs somewhere to download from")
 		}
 	}
 	if err := downloader.SaveSettings(ctx, s.Store, in); err != nil {
@@ -446,6 +464,48 @@ func (s *Server) saveDownloadSettings(w http.ResponseWriter, r *http.Request) er
 	}
 	s.Downloads.Wake()
 	return s.downloads(w, r)
+}
+
+func (s *Server) saveTorrentSettings(w http.ResponseWriter, r *http.Request) error {
+	var in downloader.TorrentSettings
+	if err := readJSON(r, &in); err != nil {
+		return err
+	}
+	if in.Port < 1 || in.Port > 65535 {
+		return errorf(http.StatusBadRequest, "the port must be a number from 1 to 65535")
+	}
+	if in.SeedRatio < 0 || in.SeedHours < 0 || in.UploadLimit < 0 || in.MinSeeders < 0 {
+		return errorf(http.StatusBadRequest, "these can't be below 0")
+	}
+	if in.Active < 1 {
+		in.Active = 1
+	}
+	if err := downloader.SaveTorrentSettings(r.Context(), s.Store, in); err != nil {
+		return err
+	}
+	s.Downloads.Wake()
+	return s.downloads(w, r)
+}
+
+// addTorrent queues a .torrent file sent as the body, or a magnet link
+// (the body, as text).
+func (s *Server) addTorrent(w http.ResponseWriter, r *http.Request) error {
+	data, err := io.ReadAll(io.LimitReader(r.Body, 16<<20))
+	if err != nil {
+		return err
+	}
+	var src torrent.Source
+	if text := strings.TrimSpace(string(data)); torrent.IsMagnet(text) {
+		src.Magnet = text
+	} else {
+		src.Metainfo = data
+	}
+	name := strings.TrimSuffix(strings.TrimSpace(r.URL.Query().Get("name")), ".torrent")
+	d, err := s.Downloads.AddTorrent(r.Context(), store.Download{Name: name, Source: "upload"}, downloader.TorrentRelease{Source: src})
+	if err != nil {
+		return errorf(http.StatusBadRequest, err.Error())
+	}
+	return writeJSON(w, http.StatusCreated, d)
 }
 
 func hasEnabled(list []store.UsenetServer) bool {

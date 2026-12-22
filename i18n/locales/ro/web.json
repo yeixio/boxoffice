@@ -139,7 +139,11 @@
     "inQueue": "În coadă",
     "grab": "Descarcă",
     "preferred": "Profilul preferă: {{words}}",
-    "avoided": "Profilul evită: {{words}}. Aleasă doar când nu există altceva de această calitate."
+    "avoided": "Profilul evită: {{words}}. Aleasă doar când nu există altceva de această calitate.",
+    "torrent": "Torrent",
+    "seeders": "Seederi: {{n}}",
+    "seedersSort": "Seederi",
+    "freeleech": "Freeleech"
   },
   "remove": {
     "deletesFolder_one": "Șterge dosarul <code>{{folder}}</code> și tot ce conține: <strong>{{count}} fișier</strong>, <strong>{{size}}</strong>.",
@@ -1637,6 +1641,29 @@
       "nameHint": "Lasă gol pentru a-l numi după aplicație.",
       "use": "Folosește",
       "categoryPlaceholder": "movies, tv"
+    },
+    "tor": {
+      "title": "Torrente",
+      "sub": "Box Office descarcă singur torrente, alături de Usenet, și apoi le distribuie o vreme. Oprit până îl pornești.",
+      "enable": "Descarcă torrente",
+      "enableHint": "Caută și în indexerele tale Torznab și ia torrentele găsite. Toți cei care distribuie un torrent îți văd adresa de internet; dacă asta contează, rulează Box Office în spatele unui VPN.",
+      "preferUsenet": "Preferă Usenet",
+      "preferUsenetHint": "Când o lansare Usenet și un torrent sunt la fel de bune, ia-o pe cea Usenet.",
+      "ratio": "Distribuie până trimite",
+      "ratioHint": "De câte ori mărimea lui să trimită altora. 0 pentru niciun obiectiv.",
+      "ratioSuffix": "ori mărimea lui",
+      "hours": "Sau distribuie timp de",
+      "hoursHint": "Distribuirea se oprește la ce se atinge mai întâi, dar niciodată înainte de cât cere indexerul. Ambele pe 0 o opresc după descărcare. Ce trimit torrentele contează la limita de date.",
+      "hoursSuffix": "ore",
+      "active": "Deodată",
+      "activeHint": "Câte torrente se descarcă în același timp. Descărcările Usenet continuă alături.",
+      "seeders": "Cei mai puțini seederi",
+      "seedersHint": "Refuză torrentele pe care prea puțini le distribuie întregi: sunt lente sau nu se termină.",
+      "upload": "Limită de încărcare",
+      "uploadHint": "Lasă 0 pentru fără limită. Descărcarea urmează limita de viteză și programul de mai sus.",
+      "port": "Port",
+      "portHint": "Pe aici aplicațiile torrent ale altora ajung la Box Office, TCP și UDP. Redirecționează-l în router pentru descărcări mai rapide. O schimbare se aplică la repornirea Box Office.",
+      "listening": "Ascultă pe portul {{port}}."
     }
   },
   "move": {
@@ -1917,7 +1944,18 @@
     },
     "pinnedTop": "Mutată sus",
     "pinnedBottom": "Mutată jos",
-    "unpin": "Înapoi la locul ei în ordine"
+    "unpin": "Înapoi la locul ei în ordine",
+    "torrent": "Torrent",
+    "seeding": {
+      "title": "Distribuire",
+      "sub": "Torrente care distribuie ce au descărcat. Fiecare se oprește singur când a distribuit destul, iar copia proprie a fișierelor dispare. Ce a intrat în bibliotecă rămâne.",
+      "shared": "Trimis {{ratio}}× mărimea",
+      "seeded": "distribuit {{time}}",
+      "goal": "obiectiv {{goal}}",
+      "checking": "Își verifică fișierele",
+      "held": "Așteaptă",
+      "stop": "Oprește distribuirea"
+    }
   },
   "req": {
     "tabs": {

@@ -196,7 +196,7 @@ func (s *Service) IndexerStatistics(ctx context.Context) ([]IndexerStats, error)
 	}
 	out := make([]IndexerStats, 0, len(list))
 	for _, ix := range list {
-		if ix.Protocol != "usenet" {
+		if ix.Protocol != "usenet" && ix.Protocol != store.ProtocolTorrent {
 			continue // never asked
 		}
 		out = append(out, IndexerStats{ID: ix.ID, Name: ix.Name, IndexerTotals: totals[ix.ID], GrabOutcomes: grabs[ix.Name],

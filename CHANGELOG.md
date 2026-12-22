@@ -4,6 +4,10 @@ What changed in Box Office, newest first. The format follows [Keep a Changelog](
 
 ## Unreleased
 
+### Added
+
+- **Torrents.** Box Office can now download torrents itself, beside Usenet, with no torrent app to set up. Turn on **Settings → Downloads → Torrents**, and searches, the RSS sync and the library patrol look at your Torznab indexers too (ones brought over by Move in are already there). **Choose a release** marks torrents and freeleech ones, shows how many people share each whole, and can sort by it. Between equally good releases the Usenet one is taken (**Prefer Usenet**, on by default), and a torrent with fewer seeders than **Fewest seeders** is turned down with the reason. Up to 3 torrents download at once beside Usenet downloads, under the same pause, speed limit and schedule, free-space rule and data cap; one nobody shares for 2 hours fails and another release is looked for. Finished files are filed in the library as usual while the torrent keeps sharing its own copy, listed under **Downloads → Seeding**, until it has sent its size once or 24 hours have passed (both can be changed, and neither stops before what the indexer asks for); then its copy is deleted. What torrents send counts toward the data cap. Everyone sharing a torrent can see your internet address, so run Box Office behind a VPN if that matters to you, and forward port 6881 (TCP and UDP) for faster downloads. Handing torrents to qBittorrent, Deluge and the like isn't done. See [Torrents](docs/torrents.md). API: `PUT /api/v1/downloads/torrents`, `POST /api/v1/downloads/torrent` (a `.torrent` or magnet link), `POST /api/v1/downloads/seeding/{id}/stop`; downloads have `protocol`, and `GET /api/v1/downloads` has `torrents`, `seeding` and `torrentPort`.
+
 ## [0.2.0] - 2026-12-21
 
 Six weeks of work since 0.1.0: scores from IMDb, Rotten Tomatoes and Metacritic, where to watch, second copies, space saver and clean-up rules, followed lists, home videos and photos, single sign-on and passkeys, the phone app with push notifications, PostgreSQL, subtitles, moving titles to a new drive, and many fixes.
