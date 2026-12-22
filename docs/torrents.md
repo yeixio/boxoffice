@@ -62,10 +62,36 @@ Without one, torrents still work: Box Office reaches out to other people,
 but people who can't take connections either can't reach it, so some
 torrents are slower.
 
-On Kubernetes, a [gluetun](https://github.com/qdm12/gluetun) sidecar in the
-Box Office pod gives the whole pod a `tun0` (OpenVPN) or `wg0` (WireGuard)
-and a firewall of its own. Note that Usenet, metadata and everything else
-Box Office does then go through the VPN too.
+### On Kubernetes
+
+The Helm chart can run [gluetun](https://github.com/qdm12/gluetun) beside
+Box Office, which gives the whole pod a VPN network and a firewall that lets
+nothing out another way. Make a secret with the VPN service's key or
+password, as gluetun's wiki says for your service. For NordVPN over
+WireGuard, that's the private key from Nord Account (NordVPN, Manual setup):
+
+```sh
+kubectl create secret generic boxoffice-vpn \
+  --from-literal=WIREGUARD_PRIVATE_KEY='<key>'
+```
+
+(or `OPENVPN_USER` and `OPENVPN_PASSWORD`, the "service credentials", with
+`vpn.type: openvpn`). Then set:
+
+```yaml
+vpn:
+  enabled: true
+  provider: nordvpn       # gluetun's VPN_SERVICE_PROVIDER
+  type: wireguard
+  existingSecret: boxoffice-vpn
+  countries: Netherlands  # optional
+```
+
+Usenet, metadata and everything else Box Office does then go through the
+VPN too, except `vpn.outboundSubnets` (the cluster's own addresses and
+`192.168.0.0/16`, so a database or Matinee at home is still reached
+directly). Box Office's port 7272 stays open to the cluster. Names are still
+looked up with the cluster's DNS, outside the VPN.
 
 To run torrents without a VPN, turn **Only through a VPN** off. Then they
 use your own connection, and your address is seen.
