@@ -1197,7 +1197,38 @@
     "omdbStep2": "Buka tautan di email dari OMDb untuk mengaktifkan kunci.",
     "omdbStep3": "Tempel kunci dari email itu di sini, lalu simpan.",
     "omdbKey": "Kunci API OMDb",
-    "omdbRemove": "Hapus kunci"
+    "omdbRemove": "Hapus kunci",
+    "encryption": {
+      "title": "Enkripsi pascakuantum",
+      "sub": "Apakah alamat tempat Anda membuka Box Office, server berita, dan pengindeks Anda menggunakannya.",
+      "aboutLabel": "Apa itu enkripsi pascakuantum?",
+      "about": "Enkripsi menjaga unduhan dan pencarian Anda tetap privat selama perjalanannya melintasi internet. Enkripsi pascakuantum menyepakati kuncinya dengan cara yang bahkan tidak bisa dipecahkan komputer kuantum masa depan, sehingga lalu lintas yang direkam hari ini tidak bisa didekripsi nanti. Box Office menawarkannya di setiap koneksi yang dibuatnya, dan enkripsi ini dipakai di mana pun pihak lain mendukungnya.",
+      "checking": "Memeriksa…",
+      "state": {
+        "on": "Aktif",
+        "partly": "Aktif sebagian",
+        "off": "Nonaktif",
+        "unknown": "Tidak bisa diperiksa",
+        "none": "Tidak dipakai"
+      },
+      "on": "Semua yang diperiksa memakai enkripsi pascakuantum.",
+      "partly": "Sebagian memakai enkripsi pascakuantum dan sebagian tidak. Box Office selalu menawarkannya, jadi yang ditandai Standar yang menentukan: penyedia server berita atau pengindeks, atau reverse proxy di depan Box Office.",
+      "off": "Belum ada yang memakai enkripsi pascakuantum. Box Office selalu menawarkannya, jadi pihak lain yang menentukan. Reverse proxy atau ingress di depan Box Office biasanya bisa menyalakannya.",
+      "unknown": "Box Office tidak bisa terhubung untuk memeriksa.",
+      "none": "Belum ada yang perlu diperiksa: tidak ada server berita atau pengindeks, dan halaman ini dibuka lewat http biasa.",
+      "kind": {
+        "current": "Alamat ini",
+        "newsServer": "Server berita",
+        "indexer": "Pengindeks"
+      },
+      "pq": "Pascakuantum",
+      "classic": "Standar",
+      "plain": "Tidak terenkripsi",
+      "plainHint": "Siapa pun di sepanjang jalan bisa melihat apa yang keluar masuk dari yang ditandai Tidak terenkripsi. Nyalakan TLS untuknya jika penyedia menawarkannya; server berita biasanya memakainya di port 563.",
+      "notChecked": "Belum diperiksa",
+      "howTo": "Cara menyalakannya",
+      "learnMore": "Pelajari lebih lanjut"
+    }
   },
   "mediaTypes": {
     "music": {

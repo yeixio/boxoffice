@@ -1197,7 +1197,38 @@
     "omdbStep2": "打开 OMDb 发来的邮件中的链接，启用密钥。",
     "omdbStep3": "把那封邮件中的密钥粘贴到这里，然后保存。",
     "omdbKey": "OMDb API 密钥",
-    "omdbRemove": "移除密钥"
+    "omdbRemove": "移除密钥",
+    "encryption": {
+      "title": "后量子加密",
+      "sub": "打开 Box Office 的地址、你的新闻服务器和索引器是否使用它。",
+      "aboutLabel": "什么是后量子加密？",
+      "about": "加密让你的下载和搜索在穿过互联网时保持私密。后量子加密以连未来的量子计算机都无法破解的方式协商密钥，因此今天被记录下来的流量以后也无法被解密。Box Office 在它建立的每个连接上都会提供它，只要对方支持就会使用。",
+      "checking": "正在检查…",
+      "state": {
+        "on": "已开启",
+        "partly": "部分开启",
+        "off": "未开启",
+        "unknown": "无法检查",
+        "none": "未使用"
+      },
+      "on": "检查的所有项目都使用后量子加密。",
+      "partly": "有些使用后量子加密，有些没有。Box Office 总会提供它，因此由标记为“标准”的一方决定：新闻服务器或索引器的提供商，或 Box Office 前面的反向代理。",
+      "off": "这些都还没有使用后量子加密。Box Office 总会提供它，因此由对方决定。Box Office 前面的反向代理或 Ingress 通常可以开启它。",
+      "unknown": "Box Office 无法连接进行检查。",
+      "none": "暂时没有可检查的内容：没有新闻服务器或索引器，且此页面是通过普通 http 打开的。",
+      "kind": {
+        "current": "此地址",
+        "newsServer": "新闻服务器",
+        "indexer": "索引器"
+      },
+      "pq": "后量子",
+      "classic": "标准",
+      "plain": "不加密",
+      "plainHint": "标记为“未加密”的项目，其往来内容沿途任何人都能看到。如果提供商支持，请为它们开启 TLS；新闻服务器通常使用 563 端口。",
+      "notChecked": "未检查",
+      "howTo": "如何开启",
+      "learnMore": "了解更多"
+    }
   },
   "mediaTypes": {
     "music": {

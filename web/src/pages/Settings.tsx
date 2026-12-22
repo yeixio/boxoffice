@@ -30,6 +30,7 @@ import { TimeZoneCard } from './TimeZone'
 import { PhoneCard } from './Phone'
 import { CodeCard, PasskeysCard } from './SignInWays'
 import { SsoCard } from './Sso'
+import { EncryptionCard } from './Encryption'
 import { matches, spans, words } from './settingsSearch'
 import { MoveDialog, MovesCard } from '../MoveTitles'
 import { SpaceSaverCard } from '../SpaceSaver'
@@ -153,6 +154,7 @@ const sections: SectionDef[] = [
     cards: [
       { id: 'backups', el: <BackupsCard />, wide: true, keys: ['backups.schedule', 'backups.passphrase', 'backups.alsoSend'], terms: ['S3', 'MinIO', 'restore', 'export'] },
       { id: 'sso', el: <SsoCard />, keys: ['sso.issuer', 'sso.clientId', 'sso.secret', 'sso.admins', 'sso.members'], terms: ['SSO', 'OIDC', 'OpenID Connect', 'OAuth', 'Authentik', 'Authelia', 'Keycloak', 'Pocket ID', 'login', 'security'] },
+      { id: 'encryption', el: <EncryptionCard />, terms: ['post-quantum', 'quantum', 'PQC', 'ML-KEM', 'Kyber', 'X25519MLKEM768', 'TLS', 'SSL', 'HTTPS', 'security'] },
       { id: 'about', el: <About />, terms: ['version', 'licence', 'license', 'changelog', 'docs'] },
       { id: 'restart', el: <Restart />, keys: ['settings.restartNow'], terms: ['reboot', 'Kubernetes', 'Docker'] },
       { id: 'database', el: <DatabaseMove />, keys: ['settings.database.url', 'settings.database.file', 'settings.database.move'], terms: ['PostgreSQL', 'Postgres', 'SQLite', 'migrate', 'migration', 'database'] },

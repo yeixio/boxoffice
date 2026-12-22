@@ -1351,7 +1351,38 @@
     "omdbStep2": "Deschide linkul din e-mailul trimis de OMDb ca să activezi cheia.",
     "omdbStep3": "Lipește aici cheia din acel e-mail și salvează.",
     "omdbKey": "Cheie API OMDb",
-    "omdbRemove": "Elimină cheia"
+    "omdbRemove": "Elimină cheia",
+    "encryption": {
+      "title": "Criptare post-cuantică",
+      "sub": "Dacă o folosesc adresa la care ai deschis Box Office, serverele tale de știri și indexatorii.",
+      "aboutLabel": "Ce este criptarea post-cuantică?",
+      "about": "Criptarea îți păstrează private descărcările și căutările pe drumul lor prin internet. Criptarea post-cuantică își stabilește cheile într-un mod pe care nici un viitor calculator cuantic nu îl poate sparge, așa că traficul înregistrat azi nu poate fi decriptat mai târziu. Box Office o oferă la fiecare conexiune pe care o face și este folosită oriunde cealaltă parte o acceptă.",
+      "checking": "Se verifică…",
+      "state": {
+        "on": "Activată",
+        "partly": "Activată parțial",
+        "off": "Dezactivată",
+        "unknown": "Nu s-a putut verifica",
+        "none": "Nefolosită"
+      },
+      "on": "Tot ce s-a verificat folosește criptare post-cuantică.",
+      "partly": "Unele folosesc criptare post-cuantică, altele nu. Box Office o oferă mereu, deci decid cele marcate Standard: furnizorul serverului de știri sau al indexatorului, ori reverse proxy-ul din fața Box Office.",
+      "off": "Niciunul nu folosește încă criptare post-cuantică. Box Office o oferă mereu, deci decide cealaltă parte. Un reverse proxy sau un ingress în fața Box Office o poate activa de obicei.",
+      "unknown": "Box Office nu s-a putut conecta pentru a verifica.",
+      "none": "Încă nu e nimic de verificat: niciun server de știri sau indexator, iar pagina a fost deschisă prin http simplu.",
+      "kind": {
+        "current": "Această adresă",
+        "newsServer": "Server de știri",
+        "indexer": "Indexator"
+      },
+      "pq": "Post-cuantică",
+      "classic": "Standard",
+      "plain": "Necriptată",
+      "plainHint": "Oricine de pe traseu poate vedea ce circulă spre și dinspre cele marcate Necriptat. Activează TLS pentru ele dacă furnizorul îl oferă; serverele de știri îl folosesc de obicei pe portul 563.",
+      "notChecked": "Neverificată",
+      "howTo": "Cum o activezi",
+      "learnMore": "Află mai multe"
+    }
   },
   "mediaTypes": {
     "music": {

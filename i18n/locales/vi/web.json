@@ -1197,7 +1197,38 @@
     "omdbStep2": "Mở liên kết trong email OMDb gửi để bật khóa.",
     "omdbStep3": "Dán khóa từ email đó vào đây rồi lưu.",
     "omdbKey": "Khóa API OMDb",
-    "omdbRemove": "Xóa khóa"
+    "omdbRemove": "Xóa khóa",
+    "encryption": {
+      "title": "Mã hóa hậu lượng tử",
+      "sub": "Địa chỉ bạn mở Box Office, các máy chủ tin và trình lập chỉ mục của bạn có dùng nó hay không.",
+      "aboutLabel": "Mã hóa hậu lượng tử là gì?",
+      "about": "Mã hóa giữ cho các lượt tải và tìm kiếm của bạn riêng tư trên đường đi qua internet. Mã hóa hậu lượng tử thỏa thuận khóa theo cách mà ngay cả máy tính lượng tử trong tương lai cũng không phá được, nên lưu lượng bị ghi lại hôm nay không thể bị giải mã sau này. Box Office đề nghị dùng nó trên mọi kết nối mà nó tạo, và nó được dùng ở bất cứ đâu phía bên kia hỗ trợ.",
+      "checking": "Đang kiểm tra…",
+      "state": {
+        "on": "Bật",
+        "partly": "Bật một phần",
+        "off": "Tắt",
+        "unknown": "Không kiểm tra được",
+        "none": "Không dùng"
+      },
+      "on": "Mọi thứ đã kiểm tra đều dùng mã hóa hậu lượng tử.",
+      "partly": "Một số dùng mã hóa hậu lượng tử, một số thì không. Box Office luôn đề nghị dùng nó, nên những mục ghi Tiêu chuẩn quyết định: nhà cung cấp máy chủ tin hoặc trình lập chỉ mục, hoặc reverse proxy phía trước Box Office.",
+      "off": "Chưa mục nào dùng mã hóa hậu lượng tử. Box Office luôn đề nghị dùng nó, nên phía bên kia quyết định. Reverse proxy hoặc ingress phía trước Box Office thường có thể bật nó.",
+      "unknown": "Box Office không kết nối được để kiểm tra.",
+      "none": "Chưa có gì để kiểm tra: không có máy chủ tin hay trình lập chỉ mục, và trang này được mở qua http thường.",
+      "kind": {
+        "current": "Địa chỉ này",
+        "newsServer": "Máy chủ tin",
+        "indexer": "Trình lập chỉ mục"
+      },
+      "pq": "Hậu lượng tử",
+      "classic": "Tiêu chuẩn",
+      "plain": "Không mã hóa",
+      "plainHint": "Bất kỳ ai trên đường truyền đều có thể thấy dữ liệu đi đến và đi từ các mục ghi Không mã hóa. Hãy bật TLS cho chúng nếu nhà cung cấp hỗ trợ; máy chủ tin thường dùng cổng 563.",
+      "notChecked": "Chưa kiểm tra",
+      "howTo": "Cách bật",
+      "learnMore": "Tìm hiểu thêm"
+    }
   },
   "mediaTypes": {
     "music": {

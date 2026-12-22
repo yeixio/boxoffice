@@ -1351,7 +1351,38 @@
     "omdbStep2": "Apri il link nell'email di OMDb per attivare la chiave.",
     "omdbStep3": "Incolla qui la chiave di quell'email e salva.",
     "omdbKey": "Chiave API OMDb",
-    "omdbRemove": "Rimuovi chiave"
+    "omdbRemove": "Rimuovi chiave",
+    "encryption": {
+      "title": "Crittografia post-quantistica",
+      "sub": "Se la usano l’indirizzo da cui hai aperto Box Office, i tuoi server di news e i tuoi indexer.",
+      "aboutLabel": "Cos’è la crittografia post-quantistica?",
+      "about": "La crittografia protegge download e ricerche lungo il loro percorso su internet. La crittografia post-quantistica concorda le chiavi in un modo che nemmeno un futuro computer quantistico può violare, quindi il traffico registrato oggi non potrà essere decifrato in seguito. Box Office la offre su ogni connessione che fa, e viene usata ovunque l’altra parte la supporti.",
+      "checking": "Controllo…",
+      "state": {
+        "on": "Attiva",
+        "partly": "Attiva in parte",
+        "off": "Disattivata",
+        "unknown": "Impossibile verificare",
+        "none": "Non in uso"
+      },
+      "on": "Tutto ciò che è stato controllato usa la crittografia post-quantistica.",
+      "partly": "Alcuni usano la crittografia post-quantistica e altri no. Box Office la offre sempre, quindi decidono quelli segnati come Standard: il fornitore del server di news o dell’indexer, o il reverse proxy davanti a Box Office.",
+      "off": "Nessuno usa ancora la crittografia post-quantistica. Box Office la offre sempre, quindi decide l’altra parte. Un reverse proxy o un ingress davanti a Box Office di solito può attivarla.",
+      "unknown": "Box Office non è riuscito a connettersi per controllare.",
+      "none": "Non c’è ancora niente da controllare: nessun server di news o indexer, e questa pagina è stata aperta in semplice http.",
+      "kind": {
+        "current": "Questo indirizzo",
+        "newsServer": "Server di news",
+        "indexer": "Indexer"
+      },
+      "pq": "Post-quantistica",
+      "classic": "Standard",
+      "plain": "Non cifrata",
+      "plainHint": "Chiunque lungo il percorso può vedere cosa passa da e verso quelli segnati come Non crittografato. Attiva TLS per loro se il fornitore lo offre; i server di news di solito lo usano sulla porta 563.",
+      "notChecked": "Non verificato",
+      "howTo": "Come attivarla",
+      "learnMore": "Scopri di più"
+    }
   },
   "mediaTypes": {
     "music": {

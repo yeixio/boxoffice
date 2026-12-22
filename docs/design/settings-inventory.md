@@ -124,6 +124,7 @@ Quality check (`#quality-check`), Problem files (`#problems`), the titles file (
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Single sign-on | OpenID Connect provider, client, admins, admin group, members and member group, sign-in button name, request site use | Settings → System → `#sso` | Application | Admin | Off | A provider | Security |
 | Backups | How often, how many to keep, also send to (S3 and the like), passphrase | Settings → System → `#backups` | Application | Admin | Every 24 hours, keep 14, nowhere else, no passphrase | — | Data, Security |
+| Post-quantum encryption | Status only: whether this address, news servers and indexers agree on a post-quantum key exchange | Settings → System → `#encryption` | Application | Admin | — (nothing to set) | — | Security |
 | Restart | Stop cleanly and start again | Settings → System → `#restart` | Application | Admin | — | — | Behaviour |
 | Database | SQLite or PostgreSQL; move to another | Settings → System → `#database` | Application | Admin | SQLite in the data folder | An empty PostgreSQL database | Data |
 | Debug logging | More detail in the log | Health → Log | Application | Developer | Off (`BOXOFFICE_DEBUG`) | — | Behaviour |
