@@ -32,8 +32,9 @@ func (s *Service) kick() {
 }
 
 // DetailsEvery looks up the photos and series of authors that have none
-// yet, or whose are a month old: at start, every few hours, and soon
-// after an author is added or refreshed. It runs on its own, not in the
+// yet, or whose are a month old, and the narrators and lengths of
+// audiobooks: at start, every few hours, and soon after an author is
+// added or refreshed. It runs on its own, not in the
 // job queue, so it never holds up searches.
 func (s *Service) DetailsEvery(ctx context.Context) {
 	tick := time.NewTicker(6 * time.Hour)
@@ -63,6 +64,7 @@ func (s *Service) detailAll(ctx context.Context) {
 	if s.on(ctx, "") != nil {
 		return
 	}
+	defer s.audioAll(ctx)
 	as, err := s.Store.AuthorsToDetail(ctx, time.Now().Add(-DetailsAge))
 	if err != nil {
 		s.log().Warn("listing authors to look up", "err", err)

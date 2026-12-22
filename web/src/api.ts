@@ -938,6 +938,14 @@ export type Book = {
   // "1-3" for an omnibus, or none).
   series?: string
   seriesPosition?: string
+  // The audiobook's details, once looked up on Audible and Audnexus:
+  // who reads it and how many minutes it runs.
+  asin?: string
+  narrators?: string[]
+  minutes?: number
+  abridged?: boolean
+  // How long the audiobook on disk runs, in seconds, once timed.
+  diskSeconds?: number
   cover?: string
   // The copies in the library; an audiobook's is its folder.
   ebookFile?: BookFile

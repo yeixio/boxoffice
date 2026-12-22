@@ -811,7 +811,11 @@
     "editions_other": "{{count}} editions",
     "lookFor": "Look for it",
     "lookingFor": "Looking for it",
-    "alsoLooks": "Box Office also looks for wanted books by itself, a few each hour."
+    "alsoLooks": "Box Office also looks for wanted books by itself, a few each hour.",
+    "readBy": "Read by {{names}}",
+    "abridged": "Abridged",
+    "copyRuns": "runs {{length}}",
+    "copyShort": "The copy on disk runs {{have}}, well short of the audiobook's {{full}}. It may be missing parts, or be an abridged reading."
   },
   "discover": {
     "sub": "What's popular and coming soon, and more like what you have.",

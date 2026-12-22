@@ -22,6 +22,7 @@ import (
 	"github.com/yeixio/boxoffice/internal/announce"
 	"github.com/yeixio/boxoffice/internal/api"
 	"github.com/yeixio/boxoffice/internal/arrapi"
+	"github.com/yeixio/boxoffice/internal/audible"
 	"github.com/yeixio/boxoffice/internal/backup"
 	"github.com/yeixio/boxoffice/internal/books"
 	"github.com/yeixio/boxoffice/internal/catalog"
@@ -211,6 +212,19 @@ func run() error {
 		shelf.Wikidata = wikidata.New(version.Version)
 		if cfg.Wikidata != "" {
 			shelf.Wikidata.Base = cfg.Wikidata
+		}
+	}
+	if !strings.EqualFold(cfg.Audible, "off") {
+		shelf.Audible = audible.New(version.Version)
+		if cfg.Audible != "" {
+			shelf.Audible.Audible = cfg.Audible
+			shelf.Audible.Region = audible.RegionOf(cfg.Audible)
+		}
+		switch {
+		case strings.EqualFold(cfg.Audnexus, "off"):
+			shelf.Audible.Audnexus = ""
+		case cfg.Audnexus != "":
+			shelf.Audible.Audnexus = cfg.Audnexus
 		}
 	}
 	// Games are checked when a games root folder is added, on Check

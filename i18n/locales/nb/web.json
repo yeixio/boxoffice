@@ -811,7 +811,11 @@
     "editions_other": "{{count}} utgaver",
     "lookFor": "Let etter den",
     "lookingFor": "Leter etter den",
-    "alsoLooks": "Box Office leter også selv etter ønskede bøker, noen få i timen."
+    "alsoLooks": "Box Office leter også selv etter ønskede bøker, noen få i timen.",
+    "readBy": "Lest av {{names}}",
+    "abridged": "Forkortet",
+    "copyRuns": "varer {{length}}",
+    "copyShort": "Kopien på disken varer {{have}}, langt kortere enn lydbokens {{full}}. Det mangler kanskje deler, eller det er en forkortet opplesning."
   },
   "discover": {
     "sub": "Det som er populært og på vei, og mer som det du har.",

@@ -811,7 +811,11 @@
     "editions_other": "{{count}} udgaver",
     "lookFor": "Led efter den",
     "lookingFor": "Leder efter den",
-    "alsoLooks": "Box Office leder også selv efter ønskede bøger, nogle stykker i timen."
+    "alsoLooks": "Box Office leder også selv efter ønskede bøger, nogle stykker i timen.",
+    "readBy": "Læst af {{names}}",
+    "abridged": "Forkortet",
+    "copyRuns": "varer {{length}}",
+    "copyShort": "Kopien på disken varer {{have}}, langt under lydbogens {{full}}. Der mangler måske dele, eller det er en forkortet oplæsning."
   },
   "discover": {
     "sub": "Hvad der er populært og på vej, og mere i stil med det, du har.",

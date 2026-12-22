@@ -903,7 +903,11 @@
     "editions_other": "{{count}} wydania",
     "lookFor": "Poszukaj",
     "lookingFor": "Szukam",
-    "alsoLooks": "Box Office sam też szuka poszukiwanych książek, kilku na godzinę."
+    "alsoLooks": "Box Office sam też szuka poszukiwanych książek, kilku na godzinę.",
+    "readBy": "Czyta {{names}}",
+    "abridged": "Skrócona wersja",
+    "copyRuns": "czas {{length}}",
+    "copyShort": "Kopia na dysku trwa {{have}}, znacznie krócej niż {{full}} audiobooka. Może brakować części albo to skrócona wersja."
   },
   "discover": {
     "sub": "Co popularne i co wkrótce, i więcej tego, co masz.",

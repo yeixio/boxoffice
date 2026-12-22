@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"strings"
 	"time"
 )
 
@@ -62,6 +63,19 @@ type Book struct {
 	// "" when unknown).
 	Series         string `json:"series,omitempty"`
 	SeriesPosition string `json:"seriesPosition,omitempty"`
+	// The audiobook's details, once looked up: Audible's id for it, who
+	// reads it and how many minutes it runs, from Audible's catalogue and
+	// Audnexus.
+	ASIN      string   `json:"asin,omitempty"`
+	Narrators []string `json:"narrators,omitempty"`
+	Minutes   int      `json:"minutes,omitempty"`
+	Abridged  bool     `json:"abridged,omitempty"`
+	// AudioAt is when they were last looked up.
+	AudioAt time.Time `json:"-"`
+	// DiskSeconds is how long the audiobook on disk runs, all its files
+	// together, once Box Office has timed it.
+	DiskSeconds int64 `json:"diskSeconds,omitempty"`
+	diskSize    int64
 	// The copies in the library, once Box Office has moved them in. An
 	// audiobook's is its folder.
 	EbookFile     *File `json:"ebookFile,omitempty"`
@@ -161,10 +175,14 @@ func (s *Store) SetAuthorDetails(ctx context.Context, id int64, photo, wikidata 
 	return err
 }
 
-// RedoAuthorDetails keeps a photo for an author and has their photo and
-// series looked up again.
+// RedoAuthorDetails keeps a photo for an author and has their photo,
+// series and audiobook details looked up again.
 func (s *Store) RedoAuthorDetails(ctx context.Context, id int64, photo string) error {
-	_, err := s.exec(ctx, "UPDATE authors SET photo = ?, details_at = 0 WHERE id = ?", photo, id)
+	if _, err := s.exec(ctx, "UPDATE authors SET photo = ?, details_at = 0 WHERE id = ?", photo, id); err != nil {
+		return err
+	}
+	// Their audiobooks' narrators and lengths too.
+	_, err := s.exec(ctx, "UPDATE books SET audio_at = 0 WHERE author_id = ?", id)
 	return err
 }
 
@@ -249,17 +267,69 @@ func (s *Store) DeleteAuthor(ctx context.Context, id int64) error {
 	return nil
 }
 
-const bookCols = "id, author_id, ol_key, title, subtitle, year, cover_id, editions, want_ebook, want_audiobook, series, series_pos"
+const bookCols = "id, author_id, ol_key, title, subtitle, year, cover_id, editions, want_ebook, want_audiobook, series, series_pos, " +
+	"asin, narrators, runtime_min, abridged, audio_at, disk_seconds, disk_size"
 
 func scanBook(r interface{ Scan(...any) error }) (Book, error) {
 	var b Book
-	var we, wa int
-	err := r.Scan(&b.ID, &b.AuthorID, &b.OLKey, &b.Title, &b.Subtitle, &b.Year, &b.CoverID, &b.Editions, &we, &wa, &b.Series, &b.SeriesPosition)
+	var we, wa, ab int
+	var narrators string
+	var audioAt int64
+	err := r.Scan(&b.ID, &b.AuthorID, &b.OLKey, &b.Title, &b.Subtitle, &b.Year, &b.CoverID, &b.Editions, &we, &wa, &b.Series, &b.SeriesPosition,
+		&b.ASIN, &narrators, &b.Minutes, &ab, &audioAt, &b.DiskSeconds, &b.diskSize)
 	if errors.Is(err, sql.ErrNoRows) {
 		return b, ErrNotFound
 	}
-	b.WantEbook, b.WantAudiobook = we == 1, wa == 1
+	b.WantEbook, b.WantAudiobook, b.Abridged = we == 1, wa == 1, ab == 1
+	for _, n := range strings.Split(narrators, "\n") {
+		if n = strings.TrimSpace(n); n != "" {
+			b.Narrators = append(b.Narrators, n)
+		}
+	}
+	if audioAt > 0 {
+		b.AudioAt = time.Unix(audioAt, 0).UTC()
+	}
 	return b, err
+}
+
+// AudioDetails are an audiobook's details from Audible's catalogue and
+// Audnexus. A zero value says none was found.
+type AudioDetails struct {
+	ASIN      string
+	Narrators []string
+	Minutes   int
+	Abridged  bool
+}
+
+// SetBookAudio saves an audiobook's details and notes they were just
+// looked up.
+func (s *Store) SetBookAudio(ctx context.Context, id int64, d AudioDetails) error {
+	_, err := s.exec(ctx, "UPDATE books SET asin = ?, narrators = ?, runtime_min = ?, abridged = ?, audio_at = ? WHERE id = ?",
+		d.ASIN, strings.Join(d.Narrators, "\n"), d.Minutes, b2i(d.Abridged), now(), id)
+	return err
+}
+
+// SetBookDiskLength saves how long the audiobook on disk runs, and the
+// size of the copy that was timed.
+func (s *Store) SetBookDiskLength(ctx context.Context, id int64, seconds, size int64) error {
+	_, err := s.exec(ctx, "UPDATE books SET disk_seconds = ?, disk_size = ? WHERE id = ?", seconds, size, id)
+	return err
+}
+
+// DiskTimed says whether the copy on disk was timed at its current size.
+func (b Book) DiskTimed() bool {
+	return b.AudiobookFile != nil && b.diskSize > 0 && b.diskSize == b.AudiobookFile.Size
+}
+
+// AudiobooksToDetail lists the books wanted as audiobooks, or with an
+// audiobook on disk, whose details haven't been looked up since before,
+// or whose copy on disk hasn't been timed at its size. The longest
+// waiting come first; at most limit of them.
+func (s *Store) AudiobooksToDetail(ctx context.Context, before time.Time, limit int) ([]Book, error) {
+	return s.bookList(ctx, `SELECT `+bookCols+` FROM books b
+		WHERE (b.want_audiobook = 1 OR EXISTS (SELECT 1 FROM media_files f WHERE f.kind = 'audiobook' AND f.owner_id = b.id))
+		AND (b.audio_at < ? OR EXISTS (SELECT 1 FROM media_files f WHERE f.kind = 'audiobook' AND f.owner_id = b.id AND f.size <> b.disk_size))
+		ORDER BY b.audio_at, b.id LIMIT ?`, before.Unix(), limit)
 }
 
 // withFiles fills in the books' copies in the library.

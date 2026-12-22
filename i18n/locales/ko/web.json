@@ -765,7 +765,11 @@
     "editions_other": "{{count}}개 판",
     "lookFor": "찾기",
     "lookingFor": "찾는 중",
-    "alsoLooks": "Box Office는 원하는 책을 스스로도 찾아요. 한 시간에 몇 권씩이에요."
+    "alsoLooks": "Box Office는 원하는 책을 스스로도 찾아요. 한 시간에 몇 권씩이에요.",
+    "readBy": "낭독: {{names}}",
+    "abridged": "축약본",
+    "copyRuns": "길이 {{length}}",
+    "copyShort": "디스크의 사본은 {{have}}로, 오디오북의 {{full}}보다 훨씬 짧습니다. 일부가 빠졌거나 축약본 낭독일 수 있습니다."
   },
   "discover": {
     "sub": "인기 있는 작품과 곧 나올 작품, 그리고 가진 것과 비슷한 작품.",
