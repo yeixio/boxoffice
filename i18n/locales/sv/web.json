@@ -1270,7 +1270,38 @@
     "omdbStep2": "Öppna länken i mejlet från OMDb för att aktivera nyckeln.",
     "omdbStep3": "Klistra in nyckeln från mejlet här och spara.",
     "omdbKey": "OMDb API-nyckel",
-    "omdbRemove": "Ta bort nyckel"
+    "omdbRemove": "Ta bort nyckel",
+    "encryption": {
+      "title": "Postkvantkryptering",
+      "sub": "Om adressen du öppnade Box Office på, dina nyhetsservrar och dina indexerare använder den.",
+      "aboutLabel": "Vad är postkvantkryptering?",
+      "about": "Kryptering håller dina nedladdningar och sökningar privata på vägen över internet. Postkvantkryptering kommer överens om sina nycklar på ett sätt som inte ens en framtida kvantdator kan knäcka, så trafik som någon spelar in i dag kan inte dekrypteras senare. Box Office erbjuder den vid varje anslutning den gör, och den används överallt där andra sidan stöder den.",
+      "checking": "Kontrollerar…",
+      "state": {
+        "on": "På",
+        "partly": "Delvis på",
+        "off": "Av",
+        "unknown": "Kunde inte kontrollera",
+        "none": "Används inte"
+      },
+      "on": "Allt som kontrollerats använder postkvantkryptering.",
+      "partly": "Vissa använder postkvantkryptering och andra inte. Box Office erbjuder den alltid, så de som är markerade Standard bestämmer: leverantören av nyhetsservern eller indexeraren, eller omvända proxyn framför Box Office.",
+      "off": "Ingen av dem använder postkvantkryptering ännu. Box Office erbjuder den alltid, så andra sidan bestämmer. En omvänd proxy eller ingress framför Box Office kan oftast slå på den.",
+      "unknown": "Box Office kunde inte ansluta för att kontrollera.",
+      "none": "Det finns inget att kontrollera än: inga nyhetsservrar eller indexerare, och sidan öppnades över vanlig http.",
+      "kind": {
+        "current": "Den här adressen",
+        "newsServer": "Nyhetsserver",
+        "indexer": "Indexerare"
+      },
+      "pq": "Postkvant",
+      "classic": "Vanlig",
+      "plain": "Okrypterad",
+      "plainHint": "Vem som helst längs vägen kan se vad som går till och från de som är markerade Inte krypterad. Slå på TLS för dem om leverantören erbjuder det; nyhetsservrar brukar ta det på port 563.",
+      "notChecked": "Inte kontrollerad",
+      "howTo": "Så slår du på det",
+      "learnMore": "Läs mer"
+    }
   },
   "mediaTypes": {
     "music": {

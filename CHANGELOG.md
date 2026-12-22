@@ -4,6 +4,10 @@ What changed in Box Office, newest first. The format follows [Keep a Changelog](
 
 ## Unreleased
 
+### Added
+
+- **Post-quantum encryption check.** Every TLS connection Box Office makes already offers post-quantum encryption (`X25519MLKEM768`, Go's default), and tests now keep it that way. **Settings → System → Post-quantum encryption** shows whether the address you opened Box Office at, each news server and each indexer actually use it, and flags news servers and indexers reached with no encryption at all. See [Post-quantum encryption](docs/post-quantum.md). API: `GET /api/v1/encryption` (#221).
+
 ## [0.2.0] - 2026-12-21
 
 Six weeks of work since 0.1.0: scores from IMDb, Rotten Tomatoes and Metacritic, where to watch, second copies, space saver and clean-up rules, followed lists, home videos and photos, single sign-on and passkeys, the phone app with push notifications, PostgreSQL, subtitles, moving titles to a new drive, and many fixes.

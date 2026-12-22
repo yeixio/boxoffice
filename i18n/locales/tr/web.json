@@ -1270,7 +1270,38 @@
     "omdbStep2": "Anahtarı açmak için OMDb'nin gönderdiği e-postadaki bağlantıyı açın.",
     "omdbStep3": "O e-postadaki anahtarı buraya yapıştırıp kaydedin.",
     "omdbKey": "OMDb API anahtarı",
-    "omdbRemove": "Anahtarı kaldır"
+    "omdbRemove": "Anahtarı kaldır",
+    "encryption": {
+      "title": "Kuantum sonrası şifreleme",
+      "sub": "Box Office'i açtığınız adresin, haber sunucularınızın ve dizinleyicilerinizin bunu kullanıp kullanmadığı.",
+      "aboutLabel": "Kuantum sonrası şifreleme nedir?",
+      "about": "Şifreleme, indirmelerinizi ve aramalarınızı internet üzerindeki yolculukları boyunca gizli tutar. Kuantum sonrası şifreleme, anahtarlarını gelecekteki bir kuantum bilgisayarın bile kıramayacağı bir şekilde belirler; bu yüzden bugün kaydedilen trafik daha sonra çözülemez. Box Office bunu yaptığı her bağlantıda sunar ve karşı taraf desteklediği her yerde kullanılır.",
+      "checking": "Denetleniyor…",
+      "state": {
+        "on": "Açık",
+        "partly": "Kısmen açık",
+        "off": "Kapalı",
+        "unknown": "Kontrol edilemedi",
+        "none": "Kullanılmıyor"
+      },
+      "on": "Kontrol edilen her şey kuantum sonrası şifreleme kullanıyor.",
+      "partly": "Bazıları kuantum sonrası şifreleme kullanıyor, bazıları kullanmıyor. Box Office bunu her zaman sunar; bu yüzden Standart olarak işaretlenenler karar verir: haber sunucusunun veya dizinleyicinin sağlayıcısı ya da Box Office'in önündeki ters vekil sunucu.",
+      "off": "Bunların hiçbiri henüz kuantum sonrası şifreleme kullanmıyor. Box Office bunu her zaman sunar; karar karşı tarafındır. Box Office'in önündeki bir ters vekil sunucu veya ingress genellikle bunu açabilir.",
+      "unknown": "Box Office kontrol etmek için bağlanamadı.",
+      "none": "Henüz kontrol edilecek bir şey yok: haber sunucusu veya dizinleyici yok ve bu sayfa düz http ile açıldı.",
+      "kind": {
+        "current": "Bu adres",
+        "newsServer": "Haber sunucusu",
+        "indexer": "Dizinleyici"
+      },
+      "pq": "Kuantum sonrası",
+      "classic": "Standart",
+      "plain": "Şifrelenmemiş",
+      "plainHint": "Yol üzerindeki herkes Şifrelenmemiş olarak işaretlenenlere gidip geleni görebilir. Sağlayıcı sunuyorsa onlar için TLS'yi açın; haber sunucuları genellikle 563 numaralı bağlantı noktasını kullanır.",
+      "notChecked": "Kontrol edilmedi",
+      "howTo": "Nasıl açılır",
+      "learnMore": "Daha fazla bilgi"
+    }
   },
   "mediaTypes": {
     "music": {

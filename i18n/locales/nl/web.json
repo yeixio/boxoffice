@@ -1270,7 +1270,38 @@
     "omdbStep2": "Open de link in de e-mail van OMDb om de sleutel aan te zetten.",
     "omdbStep3": "Plak de sleutel uit die e-mail hier en sla op.",
     "omdbKey": "OMDb-API-sleutel",
-    "omdbRemove": "Sleutel verwijderen"
+    "omdbRemove": "Sleutel verwijderen",
+    "encryption": {
+      "title": "Post-kwantumversleuteling",
+      "sub": "Of het adres waarop je Box Office opende, je nieuwsservers en je indexers het gebruiken.",
+      "aboutLabel": "Wat is post-kwantumversleuteling?",
+      "about": "Versleuteling houdt je downloads en zoekopdrachten privé onderweg over het internet. Post-kwantumversleuteling spreekt haar sleutels af op een manier die zelfs een toekomstige kwantumcomputer niet kan kraken, dus verkeer dat iemand vandaag opneemt, kan later niet worden ontsleuteld. Box Office biedt het aan bij elke verbinding die het maakt, en het wordt gebruikt waar de andere kant het ondersteunt.",
+      "checking": "Controleren…",
+      "state": {
+        "on": "Aan",
+        "partly": "Deels aan",
+        "off": "Uit",
+        "unknown": "Kon niet controleren",
+        "none": "Niet in gebruik"
+      },
+      "on": "Alles wat is gecontroleerd gebruikt post-kwantumversleuteling.",
+      "partly": "Sommige gebruiken post-kwantumversleuteling en andere niet. Box Office biedt het altijd aan, dus de als Standaard gemarkeerde beslissen: de aanbieder van de nieuwsserver of indexer, of de reverse proxy voor Box Office.",
+      "off": "Geen van deze gebruikt al post-kwantumversleuteling. Box Office biedt het altijd aan, dus de andere kant beslist. Een reverse proxy of ingress voor Box Office kan het meestal aanzetten.",
+      "unknown": "Box Office kon geen verbinding maken om te controleren.",
+      "none": "Er is nog niets te controleren: geen nieuwsservers of indexers, en deze pagina is via gewoon http geopend.",
+      "kind": {
+        "current": "Dit adres",
+        "newsServer": "Nieuwsserver",
+        "indexer": "Indexer"
+      },
+      "pq": "Post-kwantum",
+      "classic": "Standaard",
+      "plain": "Niet versleuteld",
+      "plainHint": "Iedereen onderweg kan zien wat er van en naar de als Niet versleuteld gemarkeerde gaat. Zet TLS voor ze aan als de aanbieder het biedt; nieuwsservers gebruiken daarvoor meestal poort 563.",
+      "notChecked": "Niet gecontroleerd",
+      "howTo": "Zo zet je het aan",
+      "learnMore": "Meer informatie"
+    }
   },
   "mediaTypes": {
     "music": {

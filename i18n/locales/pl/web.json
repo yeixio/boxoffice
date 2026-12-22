@@ -1424,7 +1424,38 @@
     "omdbStep2": "Otwórz link z e-maila od OMDb, aby włączyć klucz.",
     "omdbStep3": "Wklej tu klucz z tego e-maila i zapisz.",
     "omdbKey": "Klucz API OMDb",
-    "omdbRemove": "Usuń klucz"
+    "omdbRemove": "Usuń klucz",
+    "encryption": {
+      "title": "Szyfrowanie postkwantowe",
+      "sub": "Czy używają go adres, pod którym otwarto Box Office, Twoje serwery news i indeksery.",
+      "aboutLabel": "Czym jest szyfrowanie postkwantowe?",
+      "about": "Szyfrowanie chroni Twoje pobrania i wyszukiwania w drodze przez internet. Szyfrowanie postkwantowe uzgadnia klucze w sposób, którego nie złamie nawet przyszły komputer kwantowy, więc ruchu nagranego dziś nie da się później odszyfrować. Box Office oferuje je przy każdym połączeniu, a jest używane wszędzie tam, gdzie druga strona je obsługuje.",
+      "checking": "Sprawdzanie…",
+      "state": {
+        "on": "Włączone",
+        "partly": "Włączone częściowo",
+        "off": "Wyłączone",
+        "unknown": "Nie udało się sprawdzić",
+        "none": "Nieużywane"
+      },
+      "on": "Wszystko, co sprawdzono, używa szyfrowania postkwantowego.",
+      "partly": "Część z nich używa szyfrowania postkwantowego, a część nie. Box Office zawsze je oferuje, więc decydują te oznaczone jako Standardowe: dostawca serwera news lub indeksera albo reverse proxy przed Box Office.",
+      "off": "Żadne z nich nie używa jeszcze szyfrowania postkwantowego. Box Office zawsze je oferuje, więc decyduje druga strona. Reverse proxy lub ingress przed Box Office zwykle może je włączyć.",
+      "unknown": "Box Office nie mógł się połączyć, aby to sprawdzić.",
+      "none": "Na razie nie ma czego sprawdzać: brak serwerów news i indekserów, a ta strona została otwarta przez zwykłe http.",
+      "kind": {
+        "current": "Ten adres",
+        "newsServer": "Serwer news",
+        "indexer": "Indekser"
+      },
+      "pq": "Postkwantowe",
+      "classic": "Zwykłe",
+      "plain": "Bez szyfrowania",
+      "plainHint": "Każdy po drodze widzi, co przechodzi do i od tych oznaczonych jako Nieszyfrowane. Włącz dla nich TLS, jeśli dostawca to oferuje; serwery news zwykle używają do tego portu 563.",
+      "notChecked": "Nie sprawdzono",
+      "howTo": "Jak je włączyć",
+      "learnMore": "Więcej informacji"
+    }
   },
   "mediaTypes": {
     "music": {
