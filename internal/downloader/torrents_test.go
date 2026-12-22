@@ -3,10 +3,13 @@ package downloader
 import (
 	"bytes"
 	"context"
+	"errors"
 	"io"
 	"log/slog"
+	"net/netip"
 	"os"
 	"path/filepath"
+	"sync"
 	"testing"
 	"time"
 
@@ -252,4 +255,103 @@ func TestTorrentsWaitWhileOff(t *testing.T) {
 	if d, _ = st.Download(context.Background(), d.ID); d.Status != store.DownloadQueued {
 		t.Fatalf("status %s with torrents off", d.Status)
 	}
+}
+
+// fakeVPN stands in for the VPN: up at an address, or down with a reason.
+type fakeVPN struct {
+	mu  sync.Mutex
+	ip  string
+	err error
+}
+
+func (f *fakeVPN) set(ip string, err error) {
+	f.mu.Lock()
+	f.ip, f.err = ip, err
+	f.mu.Unlock()
+}
+
+func (f *fakeVPN) find(string) (torrent.VPN, error) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	if f.err != nil {
+		return torrent.VPN{}, f.err
+	}
+	return torrent.VPN{Interface: "wg0", IP: netip.MustParseAddr(f.ip)}, nil
+}
+
+func eventually(t *testing.T, what string, ok func() bool) {
+	t.Helper()
+	deadline := time.Now().Add(20 * time.Second)
+	for !ok() {
+		if time.Now().After(deadline) {
+			t.Fatal(what)
+		}
+		time.Sleep(20 * time.Millisecond)
+	}
+}
+
+func TestTorrentsKeepToTheVPN(t *testing.T) {
+	old := vpnRecheck
+	vpnRecheck = 0
+	t.Cleanup(func() { vpnRecheck = old })
+	want := map[string][]byte{"movie.mkv": gen(7, 200_000)}
+	_, seed, mi := seeder(t, "VPN.Movie.2024.1080p.WEB-DL", want)
+	e, st := torrentEngine(t, TorrentSettings{SeedRatio: 50, SeedHours: 10, VPN: true})
+	vpn := &fakeVPN{}
+	vpn.set("", errors.New("no VPN is connected"))
+	e.FindVPN = vpn.find
+	ctx := context.Background()
+	if p := e.TorrentVPNProblem(TorrentSettings{VPN: true}); p == "" {
+		t.Fatal("no problem without a VPN")
+	}
+	run(t, e)
+	d, err := e.AddTorrent(ctx, store.Download{}, TorrentRelease{Source: torrent.Source{Metainfo: mi}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	time.Sleep(300 * time.Millisecond)
+	if d, _ = st.Download(ctx, d.ID); d.Status != store.DownloadQueued {
+		t.Fatalf("status %s with no VPN", d.Status)
+	}
+	if e.TorrentPort() != 0 {
+		t.Fatal("the torrent client started with no VPN")
+	}
+	if s, _ := e.VPNStatus(ctx); !s.Required || s.Problem == "" {
+		t.Fatalf("status %+v", s)
+	}
+
+	// The VPN comes up: the torrent downloads and seeds, bound to it.
+	vpn.set("127.0.0.1", nil)
+	share(t, e, d.ID, seed)
+	d = waitFor(t, st, d.ID, store.DownloadCompleted, store.DownloadFailed)
+	if d.Status != store.DownloadCompleted {
+		t.Fatalf("failed: %s", d.Message)
+	}
+	e.tor.mu.Lock()
+	first := e.tor.c
+	e.tor.mu.Unlock()
+	if first.Bind() != netip.MustParseAddr("127.0.0.1") {
+		t.Fatalf("bound to %v", first.Bind())
+	}
+	seeding := func(held bool) func() bool {
+		return func() bool {
+			l, _ := e.Seeding(ctx)
+			return len(l) == 1 && !l[0].Checking && l[0].Held == held
+		}
+	}
+	eventually(t, "it never seeded", seeding(false))
+
+	// The VPN drops: seeding waits.
+	vpn.set("", errors.New("no VPN is connected"))
+	eventually(t, "it kept seeding with no VPN", seeding(true))
+
+	// It comes back at another address: the client starts again on it,
+	// and the torrent seeds again.
+	vpn.set("127.0.0.2", nil)
+	eventually(t, "the client didn't start again on the new address", func() bool {
+		e.tor.mu.Lock()
+		defer e.tor.mu.Unlock()
+		return e.tor.c != nil && e.tor.c != first && e.tor.c.Bind() == netip.MustParseAddr("127.0.0.2")
+	})
+	eventually(t, "it didn't seed again", seeding(false))
 }

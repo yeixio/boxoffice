@@ -1608,7 +1608,15 @@
       "uploadHint": "Leave it at 0 for no limit. Downloading follows the speed limit and schedule above.",
       "port": "Port",
       "portHint": "Where other people's torrent apps reach Box Office, TCP and UDP. Forward it on your router for faster downloads. A change takes effect when Box Office restarts.",
-      "listening": "Listening on port {{port}}."
+      "listening": "Listening on port {{port}}.",
+      "vpn": "Only through a VPN",
+      "vpnHint": "Torrents wait while no VPN is connected, or the internet is reached without it, and seeding stops too. Every torrent connection is tied to the VPN, so nothing leaves from your own address if it drops.",
+      "vpnOff": "Off: torrents use your own internet connection, and everyone sharing them can see your address.",
+      "vpnUp": "Going through the VPN on {{network}} ({{ip}}).",
+      "vpnDown": "Torrents are waiting: {{why}}",
+      "vpnNetwork": "VPN network",
+      "vpnNetworkHint": "Leave it blank to find it (tun0, wg0 and the like), or name the one your VPN makes.",
+      "vpnNetworkPlaceholder": "found by itself"
     }
   },
   "move": {
@@ -1893,7 +1901,9 @@
       "checking": "Checking its files",
       "held": "Waiting",
       "stop": "Stop seeding"
-    }
+    },
+    "vpnWaiting": "Torrents are waiting for the VPN: {{why}}",
+    "vpnSettings": "Torrent settings"
   },
   "req": {
     "tabs": {

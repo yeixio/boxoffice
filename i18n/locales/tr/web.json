@@ -1608,7 +1608,15 @@
       "uploadHint": "Sınırsız için 0 bırakın. İndirme yukarıdaki hız sınırına ve programa uyar.",
       "port": "Bağlantı noktası",
       "portHint": "Başkalarının torrent uygulamaları Box Office'e buradan ulaşır, TCP ve UDP. Daha hızlı indirmek için yönlendiricinizde yönlendirin. Değişiklik Box Office yeniden başlayınca geçerli olur.",
-      "listening": "{{port}} numaralı bağlantı noktasında dinliyor."
+      "listening": "{{port}} numaralı bağlantı noktasında dinliyor.",
+      "vpn": "Yalnızca VPN üzerinden",
+      "vpnHint": "VPN bağlı değilken ya da internete onsuz ulaşılırken torrentler bekler, paylaşım da durur. Her torrent bağlantısı VPN'e bağlıdır; VPN düşerse kendi adresinizden hiçbir şey çıkmaz.",
+      "vpnOff": "Kapalı: torrentler kendi internet bağlantınızı kullanır ve paylaşan herkes adresinizi görür.",
+      "vpnUp": "{{network}} üzerindeki VPN'den geçiyor ({{ip}}).",
+      "vpnDown": "Torrentler bekliyor: {{why}}",
+      "vpnNetwork": "VPN ağı",
+      "vpnNetworkHint": "Bulunması için boş bırakın (tun0, wg0 ve benzerleri) ya da VPN'inizin oluşturduğu ağın adını yazın.",
+      "vpnNetworkPlaceholder": "kendiliğinden bulunur"
     }
   },
   "move": {
@@ -1893,7 +1901,9 @@
       "checking": "Dosyalarını denetliyor",
       "held": "Bekliyor",
       "stop": "Paylaşmayı durdur"
-    }
+    },
+    "vpnWaiting": "Torrentler VPN'i bekliyor: {{why}}",
+    "vpnSettings": "Torrent ayarları"
   },
   "req": {
     "tabs": {

@@ -20,13 +20,35 @@ From then on searches, the RSS sync and the library patrol look at torrent
 indexers too. **Choose a release** marks torrents, and says how many people
 are sharing each one whole (seeders).
 
-## Your internet address
+## Only through a VPN
 
 Everyone sharing a torrent can see the internet address of everyone else
 sharing it, and so can whoever watches public torrents. Usenet doesn't work
-that way. If that matters to you, run Box Office behind a VPN (for example a
-[gluetun](https://github.com/qdm12/gluetun) sidecar on Kubernetes) and
-forward the port through the VPN, if it allows that.
+that way. So by default torrents only run through a VPN:
+
+- Box Office looks for the network a VPN app makes (`tun0`, `wg0`, `tap`,
+  `ppp`, `utun`, `nordlynx`, `proton` and the like, or any point-to-point
+  network), or the one named under **VPN network**, and checks that the
+  internet is reached through it.
+- With none, or with the internet reached another way, torrents wait:
+  nothing downloads or seeds, searches pass torrents over (so a Usenet
+  release is taken instead), and the Downloads page and the Settings card
+  say why. It looks again every 10 seconds.
+- Every torrent connection (peers, trackers, the DHT) is tied to the VPN's
+  address, so if the VPN drops nothing goes out from your own address. When
+  the VPN comes back at a new address, the torrent client starts again on
+  it and seeding carries on.
+- Port forwarding on your router is turned off, since it can't reach the
+  VPN's address. Some VPN providers forward a port for you; set **Port** to
+  that one.
+
+On Kubernetes, a [gluetun](https://github.com/qdm12/gluetun) sidecar in the
+Box Office pod gives the whole pod a `tun0` (OpenVPN) or `wg0` (WireGuard)
+and a firewall of its own. Note that Usenet, metadata and everything else
+Box Office does then go through the VPN too.
+
+To run torrents without a VPN, turn **Only through a VPN** off. Then they
+use your own connection, and your address is seen.
 
 ## Which release is picked
 

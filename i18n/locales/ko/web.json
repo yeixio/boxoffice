@@ -1518,7 +1518,15 @@
       "uploadHint": "제한이 없으면 0으로 두세요. 내려받기는 위의 속도 제한과 일정을 따릅니다.",
       "port": "포트",
       "portHint": "다른 사람의 토렌트 앱이 Box Office에 접속하는 곳(TCP와 UDP)입니다. 공유기에서 포워딩하면 더 빨리 내려받습니다. 변경은 Box Office를 다시 시작하면 적용됩니다.",
-      "listening": "포트 {{port}}에서 대기 중."
+      "listening": "포트 {{port}}에서 대기 중.",
+      "vpn": "VPN으로만",
+      "vpnHint": "VPN이 연결되어 있지 않거나 VPN을 거치지 않고 인터넷에 닿으면 토렌트는 기다리고 공유도 멈춥니다. 모든 토렌트 연결은 VPN에 묶여 있어 VPN이 끊겨도 내 주소로는 아무것도 나가지 않습니다.",
+      "vpnOff": "꺼짐: 토렌트가 내 인터넷 연결을 쓰고, 공유하는 모든 사람이 내 주소를 볼 수 있습니다.",
+      "vpnUp": "{{network}}의 VPN을 거치는 중 ({{ip}}).",
+      "vpnDown": "토렌트 대기 중: {{why}}",
+      "vpnNetwork": "VPN 네트워크",
+      "vpnNetworkHint": "비워 두면 찾아냅니다(tun0, wg0 등). VPN이 만드는 네트워크 이름을 적어도 됩니다.",
+      "vpnNetworkPlaceholder": "자동으로 찾음"
     }
   },
   "move": {
@@ -1796,7 +1804,9 @@
       "checking": "파일 확인 중",
       "held": "대기 중",
       "stop": "공유 중지"
-    }
+    },
+    "vpnWaiting": "토렌트가 VPN을 기다리는 중: {{why}}",
+    "vpnSettings": "토렌트 설정"
   },
   "req": {
     "tabs": {

@@ -1608,7 +1608,15 @@
       "uploadHint": "0 für kein Limit. Das Herunterladen folgt dem Tempolimit und Zeitplan oben.",
       "port": "Port",
       "portHint": "Hier erreichen die Torrent-Apps anderer Leute Box Office, TCP und UDP. Leite ihn im Router weiter für schnellere Downloads. Eine Änderung gilt nach einem Neustart von Box Office.",
-      "listening": "Lauscht auf Port {{port}}."
+      "listening": "Lauscht auf Port {{port}}.",
+      "vpn": "Nur über ein VPN",
+      "vpnHint": "Torrents warten, solange kein VPN verbunden ist oder das Internet ohne es erreicht wird, und auch das Seeden hält an. Jede Torrent-Verbindung ist an das VPN gebunden, sodass nichts von deiner eigenen Adresse ausgeht, wenn es abbricht.",
+      "vpnOff": "Aus: Torrents nutzen deine eigene Internetverbindung, und alle, die sie teilen, sehen deine Adresse.",
+      "vpnUp": "Läuft über das VPN auf {{network}} ({{ip}}).",
+      "vpnDown": "Torrents warten: {{why}}",
+      "vpnNetwork": "VPN-Netzwerk",
+      "vpnNetworkHint": "Leer lassen, um es zu finden (tun0, wg0 und ähnliche), oder das Netzwerk deines VPNs angeben.",
+      "vpnNetworkPlaceholder": "wird selbst gefunden"
     }
   },
   "move": {
@@ -1893,7 +1901,9 @@
       "checking": "Prüft seine Dateien",
       "held": "Wartet",
       "stop": "Seeden beenden"
-    }
+    },
+    "vpnWaiting": "Torrents warten auf das VPN: {{why}}",
+    "vpnSettings": "Torrent-Einstellungen"
   },
   "req": {
     "tabs": {

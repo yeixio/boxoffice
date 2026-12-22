@@ -1608,7 +1608,15 @@
       "uploadHint": "Hagyd 0-n a korlát nélküli működéshez. A letöltés a fenti sebességkorlátot és ütemezést követi.",
       "port": "Port",
       "portHint": "Ezen érik el mások torrentalkalmazásai a Box Office-t, TCP-n és UDP-n. Irányítsd át a routereden a gyorsabb letöltésért. A változás a Box Office újraindításakor lép életbe.",
-      "listening": "Figyel a(z) {{port}} porton."
+      "listening": "Figyel a(z) {{port}} porton.",
+      "vpn": "Csak VPN-en át",
+      "vpnHint": "A torrentek várnak, amíg nincs VPN-kapcsolat, vagy az internet nélküle érhető el, és az osztás is leáll. Minden torrentkapcsolat a VPN-hez kötött, így ha az megszakad, semmi sem megy ki a saját címedről.",
+      "vpnOff": "Ki: a torrentek a saját internetkapcsolatodat használják, és mindenki, aki osztja őket, látja a címedet.",
+      "vpnUp": "A VPN-en át megy: {{network}} ({{ip}}).",
+      "vpnDown": "A torrentek várnak: {{why}}",
+      "vpnNetwork": "VPN-hálózat",
+      "vpnNetworkHint": "Hagyd üresen a kereséshez (tun0, wg0 és hasonlók), vagy add meg, amit a VPN-ed létrehoz.",
+      "vpnNetworkPlaceholder": "magától megtalálja"
     }
   },
   "move": {
@@ -1893,7 +1901,9 @@
       "checking": "Ellenőrzi a fájljait",
       "held": "Várakozik",
       "stop": "Osztás leállítása"
-    }
+    },
+    "vpnWaiting": "A torrentek a VPN-re várnak: {{why}}",
+    "vpnSettings": "Torrentbeállítások"
   },
   "req": {
     "tabs": {

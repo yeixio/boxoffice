@@ -656,6 +656,18 @@ export type TorrentSettings = {
   active: number
   minSeeders: number
   preferUsenet: boolean
+  // Torrents keep to a VPN: with none, they wait (on unless turned off).
+  vpn: boolean
+  // The VPN's network, like wg0; "" finds it.
+  vpnNetwork: string
+}
+// How torrents stand with the VPN.
+export type TorrentVPN = {
+  required: boolean
+  network?: string
+  ip?: string
+  // Why torrents wait for it (in English), or absent.
+  problem?: string
 }
 // A torrent sharing what it downloaded.
 export type Seeding = {
@@ -680,6 +692,7 @@ export type Downloads = {
   seeding: Seeding[]
   // The port the torrent client listens on, once it's started (0 before).
   torrentPort: number
+  torrentVpn: TorrentVPN
   schedule: SpeedSchedule
   speedNow: SpeedNow
   priority: QueuePriority

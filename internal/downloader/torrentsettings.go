@@ -3,6 +3,7 @@ package downloader
 import (
 	"context"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/yeixio/boxoffice/internal/store"
@@ -21,6 +22,12 @@ const (
 	// SettingTorrentEither takes a torrent over a Usenet release of the
 	// same quality; unset, Usenet goes first.
 	SettingTorrentEither = "torrents_no_preference"
+	// SettingTorrentNoVPN lets torrents run with no VPN; unset, they wait
+	// for one.
+	SettingTorrentNoVPN = "torrents_vpn_off"
+	// SettingTorrentVPNNetwork names the VPN's network (tun0, wg0); unset,
+	// any VPN's network will do.
+	SettingTorrentVPNNetwork = "torrents_vpn_interface"
 )
 
 // Defaults until someone says otherwise.
@@ -61,6 +68,24 @@ type TorrentSettings struct {
 	// PreferUsenet ranks a Usenet release above a torrent of the same
 	// quality and preferences.
 	PreferUsenet bool `json:"preferUsenet"`
+	// VPN keeps torrents to a VPN: with none connected, or the internet
+	// reached without it, they wait, seeding too, and every connection is
+	// tied to the VPN's address. On unless someone turns it off.
+	VPN bool `json:"vpn"`
+	// VPNNetwork is the VPN's network, such as wg0; "" finds it.
+	VPNNetwork string `json:"vpnNetwork"`
+}
+
+// CleanNetwork is a network name trimmed, or "" when it isn't one Linux
+// allows.
+func CleanNetwork(s string) string {
+	s = strings.TrimSpace(s)
+	if len(s) > 15 || strings.ContainsFunc(s, func(r rune) bool {
+		return !(r >= 'a' && r <= 'z' || r >= 'A' && r <= 'Z' || r >= '0' && r <= '9' || r == '.' || r == '-' || r == '_')
+	}) {
+		return ""
+	}
+	return s
 }
 
 // SeedGoal is how long a torrent seeds: ratio, or time, whichever is met
@@ -75,7 +100,7 @@ func LoadTorrentSettings(ctx context.Context, st *store.Store) (TorrentSettings,
 		Active: DefaultTorrents, MinSeeders: DefaultMinSeeders, PreferUsenet: true}
 	vals := map[string]string{}
 	for _, k := range []string{SettingTorrents, SettingTorrentPort, SettingTorrentRatio, SettingTorrentSeedHours, SettingTorrentUpload,
-		SettingTorrentActive, SettingTorrentSeeders, SettingTorrentEither} {
+		SettingTorrentActive, SettingTorrentSeeders, SettingTorrentEither, SettingTorrentNoVPN, SettingTorrentVPNNetwork} {
 		v, err := st.Setting(ctx, k)
 		if err != nil {
 			return s, err
@@ -84,6 +109,8 @@ func LoadTorrentSettings(ctx context.Context, st *store.Store) (TorrentSettings,
 	}
 	s.Enabled = vals[SettingTorrents] == "1"
 	s.PreferUsenet = vals[SettingTorrentEither] != "1"
+	s.VPN = vals[SettingTorrentNoVPN] != "1"
+	s.VPNNetwork = CleanNetwork(vals[SettingTorrentVPNNetwork])
 	if n, err := strconv.Atoi(vals[SettingTorrentPort]); err == nil && n > 0 && n < 65536 {
 		s.Port = n
 	}
@@ -122,14 +149,16 @@ func SaveTorrentSettings(ctx context.Context, st *store.Store, s TorrentSettings
 		upload = strconv.FormatInt(min(s.UploadLimit, maxUploadKB), 10)
 	}
 	for k, v := range map[string]string{
-		SettingTorrents:         flag(s.Enabled),
-		SettingTorrentPort:      strconv.Itoa(port),
-		SettingTorrentRatio:     strconv.FormatFloat(min(max(s.SeedRatio, 0), maxSeedRatio), 'f', -1, 64),
-		SettingTorrentSeedHours: strconv.Itoa(min(max(s.SeedHours, 0), maxSeedHours)),
-		SettingTorrentUpload:    upload,
-		SettingTorrentActive:    strconv.Itoa(min(max(s.Active, 1), maxTorrentsAtOnce)),
-		SettingTorrentSeeders:   strconv.Itoa(min(max(s.MinSeeders, 0), maxMinSeeders)),
-		SettingTorrentEither:    flag(!s.PreferUsenet),
+		SettingTorrents:          flag(s.Enabled),
+		SettingTorrentPort:       strconv.Itoa(port),
+		SettingTorrentRatio:      strconv.FormatFloat(min(max(s.SeedRatio, 0), maxSeedRatio), 'f', -1, 64),
+		SettingTorrentSeedHours:  strconv.Itoa(min(max(s.SeedHours, 0), maxSeedHours)),
+		SettingTorrentUpload:     upload,
+		SettingTorrentActive:     strconv.Itoa(min(max(s.Active, 1), maxTorrentsAtOnce)),
+		SettingTorrentSeeders:    strconv.Itoa(min(max(s.MinSeeders, 0), maxMinSeeders)),
+		SettingTorrentEither:     flag(!s.PreferUsenet),
+		SettingTorrentNoVPN:      flag(!s.VPN),
+		SettingTorrentVPNNetwork: CleanNetwork(s.VPNNetwork),
 	} {
 		if err := st.SetSetting(ctx, k, v); err != nil {
 			return err

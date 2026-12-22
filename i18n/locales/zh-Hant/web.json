@@ -1518,7 +1518,15 @@
       "uploadHint": "保持 0 表示不限速。下載遵循上方的限速和時間表。",
       "port": "連接埠",
       "portHint": "其他人的種子應用程式透過此連接埠連到 Box Office（TCP 和 UDP）。在路由器上轉送它可加快下載。變更在 Box Office 重新啟動後生效。",
-      "listening": "正在監聽連接埠 {{port}}。"
+      "listening": "正在監聽連接埠 {{port}}。",
+      "vpn": "僅透過 VPN",
+      "vpnHint": "沒有連線 VPN，或不經 VPN 就能連上網際網路時，種子會等待，做種也會停止。每個種子連線都綁定在 VPN 上，所以 VPN 中斷時不會有任何資料從你自己的位址送出。",
+      "vpnOff": "關閉：種子使用你自己的網路連線，所有分享者都能看到你的位址。",
+      "vpnUp": "正透過 {{network}} 上的 VPN（{{ip}}）。",
+      "vpnDown": "種子正在等待：{{why}}",
+      "vpnNetwork": "VPN 網路",
+      "vpnNetworkHint": "留空則自動尋找（tun0、wg0 等），也可填寫你的 VPN 建立的網路名稱。",
+      "vpnNetworkPlaceholder": "自動尋找"
     }
   },
   "move": {
@@ -1796,7 +1804,9 @@
       "checking": "正在檢查檔案",
       "held": "等待中",
       "stop": "停止做種"
-    }
+    },
+    "vpnWaiting": "種子正在等待 VPN：{{why}}",
+    "vpnSettings": "種子設定"
   },
   "req": {
     "tabs": {

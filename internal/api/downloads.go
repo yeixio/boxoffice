@@ -3,6 +3,7 @@ package api
 import (
 	"cmp"
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
@@ -298,8 +299,12 @@ func (s *Server) downloads(w http.ResponseWriter, r *http.Request) error {
 	if err != nil {
 		return err
 	}
+	torrentVPN, err := s.Downloads.VPNStatus(ctx)
+	if err != nil {
+		return err
+	}
 	out := map[string]any{
-		"torrents": torrents, "seeding": seeding, "torrentPort": s.Downloads.TorrentPort(),
+		"torrents": torrents, "seeding": seeding, "torrentPort": s.Downloads.TorrentPort(), "torrentVpn": torrentVPN,
 		"schedule": sched, "speedNow": speedNow, "priority": priority,
 		"settings": set, "queue": queue, "history": history, "speed": live.Speed, "servers": live.Servers,
 		"newsServers": enabled, "folder": folder, "cap": dataCap, "historyTotal": historyTotal, "historyHidden": historyHidden,
@@ -467,9 +472,29 @@ func (s *Server) saveDownloadSettings(w http.ResponseWriter, r *http.Request) er
 }
 
 func (s *Server) saveTorrentSettings(w http.ResponseWriter, r *http.Request) error {
-	var in downloader.TorrentSettings
-	if err := readJSON(r, &in); err != nil {
+	body, err := io.ReadAll(io.LimitReader(r.Body, 1<<20))
+	if err != nil {
 		return err
+	}
+	var in downloader.TorrentSettings
+	var vpn struct {
+		VPN *bool `json:"vpn"`
+	}
+	if err := json.Unmarshal(body, &in); err != nil {
+		return errorf(http.StatusBadRequest, "that isn't JSON: "+err.Error())
+	}
+	json.Unmarshal(body, &vpn)
+	if vpn.VPN == nil {
+		// Left out, keeping torrents to a VPN stays as it was: it's never
+		// turned off by a client that doesn't know of it.
+		cur, err := downloader.LoadTorrentSettings(r.Context(), s.Store)
+		if err != nil {
+			return err
+		}
+		in.VPN, in.VPNNetwork = cur.VPN, cur.VPNNetwork
+	}
+	if in.VPNNetwork != "" && downloader.CleanNetwork(in.VPNNetwork) == "" {
+		return errorf(http.StatusBadRequest, fmt.Sprintf("%q isn't a network's name; it's like wg0 or tun0", in.VPNNetwork))
 	}
 	if in.Port < 1 || in.Port > 65535 {
 		return errorf(http.StatusBadRequest, "the port must be a number from 1 to 65535")
@@ -483,6 +508,7 @@ func (s *Server) saveTorrentSettings(w http.ResponseWriter, r *http.Request) err
 	if err := downloader.SaveTorrentSettings(r.Context(), s.Store, in); err != nil {
 		return err
 	}
+	s.Downloads.ForgetVPN()
 	s.Downloads.Wake()
 	return s.downloads(w, r)
 }

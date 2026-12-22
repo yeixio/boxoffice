@@ -1608,7 +1608,15 @@
       "uploadHint": "Jätä 0, jos rajaa ei ole. Lataaminen noudattaa yllä olevaa nopeusrajaa ja aikataulua.",
       "port": "Portti",
       "portHint": "Tästä muiden torrent-sovellukset tavoittavat Box Officen, TCP ja UDP. Ohjaa se reitittimessä nopeampia latauksia varten. Muutos tulee voimaan, kun Box Office käynnistyy uudelleen.",
-      "listening": "Kuuntelee porttia {{port}}."
+      "listening": "Kuuntelee porttia {{port}}.",
+      "vpn": "Vain VPN:n kautta",
+      "vpnHint": "Torrentit odottavat, kun VPN ei ole yhdistetty tai internetiin päästään ilman sitä, ja myös jakaminen pysähtyy. Jokainen torrent-yhteys on sidottu VPN:ään, joten sen katketessa mitään ei lähde omasta osoitteestasi.",
+      "vpnOff": "Pois: torrentit käyttävät omaa internetyhteyttäsi, ja kaikki jakajat näkevät osoitteesi.",
+      "vpnUp": "Kulkee VPN:n kautta verkossa {{network}} ({{ip}}).",
+      "vpnDown": "Torrentit odottavat: {{why}}",
+      "vpnNetwork": "VPN-verkko",
+      "vpnNetworkHint": "Jätä tyhjäksi, niin se löydetään (tun0, wg0 ja vastaavat), tai anna VPN:si luoman verkon nimi.",
+      "vpnNetworkPlaceholder": "löydetään itse"
     }
   },
   "move": {
@@ -1893,7 +1901,9 @@
       "checking": "Tarkistaa tiedostojaan",
       "held": "Odottaa",
       "stop": "Lopeta jakaminen"
-    }
+    },
+    "vpnWaiting": "Torrentit odottavat VPN:ää: {{why}}",
+    "vpnSettings": "Torrent-asetukset"
   },
   "req": {
     "tabs": {

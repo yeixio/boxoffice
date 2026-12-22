@@ -1608,7 +1608,15 @@
       "uploadHint": "La stå på 0 for ingen grense. Nedlasting følger fartsgrensen og timeplanen over.",
       "port": "Port",
       "portHint": "Der andres torrentapper når Box Office, TCP og UDP. Videresend den i ruteren for raskere nedlastinger. En endring gjelder når Box Office starter på nytt.",
-      "listening": "Lytter på port {{port}}."
+      "listening": "Lytter på port {{port}}.",
+      "vpn": "Bare gjennom VPN",
+      "vpnHint": "Torrenter venter så lenge ingen VPN er tilkoblet eller internett nås uten den, og seedingen stopper også. Hver torrenttilkobling er bundet til VPN-en, så faller den ut, går ingenting ut fra din egen adresse.",
+      "vpnOff": "Av: torrenter bruker din egen internettforbindelse, og alle som deler dem, ser adressen din.",
+      "vpnUp": "Går gjennom VPN-en på {{network}} ({{ip}}).",
+      "vpnDown": "Torrenter venter: {{why}}",
+      "vpnNetwork": "VPN-nettverk",
+      "vpnNetworkHint": "La stå tomt for å finne det (tun0, wg0 og lignende), eller skriv det VPN-en din lager.",
+      "vpnNetworkPlaceholder": "finnes av seg selv"
     }
   },
   "move": {
@@ -1893,7 +1901,9 @@
       "checking": "Sjekker filene sine",
       "held": "Venter",
       "stop": "Stopp seeding"
-    }
+    },
+    "vpnWaiting": "Torrenter venter på VPN-en: {{why}}",
+    "vpnSettings": "Torrentinnstillinger"
   },
   "req": {
     "tabs": {
