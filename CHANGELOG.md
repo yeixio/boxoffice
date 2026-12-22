@@ -4,6 +4,10 @@ What changed in Box Office, newest first. The format follows [Keep a Changelog](
 
 ## Unreleased
 
+### Added
+
+- **Audiobook narrators and lengths.** The Audiobooks pages now say who reads each audiobook and how long it runs, on the book's cover in an author's list and in its window, and an abridged reading is marked as one. The search box on an author's page finds books by narrator too. Box Office finds the audiobook in Audible's catalogue by title and author, then takes its narrators and length from [Audnexus](https://github.com/laxamentumtech/audnexus), the free service Audiobookshelf uses, and keeps what Audible said when Audnexus can't answer. Only books wanted as audiobooks or already on disk are looked up, in the background, a second apart, and again each month or when the author is refreshed. Audiobooks on disk are also timed with ffprobe, all their files together, so a book's window says how long your copy runs and warns when it's well short of the audiobook (parts missing, or an abridged copy); when Audible doesn't know a book, the narrator comes from the files' own tags. `BOXOFFICE_AUDIBLE_URL` picks another region's catalogue (`https://api.audible.co.uk`) or `off`; `BOXOFFICE_AUDNEXUS_URL=off` uses Audible's catalogue only. API: books carry `asin`, `narrators`, `minutes`, `abridged` and `diskSeconds`.
+
 ## [0.2.0] - 2026-12-21
 
 Six weeks of work since 0.1.0: scores from IMDb, Rotten Tomatoes and Metacritic, where to watch, second copies, space saver and clean-up rules, followed lists, home videos and photos, single sign-on and passkeys, the phone app with push notifications, PostgreSQL, subtitles, moving titles to a new drive, and many fixes.

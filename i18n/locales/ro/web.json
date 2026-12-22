@@ -853,7 +853,11 @@
     "editions_other": "{{count}} de ediții",
     "lookFor": "Caută-l",
     "lookingFor": "Se caută",
-    "alsoLooks": "Box Office caută și singur cărțile dorite, câteva pe oră."
+    "alsoLooks": "Box Office caută și singur cărțile dorite, câteva pe oră.",
+    "readBy": "Citită de {{names}}",
+    "abridged": "Prescurtată",
+    "copyRuns": "durată {{length}}",
+    "copyShort": "Copia de pe disc durează {{have}}, mult mai puțin decât cele {{full}} ale cărții audio. Poate lipsesc părți sau e o lectură prescurtată."
   },
   "discover": {
     "sub": "Ce e popular și ce urmează, plus mai multe ca ce ai deja.",

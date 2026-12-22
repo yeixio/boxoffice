@@ -807,7 +807,11 @@
     "editions_other": "{{count}} baskı",
     "lookFor": "Ara",
     "lookingFor": "Aranıyor",
-    "alsoLooks": "Box Office istenen kitapları kendisi de arar, saatte birkaç tane."
+    "alsoLooks": "Box Office istenen kitapları kendisi de arar, saatte birkaç tane.",
+    "readBy": "Seslendiren: {{names}}",
+    "abridged": "Kısaltılmış",
+    "copyRuns": "süre {{length}}",
+    "copyShort": "Diskteki kopya {{have}} sürüyor, sesli kitabın {{full}} süresinden çok daha kısa. Bazı bölümleri eksik olabilir ya da kısaltılmış bir okuma olabilir."
   },
   "discover": {
     "sub": "Popüler olanlar, yakında gelenler ve sahip olduklarınıza benzer daha fazlası.",

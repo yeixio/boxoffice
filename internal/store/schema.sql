@@ -449,7 +449,16 @@ CREATE TABLE IF NOT EXISTS books (
 	want_ebook     INTEGER NOT NULL DEFAULT 0,
 	want_audiobook INTEGER NOT NULL DEFAULT 0,
 	series         TEXT NOT NULL DEFAULT '',   -- the series or collection it's part of, The Lord of the Rings
-	series_pos     TEXT NOT NULL DEFAULT ''    -- its place in it: 1, 2, 1-3 for an omnibus, or blank
+	series_pos     TEXT NOT NULL DEFAULT '',   -- its place in it: 1, 2, 1-3 for an omnibus, or blank
+	-- The audiobook's details: from Audible's catalogue and Audnexus, and
+	-- from the copy on disk.
+	asin           TEXT NOT NULL DEFAULT '',   -- Audible's id for the audiobook, B002V0QK4C
+	narrators      TEXT NOT NULL DEFAULT '',   -- who reads it, one per line
+	runtime_min    INTEGER NOT NULL DEFAULT 0, -- how long it runs, in minutes
+	abridged       INTEGER NOT NULL DEFAULT 0,
+	audio_at       BIGINT NOT NULL DEFAULT 0,  -- when those were last looked up
+	disk_seconds   BIGINT NOT NULL DEFAULT 0,  -- how long the copy on disk runs
+	disk_size      BIGINT NOT NULL DEFAULT 0   -- the copy's size when it was timed, to time it again when it changes
 );
 CREATE INDEX IF NOT EXISTS books_author ON books (author_id);
 

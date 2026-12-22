@@ -761,7 +761,11 @@
     "editions_other": "{{count}} edisi",
     "lookFor": "Cari",
     "lookingFor": "Sedang mencari",
-    "alsoLooks": "Box Office juga mencari sendiri buku yang dikehendaki, beberapa setiap jam."
+    "alsoLooks": "Box Office juga mencari sendiri buku yang dikehendaki, beberapa setiap jam.",
+    "readBy": "Dibacakan oleh {{names}}",
+    "abridged": "Ringkasan",
+    "copyRuns": "tempoh {{length}}",
+    "copyShort": "Salinan pada cakera berdurasi {{have}}, jauh lebih pendek daripada {{full}} buku audio itu. Mungkin ada bahagian yang tiada, atau ia bacaan ringkasan."
   },
   "discover": {
     "sub": "Apa yang popular dan akan datang, dan lebih banyak seperti yang anda miliki.",

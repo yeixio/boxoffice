@@ -899,7 +899,11 @@
     "editions_other": "{{count}} vydání",
     "lookFor": "Vyhledat",
     "lookingFor": "Hledá se",
-    "alsoLooks": "Box Office hledá chtěné knihy i sám, několik za hodinu."
+    "alsoLooks": "Box Office hledá chtěné knihy i sám, několik za hodinu.",
+    "readBy": "Čte {{names}}",
+    "abridged": "Zkrácená verze",
+    "copyRuns": "délka {{length}}",
+    "copyShort": "Kopie na disku trvá {{have}}, což je mnohem méně než {{full}} audioknihy. Možná jí chybí části, nebo jde o zkrácenou verzi."
   },
   "discover": {
     "sub": "Co je populární a co se chystá, a další podobné tomu, co máte.",

@@ -853,7 +853,11 @@
     "editions_other": "{{count}} edizioni",
     "lookFor": "Cercalo",
     "lookingFor": "Ricerca in corso",
-    "alsoLooks": "Box Office cerca anche da solo i libri voluti, qualcuno ogni ora."
+    "alsoLooks": "Box Office cerca anche da solo i libri voluti, qualcuno ogni ora.",
+    "readBy": "Letto da {{names}}",
+    "abridged": "Ridotto",
+    "copyRuns": "dura {{length}}",
+    "copyShort": "La copia sul disco dura {{have}}, molto meno delle {{full}} dell'audiolibro. Forse mancano delle parti, o è una lettura ridotta."
   },
   "discover": {
     "sub": "Cosa è popolare e in arrivo, e altro simile a ciò che hai.",

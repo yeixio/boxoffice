@@ -853,7 +853,11 @@
     "editions_other": "{{count}} edições",
     "lookFor": "Procurar",
     "lookingFor": "Procurando",
-    "alsoLooks": "O Box Office também procura sozinho os livros desejados, alguns por hora."
+    "alsoLooks": "O Box Office também procura sozinho os livros desejados, alguns por hora.",
+    "readBy": "Narrado por {{names}}",
+    "abridged": "Resumido",
+    "copyRuns": "dura {{length}}",
+    "copyShort": "A cópia no disco dura {{have}}, bem menos que as {{full}} do audiolivro. Podem faltar partes, ou pode ser uma leitura resumida."
   },
   "discover": {
     "sub": "O que está em alta e chegando, e mais do que você já tem.",

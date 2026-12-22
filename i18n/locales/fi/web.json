@@ -807,7 +807,11 @@
     "editions_other": "{{count}} painosta",
     "lookFor": "Etsi sitä",
     "lookingFor": "Etsitään",
-    "alsoLooks": "Box Office etsii toivottuja kirjoja myös itse, muutaman tunnissa."
+    "alsoLooks": "Box Office etsii toivottuja kirjoja myös itse, muutaman tunnissa.",
+    "readBy": "Lukijana {{names}}",
+    "abridged": "Lyhennetty",
+    "copyRuns": "kesto {{length}}",
+    "copyShort": "Levyllä oleva kopio kestää {{have}}, paljon vähemmän kuin äänikirjan {{full}}. Siitä voi puuttua osia, tai se on lyhennetty luenta."
   },
   "discover": {
     "sub": "Mikä on suosittua ja tulossa, ja lisää samanlaista kuin mitä sinulla on.",

@@ -761,7 +761,11 @@
     "editions_other": "{{count}} ấn bản",
     "lookFor": "Tìm nó",
     "lookingFor": "Đang tìm",
-    "alsoLooks": "Box Office cũng tự tìm những sách cần, vài cuốn mỗi giờ."
+    "alsoLooks": "Box Office cũng tự tìm những sách cần, vài cuốn mỗi giờ.",
+    "readBy": "Người đọc: {{names}}",
+    "abridged": "Bản rút gọn",
+    "copyRuns": "dài {{length}}",
+    "copyShort": "Bản trên ổ đĩa dài {{have}}, ngắn hơn nhiều so với {{full}} của sách nói. Có thể thiếu phần, hoặc đây là bản đọc rút gọn."
   },
   "discover": {
     "sub": "Những gì đang thịnh hành và sắp ra mắt, và thêm nhiều thứ giống những gì bạn có.",
