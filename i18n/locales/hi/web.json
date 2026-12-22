@@ -1616,7 +1616,14 @@
       "vpnDown": "टॉरेंट इंतज़ार कर रहे हैं: {{why}}",
       "vpnNetwork": "VPN नेटवर्क",
       "vpnNetworkHint": "ढूँढने के लिए खाली छोड़ें (tun0, wg0 और ऐसे), या वह नाम लिखें जो आपका VPN बनाता है।",
-      "vpnNetworkPlaceholder": "अपने-आप मिलता है"
+      "vpnNetworkPlaceholder": "अपने-आप मिलता है",
+      "vpnActive": "VPN चालू",
+      "vpnInactive": "कोई VPN नहीं",
+      "vpnSeen": "दूसरे टॉरेंट उपयोगकर्ता {{ip}} देखते हैं।",
+      "vpnSeenIn": "दूसरे टॉरेंट उपयोगकर्ता {{country}} में {{ip}} देखते हैं।",
+      "vpnSeenProblem": "पर इसके ज़रिए जाँच विफल रही: {{why}}",
+      "vpnChecked": "जाँचा गया {{when}}",
+      "vpnCheck": "अभी जाँचें"
     }
   },
   "move": {

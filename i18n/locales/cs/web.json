@@ -1796,7 +1796,14 @@
       "vpnDown": "Torrenty čekají: {{why}}",
       "vpnNetwork": "Síť VPN",
       "vpnNetworkHint": "Nechte prázdné a najde se (tun0, wg0 a podobné), nebo zadejte tu, kterou vytváří vaše VPN.",
-      "vpnNetworkPlaceholder": "najde se sama"
+      "vpnNetworkPlaceholder": "najde se sama",
+      "vpnActive": "VPN aktivní",
+      "vpnInactive": "Žádná VPN",
+      "vpnSeen": "Ostatní uživatelé torrentů vidí {{ip}}.",
+      "vpnSeenIn": "Ostatní uživatelé torrentů vidí {{ip}} (země: {{country}}).",
+      "vpnSeenProblem": "Ale zkouška přes ni selhala: {{why}}",
+      "vpnChecked": "Zkontrolováno {{when}}",
+      "vpnCheck": "Zkontrolovat"
     }
   },
   "move": {

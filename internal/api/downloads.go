@@ -42,6 +42,7 @@ func (s *Server) downloadRoutes() []route {
 		{"POST /api/v1/downloads/nzb/add", true, s.addCheckedNZB},
 		{"PUT /api/v1/downloads/settings", true, s.saveDownloadSettings},
 		{"PUT /api/v1/downloads/torrents", true, s.saveTorrentSettings},
+		{"POST /api/v1/downloads/torrents/vpn", true, s.checkVPN},
 		{"POST /api/v1/downloads/torrent", true, s.addTorrent},
 		{"POST /api/v1/downloads/seeding/{id}/stop", true, act(func(r *http.Request, id int64) error { return badRequest(s.Downloads.StopSeeding(r.Context(), id)) })},
 		{"PUT /api/v1/downloads/cap", true, s.saveDataCap},
@@ -511,6 +512,16 @@ func (s *Server) saveTorrentSettings(w http.ResponseWriter, r *http.Request) err
 	s.Downloads.ForgetVPN()
 	s.Downloads.Wake()
 	return s.downloads(w, r)
+}
+
+// checkVPN looks for the VPN torrents keep to, and what address the
+// internet sees through it, now.
+func (s *Server) checkVPN(w http.ResponseWriter, r *http.Request) error {
+	v, err := s.Downloads.CheckVPN(r.Context())
+	if err != nil {
+		return err
+	}
+	return writeJSON(w, http.StatusOK, v)
 }
 
 // addTorrent queues a .torrent file sent as the body, or a magnet link

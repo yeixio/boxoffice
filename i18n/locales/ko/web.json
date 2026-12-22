@@ -1526,7 +1526,14 @@
       "vpnDown": "토렌트 대기 중: {{why}}",
       "vpnNetwork": "VPN 네트워크",
       "vpnNetworkHint": "비워 두면 찾아냅니다(tun0, wg0 등). VPN이 만드는 네트워크 이름을 적어도 됩니다.",
-      "vpnNetworkPlaceholder": "자동으로 찾음"
+      "vpnNetworkPlaceholder": "자동으로 찾음",
+      "vpnActive": "VPN 켜짐",
+      "vpnInactive": "VPN 없음",
+      "vpnSeen": "다른 토렌트 사용자에게는 {{ip}}가 보입니다.",
+      "vpnSeenIn": "다른 토렌트 사용자에게는 {{ip}}({{country}})가 보입니다.",
+      "vpnSeenProblem": "하지만 VPN을 통한 확인이 실패했습니다: {{why}}",
+      "vpnChecked": "{{when}}에 확인함",
+      "vpnCheck": "지금 확인"
     }
   },
   "move": {

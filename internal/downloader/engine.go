@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"io/fs"
 	"log/slog"
+	"net/netip"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -61,6 +62,9 @@ type Engine struct {
 	TorrentConfig func(torrent.Config) torrent.Config
 	// FindVPN finds the VPN torrents keep to; unset, torrent.FindVPN.
 	FindVPN func(network string) (torrent.VPN, error)
+	// SeenAs asks what address the internet sees through the VPN; unset,
+	// torrent.SeenAs.
+	SeenAs func(ctx context.Context, from netip.Addr) (torrent.Seen, error)
 
 	tor   torrents
 	meter meter

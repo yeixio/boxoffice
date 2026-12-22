@@ -42,6 +42,26 @@ that way. So by default torrents only run through a VPN:
   VPN's address. Some VPN providers forward a port for you; set **Port** to
   that one.
 
+The **Torrents** card shows a green check while the VPN is active, with the
+network it found and the address other torrent users see (and its country),
+which Box Office asks Cloudflare (`1.1.1.1/cdn-cgi/trace`) for through the
+VPN every 15 minutes. **Check now** looks again at once. A red cross says
+what's missing.
+
+### VPN services
+
+Any VPN that gives the computer (or the container) a network of its own
+works: NordVPN, ProtonVPN, Mullvad, Surfshark, ExpressVPN, Private Internet
+Access, CyberGhost, Windscribe, IVPN and the rest, through their own app,
+plain OpenVPN or WireGuard, or gluetun. Their networks are found by name;
+if yours has another, type it under **VPN network** (`ip link` lists them).
+
+Most VPN services don't forward a port to you (NordVPN, ExpressVPN,
+Surfshark and Mullvad don't; ProtonVPN and Private Internet Access do).
+Without one, torrents still work: Box Office reaches out to other people,
+but people who can't take connections either can't reach it, so some
+torrents are slower.
+
 On Kubernetes, a [gluetun](https://github.com/qdm12/gluetun) sidecar in the
 Box Office pod gives the whole pod a `tun0` (OpenVPN) or `wg0` (WireGuard)
 and a firewall of its own. Note that Usenet, metadata and everything else

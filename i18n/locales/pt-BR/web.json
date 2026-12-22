@@ -1706,7 +1706,14 @@
       "vpnDown": "Os torrents estão esperando: {{why}}",
       "vpnNetwork": "Rede da VPN",
       "vpnNetworkHint": "Deixe em branco para encontrá-la (tun0, wg0 e parecidas), ou informe a que sua VPN cria.",
-      "vpnNetworkPlaceholder": "encontrada sozinha"
+      "vpnNetworkPlaceholder": "encontrada sozinha",
+      "vpnActive": "VPN ativa",
+      "vpnInactive": "Sem VPN",
+      "vpnSeen": "Outros usuários de torrent veem {{ip}}.",
+      "vpnSeenIn": "Outros usuários de torrent veem {{ip}}, em {{country}}.",
+      "vpnSeenProblem": "Mas um teste por ela falhou: {{why}}",
+      "vpnChecked": "Verificado {{when}}",
+      "vpnCheck": "Verificar agora"
     }
   },
   "move": {

@@ -1,7 +1,11 @@
 package torrent
 
 import (
+	"context"
 	"errors"
+	"io"
+	"net/http"
+	"net/http/httptest"
 	"net/netip"
 	"strings"
 	"testing"
@@ -64,5 +68,24 @@ func TestFindVPN(t *testing.T) {
 				t.Fatalf("got %v %v, want %s", v, err, c.want)
 			}
 		})
+	}
+}
+
+func TestSeenAs(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		io.WriteString(w, "fl=1\nh=1.1.1.1\nip=203.0.113.9\nts=1\nloc=nl\nwarp=off\n")
+	}))
+	defer srv.Close()
+	old := traceURL
+	traceURL = srv.URL
+	t.Cleanup(func() { traceURL = old })
+	s, err := SeenAs(context.Background(), netip.MustParseAddr("127.0.0.1"))
+	if err != nil || s.IP.String() != "203.0.113.9" || s.Country != "NL" {
+		t.Fatalf("%+v %v", s, err)
+	}
+	traceURL = srv.URL + "/nope"
+	srv.Config.Handler = http.NotFoundHandler()
+	if _, err := SeenAs(context.Background(), netip.Addr{}); err == nil {
+		t.Fatal("no error for a 404")
 	}
 }

@@ -1976,7 +1976,14 @@
       "vpnDown": "ملفات التورنت في الانتظار: {{why}}",
       "vpnNetwork": "شبكة الـ VPN",
       "vpnNetworkHint": "اتركه فارغًا ليُعثر عليها (tun0 وwg0 وما شابه)، أو اكتب اسم الشبكة التي ينشئها الـ VPN.",
-      "vpnNetworkPlaceholder": "يُعثر عليها تلقائيًا"
+      "vpnNetworkPlaceholder": "يُعثر عليها تلقائيًا",
+      "vpnActive": "الـ VPN نشط",
+      "vpnInactive": "لا يوجد VPN",
+      "vpnSeen": "يرى مستخدمو التورنت الآخرون {{ip}}.",
+      "vpnSeenIn": "يرى مستخدمو التورنت الآخرون {{ip}} في {{country}}.",
+      "vpnSeenProblem": "لكن فشلت تجربة عبره: {{why}}",
+      "vpnChecked": "فُحص {{when}}",
+      "vpnCheck": "افحص الآن"
     }
   },
   "move": {

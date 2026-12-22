@@ -1526,7 +1526,14 @@
       "vpnDown": "種子正在等待：{{why}}",
       "vpnNetwork": "VPN 網路",
       "vpnNetworkHint": "留空則自動尋找（tun0、wg0 等），也可填寫你的 VPN 建立的網路名稱。",
-      "vpnNetworkPlaceholder": "自動尋找"
+      "vpnNetworkPlaceholder": "自動尋找",
+      "vpnActive": "VPN 已啟用",
+      "vpnInactive": "沒有 VPN",
+      "vpnSeen": "其他種子使用者看到的是 {{ip}}。",
+      "vpnSeenIn": "其他種子使用者看到的是 {{ip}}（{{country}}）。",
+      "vpnSeenProblem": "但透過它的檢查失敗了：{{why}}",
+      "vpnChecked": "檢查於 {{when}}",
+      "vpnCheck": "立即檢查"
     }
   },
   "move": {

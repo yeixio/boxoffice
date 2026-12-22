@@ -300,6 +300,9 @@ func TestTorrentsKeepToTheVPN(t *testing.T) {
 	vpn := &fakeVPN{}
 	vpn.set("", errors.New("no VPN is connected"))
 	e.FindVPN = vpn.find
+	e.SeenAs = func(_ context.Context, from netip.Addr) (torrent.Seen, error) {
+		return torrent.Seen{IP: netip.MustParseAddr("203.0.113.7"), Country: "NL"}, nil
+	}
 	ctx := context.Background()
 	if p := e.TorrentVPNProblem(TorrentSettings{VPN: true}); p == "" {
 		t.Fatal("no problem without a VPN")
@@ -326,6 +329,9 @@ func TestTorrentsKeepToTheVPN(t *testing.T) {
 	d = waitFor(t, st, d.ID, store.DownloadCompleted, store.DownloadFailed)
 	if d.Status != store.DownloadCompleted {
 		t.Fatalf("failed: %s", d.Message)
+	}
+	if s, err := e.CheckVPN(ctx); err != nil || s.Problem != "" || s.Network != "wg0" || s.SeenIP != "203.0.113.7" || s.SeenCountry != "NL" || s.CheckedAt == nil {
+		t.Fatalf("check %+v %v", s, err)
 	}
 	e.tor.mu.Lock()
 	first := e.tor.c

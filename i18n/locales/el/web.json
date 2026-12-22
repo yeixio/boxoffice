@@ -1616,7 +1616,14 @@
       "vpnDown": "Τα torrent περιμένουν: {{why}}",
       "vpnNetwork": "Δίκτυο VPN",
       "vpnNetworkHint": "Αφήστε το κενό για να βρεθεί (tun0, wg0 κ.λπ.) ή γράψτε αυτό που δημιουργεί το VPN σας.",
-      "vpnNetworkPlaceholder": "βρίσκεται μόνο του"
+      "vpnNetworkPlaceholder": "βρίσκεται μόνο του",
+      "vpnActive": "VPN ενεργό",
+      "vpnInactive": "Χωρίς VPN",
+      "vpnSeen": "Οι άλλοι χρήστες torrent βλέπουν {{ip}}.",
+      "vpnSeenIn": "Οι άλλοι χρήστες torrent βλέπουν {{ip}}, σε {{country}}.",
+      "vpnSeenProblem": "Αλλά μια δοκιμή μέσω αυτού απέτυχε: {{why}}",
+      "vpnChecked": "Ελέγχθηκε {{when}}",
+      "vpnCheck": "Έλεγχος τώρα"
     }
   },
   "move": {

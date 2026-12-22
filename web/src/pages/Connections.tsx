@@ -4,8 +4,8 @@
 import { Trans, useTranslation } from 'react-i18next'
 import { useState, type ReactNode } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { AlertTriangle, CircleCheck, Pencil, Plus, Trash2 } from 'lucide-react'
-import { del, get, post, put, type AutoSearch, type Connections as ConnectionsData, type DataCapSettings, type DownloadClient, type IndexerCaps, type Indexer, type IndexerState, type TorrentSettings, type UsenetServer } from '../api'
+import { AlertTriangle, CircleCheck, CircleX, Pencil, Plus, Trash2 } from 'lucide-react'
+import { del, get, post, put, type AutoSearch, type Connections as ConnectionsData, type DataCapSettings, type DownloadClient, type IndexerCaps, type Indexer, type IndexerState, type TorrentSettings, type TorrentVPN, type UsenetServer } from '../api'
 import { bytes, clock, gb, when } from '../format'
 import { formatList, formatLocale } from '../i18n'
 import { Badge, Button, Card, ErrorNote, Field, Input, Modal, Select, Toggle } from '../ui'
@@ -135,6 +135,52 @@ export function DownloadSettings() {
 
 // ---- torrents ----
 
+function countryName(code?: string): string {
+  if (!code) return ''
+  try {
+    return new Intl.DisplayNames([formatLocale()], { type: 'region' }).of(code) ?? code
+  } catch {
+    return code
+  }
+}
+
+// VPNCheck shows whether torrents go through the VPN: a green check with
+// the address other torrent users see, or a red cross and why not.
+function VPNCheck({ v }: { v: TorrentVPN }) {
+  const qc = useQueryClient()
+  const { t } = useTranslation()
+  const check = useMutation({
+    mutationFn: () => post<TorrentVPN>('/downloads/torrents/vpn'),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['downloads'] }),
+  })
+  const now = check.data ?? v
+  const ok = !now.problem
+  return (
+    <div className={'rounded-md border px-3 py-2 text-sm ' + (ok ? 'border-ok/40 bg-ok/10' : 'border-bad/40 bg-bad/10')} role="status">
+      <div className="flex flex-wrap items-start gap-2">
+        {ok ? <CircleCheck className="mt-0.5 size-5 shrink-0 text-ok" aria-hidden /> : <CircleX className="mt-0.5 size-5 shrink-0 text-bad" aria-hidden />}
+        <div className="min-w-0 flex-1">
+          <p className="font-medium">{ok ? t('conn.tor.vpnActive') : t('conn.tor.vpnInactive')}</p>
+          <p className="text-muted">
+            {ok ? t('conn.tor.vpnUp', { network: now.network, ip: now.ip }) : t('conn.tor.vpnDown', { why: now.problem })}
+          </p>
+          {ok && now.seenIp && (
+            <p className="text-muted">
+              {now.seenCountry ? t('conn.tor.vpnSeenIn', { ip: now.seenIp, country: countryName(now.seenCountry) }) : t('conn.tor.vpnSeen', { ip: now.seenIp })}
+            </p>
+          )}
+          {ok && now.seenProblem && <p className="text-bad">{t('conn.tor.vpnSeenProblem', { why: now.seenProblem })}</p>}
+          {now.checkedAt && <p className="text-xs text-muted">{t('conn.tor.vpnChecked', { when: when(now.checkedAt) })}</p>}
+        </div>
+        <Button busy={check.isPending} onClick={() => check.mutate()}>
+          {t('conn.tor.vpnCheck')}
+        </Button>
+      </div>
+      <ErrorNote error={check.error} />
+    </div>
+  )
+}
+
 export function TorrentSettingsCard() {
   const qc = useQueryClient()
   const { t } = useTranslation()
@@ -178,13 +224,7 @@ export function TorrentSettingsCard() {
         />
         {s.vpn && (
           <>
-            {s.enabled && d.data.torrentVpn && (
-              <p className={'text-sm ' + (d.data.torrentVpn.problem ? 'text-bad' : 'text-ok')} role="status">
-                {d.data.torrentVpn.problem
-                  ? t('conn.tor.vpnDown', { why: d.data.torrentVpn.problem })
-                  : t('conn.tor.vpnUp', { network: d.data.torrentVpn.network, ip: d.data.torrentVpn.ip })}
-              </p>
-            )}
+            {s.enabled && d.data.torrentVpn && <VPNCheck v={d.data.torrentVpn} />}
             <Field label={t('conn.tor.vpnNetwork')} hint={t('conn.tor.vpnNetworkHint')}>
               {(id) => (
                 <div className="flex flex-wrap items-center gap-2">

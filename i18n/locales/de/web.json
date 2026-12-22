@@ -1616,7 +1616,14 @@
       "vpnDown": "Torrents warten: {{why}}",
       "vpnNetwork": "VPN-Netzwerk",
       "vpnNetworkHint": "Leer lassen, um es zu finden (tun0, wg0 und ähnliche), oder das Netzwerk deines VPNs angeben.",
-      "vpnNetworkPlaceholder": "wird selbst gefunden"
+      "vpnNetworkPlaceholder": "wird selbst gefunden",
+      "vpnActive": "VPN aktiv",
+      "vpnInactive": "Kein VPN",
+      "vpnSeen": "Andere Torrent-Nutzer sehen {{ip}}.",
+      "vpnSeenIn": "Andere Torrent-Nutzer sehen {{ip}}, in {{country}}.",
+      "vpnSeenProblem": "Aber ein Test darüber schlug fehl: {{why}}",
+      "vpnChecked": "Geprüft {{when}}",
+      "vpnCheck": "Jetzt prüfen"
     }
   },
   "move": {

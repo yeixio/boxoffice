@@ -1706,7 +1706,14 @@
       "vpnDown": "Torrentele așteaptă: {{why}}",
       "vpnNetwork": "Rețeaua VPN",
       "vpnNetworkHint": "Lasă gol ca să fie găsită (tun0, wg0 și altele), sau scrie-o pe cea creată de VPN-ul tău.",
-      "vpnNetworkPlaceholder": "găsită singură"
+      "vpnNetworkPlaceholder": "găsită singură",
+      "vpnActive": "VPN activ",
+      "vpnInactive": "Fără VPN",
+      "vpnSeen": "Ceilalți utilizatori de torrente văd {{ip}}.",
+      "vpnSeenIn": "Ceilalți utilizatori de torrente văd {{ip}}, în {{country}}.",
+      "vpnSeenProblem": "Dar o probă prin el a eșuat: {{why}}",
+      "vpnChecked": "Verificat {{when}}",
+      "vpnCheck": "Verifică acum"
     }
   },
   "move": {

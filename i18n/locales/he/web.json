@@ -1706,7 +1706,14 @@
       "vpnDown": "הטורנטים ממתינים: {{why}}",
       "vpnNetwork": "רשת ה-VPN",
       "vpnNetworkHint": "השאירו ריק כדי למצוא אותה (tun0, wg0 וכדומה), או כתבו את זו שה-VPN שלכם יוצר.",
-      "vpnNetworkPlaceholder": "נמצאת מעצמה"
+      "vpnNetworkPlaceholder": "נמצאת מעצמה",
+      "vpnActive": "VPN פעיל",
+      "vpnInactive": "אין VPN",
+      "vpnSeen": "משתמשי טורנט אחרים רואים {{ip}}.",
+      "vpnSeenIn": "משתמשי טורנט אחרים רואים {{ip}}, ב{{country}}.",
+      "vpnSeenProblem": "אבל בדיקה דרכו נכשלה: {{why}}",
+      "vpnChecked": "נבדק {{when}}",
+      "vpnCheck": "בדיקה עכשיו"
     }
   },
   "move": {

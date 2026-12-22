@@ -1616,7 +1616,14 @@
       "vpnDown": "Torrents are waiting: {{why}}",
       "vpnNetwork": "VPN network",
       "vpnNetworkHint": "Leave it blank to find it (tun0, wg0 and the like), or name the one your VPN makes.",
-      "vpnNetworkPlaceholder": "found by itself"
+      "vpnNetworkPlaceholder": "found by itself",
+      "vpnActive": "VPN active",
+      "vpnInactive": "No VPN",
+      "vpnSeen": "Other torrent users see {{ip}}.",
+      "vpnSeenIn": "Other torrent users see {{ip}}, in {{country}}.",
+      "vpnSeenProblem": "But a look through it failed: {{why}}",
+      "vpnChecked": "Checked {{when}}",
+      "vpnCheck": "Check now"
     }
   },
   "move": {

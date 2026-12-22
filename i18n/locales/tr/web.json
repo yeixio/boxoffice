@@ -1616,7 +1616,14 @@
       "vpnDown": "Torrentler bekliyor: {{why}}",
       "vpnNetwork": "VPN ağı",
       "vpnNetworkHint": "Bulunması için boş bırakın (tun0, wg0 ve benzerleri) ya da VPN'inizin oluşturduğu ağın adını yazın.",
-      "vpnNetworkPlaceholder": "kendiliğinden bulunur"
+      "vpnNetworkPlaceholder": "kendiliğinden bulunur",
+      "vpnActive": "VPN etkin",
+      "vpnInactive": "VPN yok",
+      "vpnSeen": "Diğer torrent kullanıcıları {{ip}} adresini görüyor.",
+      "vpnSeenIn": "Diğer torrent kullanıcıları {{ip}} adresini görüyor ({{country}}).",
+      "vpnSeenProblem": "Ancak üzerinden yapılan deneme başarısız oldu: {{why}}",
+      "vpnChecked": "Denetlendi: {{when}}",
+      "vpnCheck": "Şimdi denetle"
     }
   },
   "move": {

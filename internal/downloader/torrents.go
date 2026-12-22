@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"net/netip"
 	"os"
 	"path/filepath"
 	"slices"
@@ -64,7 +65,17 @@ type torrents struct {
 	vpn    torrent.VPN
 	vpnErr error
 	vpnAt  time.Time
+	// seen is how the internet last saw a connection through the VPN at
+	// seenFor, and when; seeing while a look is under way.
+	seen    torrent.Seen
+	seenFor netip.Addr
+	seenErr error
+	seenAt  time.Time
+	seeing  bool
 }
+
+// seenRecheck is how long a look at the address torrents show holds.
+const seenRecheck = 15 * time.Minute
 
 // vpnRecheck is how long a look for the VPN holds.
 var vpnRecheck = 10 * time.Second
@@ -110,6 +121,50 @@ type TorrentVPN struct {
 	IP      string `json:"ip,omitempty"`
 	// Problem says why torrents wait for it, or "".
 	Problem string `json:"problem,omitempty"`
+	// SeenIP and SeenCountry are the address, and its country, that the
+	// internet sees through the VPN: what other torrent users see. Empty
+	// until looked at; SeenProblem says why that look failed.
+	SeenIP      string     `json:"seenIp,omitempty"`
+	SeenCountry string     `json:"seenCountry,omitempty"`
+	SeenProblem string     `json:"seenProblem,omitempty"`
+	CheckedAt   *time.Time `json:"checkedAt,omitempty"`
+}
+
+// lookSeen asks, in the background, what address the internet sees
+// through the VPN, when it hasn't been asked for this VPN address lately.
+func (e *Engine) lookSeen(v torrent.VPN, now bool) {
+	e.tor.mu.Lock()
+	if e.tor.seeing || (!now && e.tor.seenFor == v.IP && time.Since(e.tor.seenAt) < seenRecheck) {
+		e.tor.mu.Unlock()
+		return
+	}
+	e.tor.seeing = true
+	e.tor.mu.Unlock()
+	seenAs := e.SeenAs
+	if seenAs == nil {
+		seenAs = torrent.SeenAs
+	}
+	s, err := seenAs(context.Background(), v.IP)
+	if err != nil {
+		e.Log.Warn("couldn't tell what address torrents show through the VPN", "err", err)
+	}
+	e.tor.mu.Lock()
+	e.tor.seen, e.tor.seenErr, e.tor.seenFor, e.tor.seenAt, e.tor.seeing = s, err, v.IP, time.Now(), false
+	e.tor.mu.Unlock()
+}
+
+// CheckVPN looks for the VPN afresh, and asks what address the internet
+// sees through it, waiting for the answer.
+func (e *Engine) CheckVPN(ctx context.Context) (TorrentVPN, error) {
+	ts, err := LoadTorrentSettings(ctx, e.Store)
+	if err != nil {
+		return TorrentVPN{}, err
+	}
+	e.ForgetVPN()
+	if v, err := e.torrentVPN(ts); err == nil {
+		e.lookSeen(v, true)
+	}
+	return e.vpnStatus(ts, false), nil
 }
 
 // VPNStatus looks for the VPN torrents keep to.
@@ -121,14 +176,32 @@ func (e *Engine) VPNStatus(ctx context.Context) (TorrentVPN, error) {
 	if !ts.Enabled || !ts.VPN {
 		return TorrentVPN{Required: ts.VPN}, nil
 	}
-	out := TorrentVPN{Required: true}
+	return e.vpnStatus(ts, true), nil
+}
+
+func (e *Engine) vpnStatus(ts TorrentSettings, look bool) TorrentVPN {
+	out := TorrentVPN{Required: ts.VPN}
 	v, err := e.torrentVPN(ts)
 	if err != nil {
 		out.Problem = err.Error()
-	} else {
-		out.Network, out.IP = v.Interface, v.IP.String()
+		return out
 	}
-	return out, nil
+	out.Network, out.IP = v.Interface, v.IP.String()
+	if look {
+		go e.lookSeen(v, false)
+	}
+	e.tor.mu.Lock()
+	defer e.tor.mu.Unlock()
+	if e.tor.seenFor == v.IP && !e.tor.seenAt.IsZero() {
+		at := e.tor.seenAt
+		out.CheckedAt = &at
+		if e.tor.seenErr != nil {
+			out.SeenProblem = e.tor.seenErr.Error()
+		} else {
+			out.SeenIP, out.SeenCountry = e.tor.seen.IP.String(), e.tor.seen.Country
+		}
+	}
+	return out
 }
 
 // TorrentVPNProblem says why torrents can't be taken now for want of a

@@ -1,12 +1,17 @@
 package torrent
 
 import (
+	"bufio"
+	"context"
 	"errors"
 	"fmt"
+	"io"
 	"net"
+	"net/http"
 	"net/netip"
 	"slices"
 	"strings"
+	"time"
 )
 
 // VPN is the connection a VPN gives this computer: the network it made
@@ -17,9 +22,12 @@ type VPN struct {
 }
 
 // vpnNames start the names VPN apps give the networks they make: OpenVPN
-// and most others (tun, tap), WireGuard (wg), PPTP and L2TP (ppp), macOS
-// (utun), IPsec, NordVPN (nordlynx), ProtonVPN.
-var vpnNames = []string{"tun", "tap", "wg", "ppp", "utun", "ipsec", "nordlynx", "proton"}
+// and most apps built on it (tun, tap), WireGuard (wg, also gluetun's,
+// Mullvad's wg0-mullvad and PIA's wgpia0), PPTP and L2TP (ppp), macOS
+// (utun), IPsec, and the apps' own: NordVPN (nordlynx), ProtonVPN (proton0),
+// Surfshark, Mullvad, ExpressVPN, CyberGhost, Windscribe, IVPN.
+var vpnNames = []string{"tun", "tap", "wg", "ppp", "utun", "ipsec", "nordlynx", "proton", "surfshark", "mullvad",
+	"expressvpn", "cyberghost", "windscribe", "ivpn"}
 
 // iface is what FindVPN needs to know of a network.
 type iface struct {
@@ -132,4 +140,60 @@ func FindVPN(name string) (VPN, error) {
 		}
 	}
 	return VPN{}, fmt.Errorf("a VPN is connected (%s), but the internet is reached without it, so torrents would show your own address", found[0].Interface)
+}
+
+// Seen is how the internet sees a connection: its public address, and
+// the country that address is in, as two capital letters, if known.
+type Seen struct {
+	IP      netip.Addr `json:"ip"`
+	Country string     `json:"country,omitempty"`
+}
+
+// traceURL answers with "ip=" and "loc=" lines for whoever asks
+// (Cloudflare's trace page, at its address so no name is looked up first).
+// Swapped in tests.
+var traceURL = "https://1.1.1.1/cdn-cgi/trace"
+
+// SeenAs asks, through a connection from the address from (the VPN's),
+// what address the internet sees: the one other torrent users see.
+func SeenAs(ctx context.Context, from netip.Addr) (Seen, error) {
+	d := &net.Dialer{Timeout: 10 * time.Second}
+	if from.IsValid() {
+		d.LocalAddr = &net.TCPAddr{IP: from.AsSlice()}
+	}
+	tr := &http.Transport{DialContext: d.DialContext, TLSHandshakeTimeout: 10 * time.Second, Proxy: nil}
+	defer tr.CloseIdleConnections()
+	ctx, cancel := context.WithTimeout(ctx, 20*time.Second)
+	defer cancel()
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, traceURL, nil)
+	if err != nil {
+		return Seen{}, err
+	}
+	res, err := (&http.Client{Transport: tr}).Do(req)
+	if err != nil {
+		return Seen{}, fmt.Errorf("couldn't reach the internet through the VPN: %w", err)
+	}
+	defer res.Body.Close()
+	if res.StatusCode != http.StatusOK {
+		return Seen{}, fmt.Errorf("asking what address the internet sees answered %s", res.Status)
+	}
+	var out Seen
+	sc := bufio.NewScanner(io.LimitReader(res.Body, 16<<10))
+	for sc.Scan() {
+		k, v, _ := strings.Cut(sc.Text(), "=")
+		switch k {
+		case "ip":
+			if a, err := netip.ParseAddr(v); err == nil {
+				out.IP = a.Unmap()
+			}
+		case "loc":
+			if len(v) == 2 && v != "XX" {
+				out.Country = strings.ToUpper(v)
+			}
+		}
+	}
+	if !out.IP.IsValid() {
+		return Seen{}, errors.New("couldn't tell what address the internet sees")
+	}
+	return out, nil
 }
