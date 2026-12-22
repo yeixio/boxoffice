@@ -1514,7 +1514,15 @@
       "uploadHint": "保持 0 表示不限速。下载遵循上方的限速和时间表。",
       "port": "端口",
       "portHint": "其他人的种子应用通过此端口连接 Box Office（TCP 和 UDP）。在路由器上转发它可加快下载。更改在 Box Office 重启后生效。",
-      "listening": "正在监听端口 {{port}}。"
+      "listening": "正在监听端口 {{port}}。",
+      "vpn": "仅通过 VPN",
+      "vpnHint": "没有连接 VPN，或不经 VPN 就能访问互联网时，种子会等待，做种也会停止。每个种子连接都绑定在 VPN 上，所以 VPN 断开时不会有任何数据从你自己的地址发出。",
+      "vpnOff": "关闭：种子使用你自己的网络连接，所有共享者都能看到你的地址。",
+      "vpnUp": "正通过 {{network}} 上的 VPN（{{ip}}）。",
+      "vpnDown": "种子正在等待：{{why}}",
+      "vpnNetwork": "VPN 网络",
+      "vpnNetworkHint": "留空则自动查找（tun0、wg0 等），也可填写你的 VPN 创建的网络名。",
+      "vpnNetworkPlaceholder": "自动查找"
     }
   },
   "move": {
@@ -1792,7 +1800,9 @@
       "checking": "正在检查文件",
       "held": "等待中",
       "stop": "停止做种"
-    }
+    },
+    "vpnWaiting": "种子正在等待 VPN：{{why}}",
+    "vpnSettings": "种子设置"
   },
   "req": {
     "tabs": {

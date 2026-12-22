@@ -1694,7 +1694,15 @@
       "uploadHint": "Lasă 0 pentru fără limită. Descărcarea urmează limita de viteză și programul de mai sus.",
       "port": "Port",
       "portHint": "Pe aici aplicațiile torrent ale altora ajung la Box Office, TCP și UDP. Redirecționează-l în router pentru descărcări mai rapide. O schimbare se aplică la repornirea Box Office.",
-      "listening": "Ascultă pe portul {{port}}."
+      "listening": "Ascultă pe portul {{port}}.",
+      "vpn": "Doar printr-un VPN",
+      "vpnHint": "Torrentele așteaptă cât timp niciun VPN nu e conectat sau internetul e atins fără el, iar distribuirea se oprește și ea. Fiecare conexiune torrent e legată de VPN, așa că dacă acesta cade, nimic nu pleacă de la adresa ta.",
+      "vpnOff": "Oprit: torrentele folosesc conexiunea ta la internet și toți cei care le distribuie îți văd adresa.",
+      "vpnUp": "Trece prin VPN pe {{network}} ({{ip}}).",
+      "vpnDown": "Torrentele așteaptă: {{why}}",
+      "vpnNetwork": "Rețeaua VPN",
+      "vpnNetworkHint": "Lasă gol ca să fie găsită (tun0, wg0 și altele), sau scrie-o pe cea creată de VPN-ul tău.",
+      "vpnNetworkPlaceholder": "găsită singură"
     }
   },
   "move": {
@@ -1986,7 +1994,9 @@
       "checking": "Își verifică fișierele",
       "held": "Așteaptă",
       "stop": "Oprește distribuirea"
-    }
+    },
+    "vpnWaiting": "Torrentele așteaptă VPN-ul: {{why}}",
+    "vpnSettings": "Setări torrente"
   },
   "req": {
     "tabs": {

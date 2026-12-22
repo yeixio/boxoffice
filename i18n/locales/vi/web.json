@@ -1514,7 +1514,15 @@
       "uploadHint": "Để 0 nếu không giới hạn. Việc tải xuống theo giới hạn tốc độ và lịch ở trên.",
       "port": "Cổng",
       "portHint": "Nơi ứng dụng torrent của người khác kết nối tới Box Office, TCP và UDP. Chuyển tiếp nó trên router để tải nhanh hơn. Thay đổi có hiệu lực khi Box Office khởi động lại.",
-      "listening": "Đang nghe trên cổng {{port}}."
+      "listening": "Đang nghe trên cổng {{port}}.",
+      "vpn": "Chỉ qua VPN",
+      "vpnHint": "Torrent sẽ chờ khi chưa có VPN kết nối hoặc internet được truy cập mà không qua nó, và việc chia sẻ cũng dừng. Mọi kết nối torrent đều gắn với VPN, nên nếu nó rớt thì không gì đi ra từ địa chỉ của bạn.",
+      "vpnOff": "Tắt: torrent dùng kết nối internet của chính bạn, và mọi người chia sẻ đều thấy địa chỉ của bạn.",
+      "vpnUp": "Đang đi qua VPN trên {{network}} ({{ip}}).",
+      "vpnDown": "Torrent đang chờ: {{why}}",
+      "vpnNetwork": "Mạng VPN",
+      "vpnNetworkHint": "Để trống để tự tìm (tun0, wg0 và tương tự), hoặc nhập tên mạng mà VPN của bạn tạo.",
+      "vpnNetworkPlaceholder": "tự tìm"
     }
   },
   "move": {
@@ -1792,7 +1800,9 @@
       "checking": "Đang kiểm tra tệp",
       "held": "Đang chờ",
       "stop": "Dừng chia sẻ"
-    }
+    },
+    "vpnWaiting": "Torrent đang chờ VPN: {{why}}",
+    "vpnSettings": "Cài đặt torrent"
   },
   "req": {
     "tabs": {

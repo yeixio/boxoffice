@@ -1604,7 +1604,15 @@
       "uploadHint": "Laat op 0 voor geen limiet. Downloaden volgt de snelheidslimiet en het schema hierboven.",
       "port": "Poort",
       "portHint": "Waar de torrent-apps van anderen Box Office bereiken, TCP en UDP. Stuur hem door in je router voor snellere downloads. Een wijziging werkt na een herstart van Box Office.",
-      "listening": "Luistert op poort {{port}}."
+      "listening": "Luistert op poort {{port}}.",
+      "vpn": "Alleen via een VPN",
+      "vpnHint": "Torrents wachten zolang er geen VPN verbonden is of internet zonder VPN bereikt wordt, en seeden stopt ook. Elke torrentverbinding is aan de VPN gebonden, dus als die wegvalt gaat er niets via je eigen adres.",
+      "vpnOff": "Uit: torrents gebruiken je eigen internetverbinding en iedereen die ze deelt ziet je adres.",
+      "vpnUp": "Gaat via de VPN op {{network}} ({{ip}}).",
+      "vpnDown": "Torrents wachten: {{why}}",
+      "vpnNetwork": "VPN-netwerk",
+      "vpnNetworkHint": "Laat leeg om het te vinden (tun0, wg0 en dergelijke), of noem het netwerk dat je VPN maakt.",
+      "vpnNetworkPlaceholder": "vanzelf gevonden"
     }
   },
   "move": {
@@ -1889,7 +1897,9 @@
       "checking": "Controleert zijn bestanden",
       "held": "Wacht",
       "stop": "Stoppen met seeden"
-    }
+    },
+    "vpnWaiting": "Torrents wachten op de VPN: {{why}}",
+    "vpnSettings": "Torrentinstellingen"
   },
   "req": {
     "tabs": {

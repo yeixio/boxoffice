@@ -1514,7 +1514,15 @@
       "uploadHint": "Biarkan 0 untuk tiada had. Muat turun mengikut had kelajuan dan jadual di atas.",
       "port": "Port",
       "portHint": "Tempat aplikasi torrent orang lain mencapai Box Office, TCP dan UDP. Majukannya pada penghala untuk muat turun lebih pantas. Perubahan berkuat kuasa apabila Box Office dimulakan semula.",
-      "listening": "Mendengar pada port {{port}}."
+      "listening": "Mendengar pada port {{port}}.",
+      "vpn": "Hanya melalui VPN",
+      "vpnHint": "Torrent menunggu selagi tiada VPN disambungkan atau internet dicapai tanpanya, dan perkongsian juga berhenti. Setiap sambungan torrent terikat pada VPN, jadi jika ia terputus tiada apa keluar dari alamat anda sendiri.",
+      "vpnOff": "Mati: torrent menggunakan sambungan internet anda sendiri, dan semua yang berkongsinya melihat alamat anda.",
+      "vpnUp": "Melalui VPN pada {{network}} ({{ip}}).",
+      "vpnDown": "Torrent sedang menunggu: {{why}}",
+      "vpnNetwork": "Rangkaian VPN",
+      "vpnNetworkHint": "Biarkan kosong supaya ia ditemui (tun0, wg0 dan seumpamanya), atau tulis yang dibuat VPN anda.",
+      "vpnNetworkPlaceholder": "ditemui sendiri"
     }
   },
   "move": {
@@ -1792,7 +1800,9 @@
       "checking": "Memeriksa failnya",
       "held": "Menunggu",
       "stop": "Henti berkongsi"
-    }
+    },
+    "vpnWaiting": "Torrent menunggu VPN: {{why}}",
+    "vpnSettings": "Tetapan torrent"
   },
   "req": {
     "tabs": {

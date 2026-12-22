@@ -57,6 +57,90 @@ type torrents struct {
 	jobs map[int64]*torrentJob
 	// fetching holds the downloads fetching a torrent now.
 	fetching map[int64]bool
+	// resumed is set once the torrents seeding before the client last
+	// stopped are seeding again; resuming while that's under way.
+	resumed, resuming bool
+	// vpn is the last look for the VPN, and when.
+	vpn    torrent.VPN
+	vpnErr error
+	vpnAt  time.Time
+}
+
+// vpnRecheck is how long a look for the VPN holds.
+var vpnRecheck = 10 * time.Second
+
+// torrentVPN finds the VPN torrents must keep to, looking again at most
+// every vpnRecheck.
+func (e *Engine) torrentVPN(ts TorrentSettings) (torrent.VPN, error) {
+	e.tor.mu.Lock()
+	defer e.tor.mu.Unlock()
+	if time.Since(e.tor.vpnAt) < vpnRecheck {
+		return e.tor.vpn, e.tor.vpnErr
+	}
+	find := e.FindVPN
+	if find == nil {
+		find = torrent.FindVPN
+	}
+	v, err := find(ts.VPNNetwork)
+	if (err == nil) != (e.tor.vpnErr == nil) || v != e.tor.vpn {
+		if err != nil {
+			e.Log.Warn("torrents wait for the VPN", "why", err)
+		} else {
+			e.Log.Info("torrents go through the VPN", "network", v.Interface, "address", v.IP.String())
+		}
+	}
+	e.tor.vpn, e.tor.vpnErr, e.tor.vpnAt = v, err, time.Now()
+	return v, err
+}
+
+// ForgetVPN has the next look for the VPN look afresh, as after its
+// settings change.
+func (e *Engine) ForgetVPN() {
+	e.tor.mu.Lock()
+	e.tor.vpnAt = time.Time{}
+	e.tor.mu.Unlock()
+}
+
+// TorrentVPN says how torrents stand with the VPN, for the Downloads page.
+type TorrentVPN struct {
+	// Required is the setting: torrents keep to a VPN.
+	Required bool `json:"required"`
+	// Network and IP are the VPN's, when it's connected.
+	Network string `json:"network,omitempty"`
+	IP      string `json:"ip,omitempty"`
+	// Problem says why torrents wait for it, or "".
+	Problem string `json:"problem,omitempty"`
+}
+
+// VPNStatus looks for the VPN torrents keep to.
+func (e *Engine) VPNStatus(ctx context.Context) (TorrentVPN, error) {
+	ts, err := LoadTorrentSettings(ctx, e.Store)
+	if err != nil {
+		return TorrentVPN{}, err
+	}
+	if !ts.Enabled || !ts.VPN {
+		return TorrentVPN{Required: ts.VPN}, nil
+	}
+	out := TorrentVPN{Required: true}
+	v, err := e.torrentVPN(ts)
+	if err != nil {
+		out.Problem = err.Error()
+	} else {
+		out.Network, out.IP = v.Interface, v.IP.String()
+	}
+	return out, nil
+}
+
+// TorrentVPNProblem says why torrents can't be taken now for want of a
+// VPN, or "".
+func (e *Engine) TorrentVPNProblem(ts TorrentSettings) string {
+	if !ts.VPN {
+		return ""
+	}
+	if _, err := e.torrentVPN(ts); err != nil {
+		return err.Error()
+	}
+	return ""
 }
 
 // TorrentRelease is what a torrent release brings besides its download.
@@ -150,6 +234,18 @@ func (e *Engine) torrentClient(ts TorrentSettings) (*torrent.Client, error) {
 		return e.tor.c, nil
 	}
 	cfg := torrent.Config{Port: ts.Port, Log: e.Log}
+	if ts.VPN {
+		e.tor.mu.Unlock()
+		v, err := e.torrentVPN(ts)
+		e.tor.mu.Lock()
+		if err != nil {
+			return nil, fmt.Errorf("torrents wait for the VPN: %w", err)
+		}
+		if e.tor.c != nil {
+			return e.tor.c, nil
+		}
+		cfg.Bind = v.IP
+	}
 	if e.TorrentConfig != nil {
 		cfg = e.TorrentConfig(cfg)
 	}
@@ -157,7 +253,7 @@ func (e *Engine) torrentClient(ts TorrentSettings) (*torrent.Client, error) {
 	if err != nil {
 		return nil, err
 	}
-	e.Log.Info("torrent client started", "port", c.Port())
+	e.Log.Info("torrent client started", "port", c.Port(), "bound to", cfg.Bind.String())
 	e.tor.c = c
 	return c, nil
 }
@@ -211,6 +307,22 @@ func (e *Engine) startTorrents(ctx context.Context, wg *sync.WaitGroup) {
 	if err != nil {
 		return
 	}
+	// With a VPN asked for, torrents wait while it's down. Should its
+	// address change, or the setting, the client starts again on the new
+	// one once nothing is fetching; until then everything waits.
+	restart := false
+	if !held && ts.VPN {
+		v, err := e.torrentVPN(ts)
+		e.tor.mu.Lock()
+		c := e.tor.c
+		e.tor.mu.Unlock()
+		switch {
+		case err != nil:
+			held = true
+		case c != nil && c.Bind() != v.IP:
+			held, restart = true, true
+		}
+	}
 	e.tor.mu.Lock()
 	if e.tor.c != nil {
 		e.tor.c.SetLimits(sp.Limit*1024, ts.UploadLimit*1024)
@@ -236,7 +348,28 @@ func (e *Engine) startTorrents(ctx context.Context, wg *sync.WaitGroup) {
 			}
 		}
 		e.mu.Unlock()
+		e.tor.mu.Lock()
+		resuming := e.tor.resuming
+		e.tor.mu.Unlock()
+		if restart && fetching == 0 && !resuming {
+			e.Log.Info("the VPN's address changed; the torrent client starts again on the new one")
+			e.closeTorrents()
+		}
 		return
+	}
+	e.tor.mu.Lock()
+	resume := !e.tor.resumed && !e.tor.resuming
+	e.tor.resuming = e.tor.resuming || resume
+	e.tor.mu.Unlock()
+	if resume {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			ok := e.resumeSeeding(ctx)
+			e.tor.mu.Lock()
+			e.tor.resuming, e.tor.resumed = false, ok
+			e.tor.mu.Unlock()
+		}()
 	}
 	if fetching >= ts.Active {
 		return
@@ -685,21 +818,25 @@ func seededEnough(ts TorrentSettings, rec store.Torrent) string {
 	return ""
 }
 
-// resumeSeeding adds back, at start, the torrents that were seeding when
-// Box Office stopped. Each is checked first, which reads its files, so
-// they're taken one at a time in the background.
-func (e *Engine) resumeSeeding(ctx context.Context) {
+// resumeSeeding adds back, at start or once the client starts again,
+// the torrents that were seeding when it stopped; false if it couldn't.
+// Each is checked first, which reads its files, so they're taken one at a
+// time in the background.
+func (e *Engine) resumeSeeding(ctx context.Context) bool {
 	list, err := e.Store.Torrents(ctx, store.TorrentSeeding)
-	if err != nil || len(list) == 0 {
-		return
+	if err != nil {
+		return false
+	}
+	if len(list) == 0 {
+		return true
 	}
 	ts, err := LoadTorrentSettings(ctx, e.Store)
 	if err != nil {
-		return
+		return false
 	}
 	for _, rec := range list {
 		if ctx.Err() != nil {
-			return
+			return false
 		}
 		if why := seededEnough(ts, rec); why != "" || rec.Folder == "" {
 			e.removeTorrentFolder(rec)
@@ -713,7 +850,7 @@ func (e *Engine) resumeSeeding(ctx context.Context) {
 		c, err := e.torrentClient(ts)
 		if err != nil {
 			e.Log.Warn("couldn't start the torrent client to seed again", "err", err)
-			return
+			return false
 		}
 		j, err := e.openTorrent(ctx, nil, c, rec)
 		if err != nil {
@@ -734,6 +871,7 @@ func (e *Engine) resumeSeeding(ctx context.Context) {
 		e.tor.mu.Unlock()
 		e.Wake()
 	}
+	return true
 }
 
 // closeTorrents saves every torrent's numbers and stops the client, as Box
@@ -748,6 +886,7 @@ func (e *Engine) closeTorrents() {
 	c := e.tor.c
 	e.tor.c = nil
 	e.tor.jobs = map[int64]*torrentJob{}
+	e.tor.resumed = false
 	e.tor.mu.Unlock()
 	if c != nil {
 		c.Close()

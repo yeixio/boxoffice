@@ -332,7 +332,7 @@ Yes. `GET /api/v1/stats`, with the API key in an `X-Api-Key` header, gives a sho
 <details>
 <summary><b>Does it do torrents?</b></summary>
 
-Yes, built in, beside Usenet, and off until you turn it on in **Settings → Downloads → Torrents**. Box Office searches your Torznab indexers, downloads torrents itself, seeds them for a while and files them like any other download. Handing them to qBittorrent or Deluge isn't done yet. See [Torrents](docs/torrents.md).
+Yes, built in, beside Usenet, and off until you turn it on in **Settings → Downloads → Torrents**. Box Office searches your Torznab indexers, downloads torrents itself, seeds them for a while and files them like any other download. By default they only run through a VPN. Handing them to qBittorrent or Deluge isn't done yet. See [Torrents](docs/torrents.md).
 </details>
 
 <details>

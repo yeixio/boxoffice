@@ -13,6 +13,8 @@ import (
 	"io"
 	"log/slog"
 	"math"
+	"net"
+	"net/netip"
 	"os"
 	"path/filepath"
 	"strings"
@@ -36,7 +38,11 @@ type Config struct {
 	// Local keeps to the computer: no DHT, no port forwarding, no
 	// trackers' help finding peers beyond what's given. For tests.
 	Local bool
-	Log   *slog.Logger
+	// Bind, when set, keeps every connection to this address, a VPN's
+	// (see FindVPN): peers, trackers and the DHT. Should the VPN drop,
+	// nothing goes out another way. Only IPv4 is used then.
+	Bind netip.Addr
+	Log  *slog.Logger
 }
 
 // Client runs every torrent.
@@ -46,6 +52,7 @@ type Client struct {
 	log      *slog.Logger
 	mu       sync.Mutex
 	all      map[*Torrent]bool
+	bind     netip.Addr
 }
 
 // New starts a client listening on cfg.Port.
@@ -54,7 +61,7 @@ func New(cfg Config) (*Client, error) {
 	if log == nil {
 		log = slog.New(slog.DiscardHandler)
 	}
-	c := &Client{log: log, all: map[*Torrent]bool{}}
+	c := &Client{log: log, all: map[*Torrent]bool{}, bind: cfg.Bind}
 	tc := torrent.NewDefaultClientConfig()
 	tc.ListenPort = cfg.Port
 	tc.Seed = true
@@ -68,6 +75,19 @@ func New(cfg Config) (*Client, error) {
 	tc.DownloadRateLimiter = c.down
 	tc.UploadRateLimiter = c.up
 	tc.DisableWebtorrent = true
+	if b := cfg.Bind; b.IsValid() {
+		host := b.String()
+		tc.ListenHost = func(string) string { return host }
+		tc.DisableIPv6 = b.Is4()
+		// The router at home can't forward a port to a VPN's address.
+		tc.NoDefaultPortForwarding = true
+		d := &net.Dialer{LocalAddr: &net.TCPAddr{IP: b.AsSlice()}}
+		tc.TrackerDialContext = d.DialContext
+		tc.HTTPDialContext = d.DialContext
+		tc.TrackerListenPacket = func(network, _ string) (net.PacketConn, error) {
+			return net.ListenPacket(network, net.JoinHostPort(host, "0"))
+		}
+	}
 	if cfg.Local {
 		tc.NoDHT = true
 		tc.NoDefaultPortForwarding = true
@@ -95,6 +115,9 @@ func (c *Client) Close() {
 	}
 	c.cl.Close()
 }
+
+// Bind is the address the client keeps to, if any.
+func (c *Client) Bind() netip.Addr { return c.bind }
 
 // Port is the port the client listens on.
 func (c *Client) Port() int { return c.cl.LocalPort() }

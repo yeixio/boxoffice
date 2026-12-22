@@ -1604,7 +1604,15 @@
       "uploadHint": "Lad den stå på 0 for ingen grænse. Download følger hastighedsgrænsen og tidsplanen ovenfor.",
       "port": "Port",
       "portHint": "Hvor andres torrent-apps når Box Office, TCP og UDP. Viderestil den i din router for hurtigere downloads. En ændring virker, når Box Office genstarter.",
-      "listening": "Lytter på port {{port}}."
+      "listening": "Lytter på port {{port}}.",
+      "vpn": "Kun gennem en VPN",
+      "vpnHint": "Torrents venter, så længe ingen VPN er forbundet, eller internettet nås uden den, og seedning stopper også. Hver torrentforbindelse er bundet til VPN'en, så falder den ud, går intet ud fra din egen adresse.",
+      "vpnOff": "Fra: torrents bruger din egen internetforbindelse, og alle, der deler dem, kan se din adresse.",
+      "vpnUp": "Går gennem VPN'en på {{network}} ({{ip}}).",
+      "vpnDown": "Torrents venter: {{why}}",
+      "vpnNetwork": "VPN-netværk",
+      "vpnNetworkHint": "Lad det stå tomt for at finde det (tun0, wg0 og lignende), eller skriv det, din VPN laver.",
+      "vpnNetworkPlaceholder": "findes af sig selv"
     }
   },
   "move": {
@@ -1889,7 +1897,9 @@
       "checking": "Tjekker sine filer",
       "held": "Venter",
       "stop": "Stop seedning"
-    }
+    },
+    "vpnWaiting": "Torrents venter på VPN'en: {{why}}",
+    "vpnSettings": "Torrentindstillinger"
   },
   "req": {
     "tabs": {

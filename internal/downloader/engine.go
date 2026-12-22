@@ -59,6 +59,8 @@ type Engine struct {
 	// TorrentConfig changes how the torrent client is started (tests keep
 	// it to this computer); nil starts it as the settings say.
 	TorrentConfig func(torrent.Config) torrent.Config
+	// FindVPN finds the VPN torrents keep to; unset, torrent.FindVPN.
+	FindVPN func(network string) (torrent.VPN, error)
 
 	tor   torrents
 	meter meter
@@ -928,11 +930,6 @@ func (e *Engine) Run(ctx context.Context) {
 		wg.Wait()
 		e.closeTorrents()
 		e.saveData(context.WithoutCancel(ctx))
-	}()
-	wg.Add(1)
-	go func() {
-		defer wg.Done()
-		e.resumeSeeding(ctx)
 	}()
 	for n := 0; ; n++ {
 		if n%6 == 0 {

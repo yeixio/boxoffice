@@ -60,7 +60,8 @@ func (s *Service) torrents() downloader.TorrentSettings {
 }
 
 // torrentWhyNot says why a torrent release can't be taken, or "": torrents
-// are off, or too few people share it.
+// are off, they keep to a VPN and none is connected, or too few people
+// share it.
 func (s *Service) torrentWhyNot(r Release) string {
 	if !r.IsTorrent() {
 		return ""
@@ -69,6 +70,8 @@ func (s *Service) torrentWhyNot(r Release) string {
 	switch {
 	case !ts.Enabled:
 		return "torrent downloads are off; turn them on in Settings, under Downloads"
+	case s.Engine != nil && s.Engine.TorrentVPNProblem(ts) != "":
+		return "torrents wait for a VPN: " + s.Engine.TorrentVPNProblem(ts)
 	case r.Seeders < ts.MinSeeders:
 		if r.Seeders == 0 {
 			return "nobody is sharing it whole (no seeders)"

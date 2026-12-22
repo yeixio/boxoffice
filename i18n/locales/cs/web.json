@@ -1784,7 +1784,15 @@
       "uploadHint": "Nechte 0 bez limitu. Stahování se řídí limitem rychlosti a rozvrhem výše.",
       "port": "Port",
       "portHint": "Kudy se torrentové aplikace ostatních dostanou k Box Office, TCP i UDP. Přesměrujte ho na routeru pro rychlejší stahování. Změna platí po restartu Box Office.",
-      "listening": "Naslouchá na portu {{port}}."
+      "listening": "Naslouchá na portu {{port}}.",
+      "vpn": "Jen přes VPN",
+      "vpnHint": "Torrenty čekají, dokud není připojena VPN nebo se k internetu jde bez ní, a zastaví se i sdílení. Každé torrentové spojení je vázané na VPN, takže když spadne, nic neodejde z vaší vlastní adresy.",
+      "vpnOff": "Vypnuto: torrenty používají vaše vlastní připojení a každý, kdo je sdílí, vidí vaši adresu.",
+      "vpnUp": "Jde přes VPN na {{network}} ({{ip}}).",
+      "vpnDown": "Torrenty čekají: {{why}}",
+      "vpnNetwork": "Síť VPN",
+      "vpnNetworkHint": "Nechte prázdné a najde se (tun0, wg0 a podobné), nebo zadejte tu, kterou vytváří vaše VPN.",
+      "vpnNetworkPlaceholder": "najde se sama"
     }
   },
   "move": {
@@ -2083,7 +2091,9 @@
       "checking": "Kontroluje své soubory",
       "held": "Čeká",
       "stop": "Ukončit sdílení"
-    }
+    },
+    "vpnWaiting": "Torrenty čekají na VPN: {{why}}",
+    "vpnSettings": "Nastavení torrentů"
   },
   "req": {
     "tabs": {

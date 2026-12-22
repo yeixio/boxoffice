@@ -140,6 +140,7 @@ export function TorrentSettingsCard() {
   const { t } = useTranslation()
   const d = useDownloads()
   const [upload, setUpload] = useState<string | null>(null)
+  const [network, setNetwork] = useState<string | null>(null)
   const save = useMutation({
     mutationFn: (s: Partial<TorrentSettings>) => put('/downloads/torrents', { ...d.data!.torrents, ...s }),
     onSuccess: () => qc.invalidateQueries({ queryKey: ['downloads'] }),
@@ -164,6 +165,40 @@ export function TorrentSettingsCard() {
             </>
           }
         />
+        <Toggle
+          checked={s.vpn}
+          onChange={(v) => save.mutate({ vpn: v })}
+          disabled={save.isPending}
+          label={
+            <>
+              {t('conn.tor.vpn')}
+              <span className="block text-xs text-muted">{s.vpn ? t('conn.tor.vpnHint') : t('conn.tor.vpnOff')}</span>
+            </>
+          }
+        />
+        {s.vpn && (
+          <>
+            {s.enabled && d.data.torrentVpn && (
+              <p className={'text-sm ' + (d.data.torrentVpn.problem ? 'text-bad' : 'text-ok')} role="status">
+                {d.data.torrentVpn.problem
+                  ? t('conn.tor.vpnDown', { why: d.data.torrentVpn.problem })
+                  : t('conn.tor.vpnUp', { network: d.data.torrentVpn.network, ip: d.data.torrentVpn.ip })}
+              </p>
+            )}
+            <Field label={t('conn.tor.vpnNetwork')} hint={t('conn.tor.vpnNetworkHint')}>
+              {(id) => (
+                <div className="flex flex-wrap items-center gap-2">
+                  <Input id={id} value={network ?? s.vpnNetwork} placeholder={t('conn.tor.vpnNetworkPlaceholder')} onChange={(e) => setNetwork(e.target.value)} className="max-w-40" spellCheck={false} autoCapitalize="off" />
+                  {network !== null && network.trim() !== s.vpnNetwork && (
+                    <Button busy={save.isPending} onClick={() => save.mutate({ vpnNetwork: network.trim() }, { onSuccess: () => setNetwork(null) })}>
+                      {t('common.save')}
+                    </Button>
+                  )}
+                </div>
+              )}
+            </Field>
+          </>
+        )}
         <Toggle
           checked={s.preferUsenet}
           onChange={(v) => save.mutate({ preferUsenet: v })}

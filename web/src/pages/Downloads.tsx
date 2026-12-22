@@ -493,6 +493,19 @@ export function Downloads() {
         </div>
       )}
 
+      {data.torrentVpn?.problem &&
+        (data.queue.some((x) => x.protocol === "torrent") ||
+          data.seeding?.length > 0) && (
+          <p
+            className="mb-4 rounded-md border border-bad/40 bg-bad/10 px-3 py-2 text-sm"
+            role="status"
+          >
+            {t("dl.vpnWaiting", { why: data.torrentVpn.problem })}{" "}
+            <Link to="/settings#torrents" className="underline">
+              {t("dl.vpnSettings")}
+            </Link>
+          </p>
+        )}
       <section className="mb-8">
         <div className="mb-3 flex flex-wrap items-center gap-2">
           <h2 className="me-auto font-display text-xl font-semibold">

@@ -1784,7 +1784,15 @@
       "uploadHint": "Zostaw 0, by nie ograniczać. Pobieranie podlega limitowi prędkości i harmonogramowi powyżej.",
       "port": "Port",
       "portHint": "Przez niego aplikacje torrent innych osób łączą się z Box Office, TCP i UDP. Przekieruj go na routerze, by pobierać szybciej. Zmiana działa po ponownym uruchomieniu Box Office.",
-      "listening": "Nasłuchuje na porcie {{port}}."
+      "listening": "Nasłuchuje na porcie {{port}}.",
+      "vpn": "Tylko przez VPN",
+      "vpnHint": "Torrenty czekają, dopóki nie ma połączenia z VPN albo internet jest osiągany bez niego; udostępnianie też staje. Każde połączenie torrent jest związane z VPN, więc gdy padnie, nic nie wychodzi z Twojego adresu.",
+      "vpnOff": "Wyłączone: torrenty używają Twojego łącza i każdy, kto je udostępnia, widzi Twój adres.",
+      "vpnUp": "Przez VPN na {{network}} ({{ip}}).",
+      "vpnDown": "Torrenty czekają: {{why}}",
+      "vpnNetwork": "Sieć VPN",
+      "vpnNetworkHint": "Zostaw puste, by ją znaleźć (tun0, wg0 i podobne), albo wpisz tę, którą tworzy Twój VPN.",
+      "vpnNetworkPlaceholder": "znajdowana sama"
     }
   },
   "move": {
@@ -2083,7 +2091,9 @@
       "checking": "Sprawdza swoje pliki",
       "held": "Czeka",
       "stop": "Zakończ udostępnianie"
-    }
+    },
+    "vpnWaiting": "Torrenty czekają na VPN: {{why}}",
+    "vpnSettings": "Ustawienia torrentów"
   },
   "req": {
     "tabs": {
