@@ -1270,7 +1270,38 @@
     "omdbStep2": "Åbn linket i mailen fra OMDb for at slå nøglen til.",
     "omdbStep3": "Indsæt nøglen fra mailen her, og gem.",
     "omdbKey": "OMDb API-nøgle",
-    "omdbRemove": "Fjern nøgle"
+    "omdbRemove": "Fjern nøgle",
+    "encryption": {
+      "title": "Post-kvante-kryptering",
+      "sub": "Om adressen, du åbnede Box Office på, dine nyhedsservere og dine indeksere bruger det.",
+      "aboutLabel": "Hvad er post-kvante-kryptering?",
+      "about": "Kryptering holder dine downloads og søgninger private på vejen over internettet. Post-kvantekryptering aftaler sine nøgler på en måde, som selv en fremtidig kvantecomputer ikke kan bryde, så trafik, som nogen optager i dag, kan ikke dekrypteres senere. Box Office tilbyder det på hver forbindelse, det laver, og det bruges overalt, hvor den anden side understøtter det.",
+      "checking": "Tjekker…",
+      "state": {
+        "on": "Til",
+        "partly": "Delvist til",
+        "off": "Fra",
+        "unknown": "Kunne ikke tjekke",
+        "none": "Ikke i brug"
+      },
+      "on": "Alt det kontrollerede bruger post-kvantekryptering.",
+      "partly": "Nogle bruger post-kvantekryptering og andre ikke. Box Office tilbyder det altid, så dem, der er markeret Standard, bestemmer: udbyderen af nyhedsserveren eller indekseren, eller den omvendte proxy foran Box Office.",
+      "off": "Ingen af dem bruger post-kvantekryptering endnu. Box Office tilbyder det altid, så den anden side bestemmer. En omvendt proxy eller ingress foran Box Office kan som regel slå det til.",
+      "unknown": "Box Office kunne ikke oprette forbindelse for at kontrollere.",
+      "none": "Der er intet at kontrollere endnu: ingen nyhedsservere eller indeksere, og siden blev åbnet over almindelig http.",
+      "kind": {
+        "current": "Denne adresse",
+        "newsServer": "Nyhedsserver",
+        "indexer": "Indekser"
+      },
+      "pq": "Post-kvante",
+      "classic": "Almindelig",
+      "plain": "Ukrypteret",
+      "plainHint": "Alle undervejs kan se, hvad der går til og fra dem, der er markeret Ikke krypteret. Slå TLS til for dem, hvis udbyderen tilbyder det; nyhedsservere bruger normalt port 563 til det.",
+      "notChecked": "Ikke tjekket",
+      "howTo": "Sådan slår du det til",
+      "learnMore": "Læs mere"
+    }
   },
   "mediaTypes": {
     "music": {

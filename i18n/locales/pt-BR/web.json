@@ -1347,7 +1347,38 @@
     "omdbStep2": "Abra o link no e-mail que o OMDb enviar para ativar a chave.",
     "omdbStep3": "Cole aqui a chave desse e-mail e salve.",
     "omdbKey": "Chave da API do OMDb",
-    "omdbRemove": "Remover chave"
+    "omdbRemove": "Remover chave",
+    "encryption": {
+      "title": "Criptografia pós-quântica",
+      "sub": "Se o endereço em que você abriu o Box Office, seus servidores de notícias e seus indexadores a usam.",
+      "aboutLabel": "O que é criptografia pós-quântica?",
+      "about": "A criptografia mantém seus downloads e buscas privados no caminho pela internet. A criptografia pós-quântica combina suas chaves de um jeito que nem um futuro computador quântico consegue quebrar, então o tráfego gravado hoje não poderá ser decifrado depois. O Box Office a oferece em toda conexão que faz, e ela é usada sempre que o outro lado tem suporte.",
+      "checking": "Verificando…",
+      "state": {
+        "on": "Ativada",
+        "partly": "Ativada em parte",
+        "off": "Desativada",
+        "unknown": "Não foi possível verificar",
+        "none": "Sem uso"
+      },
+      "on": "Tudo o que foi verificado usa criptografia pós-quântica.",
+      "partly": "Alguns usam criptografia pós-quântica e outros não. O Box Office sempre a oferece, então quem decide são os marcados como Padrão: o provedor do servidor de notícias ou do indexador, ou o proxy reverso na frente do Box Office.",
+      "off": "Nenhum deles usa criptografia pós-quântica ainda. O Box Office sempre a oferece, então o outro lado decide. Um proxy reverso ou ingress na frente do Box Office normalmente consegue ativá-la.",
+      "unknown": "O Box Office não conseguiu se conectar para verificar.",
+      "none": "Ainda não há nada para verificar: nenhum servidor de notícias ou indexador, e esta página foi aberta por http simples.",
+      "kind": {
+        "current": "Este endereço",
+        "newsServer": "Servidor de notícias",
+        "indexer": "Indexador"
+      },
+      "pq": "Pós-quântica",
+      "classic": "Padrão",
+      "plain": "Sem criptografia",
+      "plainHint": "Qualquer um no caminho pode ver o que vai e vem dos marcados como Sem criptografia. Ative o TLS para eles se o provedor oferecer; servidores de notícias costumam usar a porta 563.",
+      "notChecked": "Não verificado",
+      "howTo": "Como ativar",
+      "learnMore": "Saiba mais"
+    }
   },
   "mediaTypes": {
     "music": {

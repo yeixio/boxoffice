@@ -1193,7 +1193,38 @@
     "omdbStep2": "Buka pautan dalam e-mel daripada OMDb untuk menghidupkan kunci.",
     "omdbStep3": "Tampal kunci daripada e-mel itu di sini, kemudian simpan.",
     "omdbKey": "Kunci API OMDb",
-    "omdbRemove": "Buang kunci"
+    "omdbRemove": "Buang kunci",
+    "encryption": {
+      "title": "Penyulitan pasca-kuantum",
+      "sub": "Sama ada alamat tempat anda membuka Box Office, pelayan berita dan pengindeks anda menggunakannya.",
+      "aboutLabel": "Apakah penyulitan pasca-kuantum?",
+      "about": "Penyulitan memastikan muat turun dan carian anda kekal peribadi sepanjang perjalanan merentas internet. Penyulitan pasca-kuantum menetapkan kuncinya dengan cara yang tidak dapat dipecahkan walaupun oleh komputer kuantum masa hadapan, jadi trafik yang dirakam hari ini tidak boleh dinyahsulit kemudian. Box Office menawarkannya pada setiap sambungan yang dibuatnya, dan ia digunakan di mana-mana pihak lain menyokongnya.",
+      "checking": "Menyemak…",
+      "state": {
+        "on": "Hidup",
+        "partly": "Hidup sebahagian",
+        "off": "Mati",
+        "unknown": "Tidak dapat menyemak",
+        "none": "Tidak digunakan"
+      },
+      "on": "Semua yang disemak menggunakan penyulitan pasca-kuantum.",
+      "partly": "Sesetengahnya menggunakan penyulitan pasca-kuantum dan sesetengahnya tidak. Box Office sentiasa menawarkannya, jadi yang ditanda Standard yang menentukan: pembekal pelayan berita atau pengindeks, atau proksi songsang di hadapan Box Office.",
+      "off": "Belum ada yang menggunakan penyulitan pasca-kuantum. Box Office sentiasa menawarkannya, jadi pihak lain yang menentukan. Proksi songsang atau ingress di hadapan Box Office biasanya boleh menghidupkannya.",
+      "unknown": "Box Office tidak dapat bersambung untuk menyemak.",
+      "none": "Belum ada apa-apa untuk disemak: tiada pelayan berita atau pengindeks, dan halaman ini dibuka melalui http biasa.",
+      "kind": {
+        "current": "Alamat ini",
+        "newsServer": "Pelayan berita",
+        "indexer": "Pengindeks"
+      },
+      "pq": "Pasca-kuantum",
+      "classic": "Standard",
+      "plain": "Tidak disulitkan",
+      "plainHint": "Sesiapa sahaja di sepanjang laluan boleh melihat apa yang keluar masuk dari yang ditanda Tidak disulitkan. Hidupkan TLS untuknya jika pembekal menawarkannya; pelayan berita biasanya menggunakan port 563.",
+      "notChecked": "Belum disemak",
+      "howTo": "Cara menghidupkannya",
+      "learnMore": "Ketahui lebih lanjut"
+    }
   },
   "mediaTypes": {
     "music": {

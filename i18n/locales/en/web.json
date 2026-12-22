@@ -1270,7 +1270,38 @@
     "omdbStep2": "Open the link in the email OMDb sends you, to turn the key on.",
     "omdbStep3": "Paste the key from that email here, then save.",
     "omdbKey": "OMDb API key",
-    "omdbRemove": "Remove key"
+    "omdbRemove": "Remove key",
+    "encryption": {
+      "title": "Post-quantum encryption",
+      "sub": "Whether the address you opened Box Office at, your news servers and your indexers use it.",
+      "aboutLabel": "What is post-quantum encryption?",
+      "about": "Encryption keeps your downloads and searches private on their way across the internet. Post-quantum encryption agrees on its keys in a way that even a future quantum computer can’t break, so traffic someone records today can’t be decrypted later. Box Office offers it on every connection it makes, and it’s used wherever the other side supports it.",
+      "checking": "Checking…",
+      "state": {
+        "on": "On",
+        "partly": "Partly on",
+        "off": "Off",
+        "unknown": "Couldn’t check",
+        "none": "Not in use"
+      },
+      "on": "Everything checked uses post-quantum encryption.",
+      "partly": "Some of these use post-quantum encryption and some don’t. Box Office always offers it, so those marked Standard decide: the news server or indexer’s provider, or the reverse proxy in front of Box Office.",
+      "off": "None of these use post-quantum encryption yet. Box Office always offers it, so the other side decides. A reverse proxy or ingress in front of Box Office can usually turn it on.",
+      "unknown": "Box Office couldn’t connect to check.",
+      "none": "There’s nothing to check yet: no news servers or indexers, and this page was opened over plain http.",
+      "kind": {
+        "current": "This address",
+        "newsServer": "News server",
+        "indexer": "Indexer"
+      },
+      "pq": "Post-quantum",
+      "classic": "Standard",
+      "plain": "Not encrypted",
+      "plainHint": "Anyone along the way can see what goes to and from those marked Not encrypted. Turn on TLS for them if the provider offers it; news servers usually take it on port 563.",
+      "notChecked": "Not checked",
+      "howTo": "How to turn it on",
+      "learnMore": "Learn more"
+    }
   },
   "mediaTypes": {
     "music": {

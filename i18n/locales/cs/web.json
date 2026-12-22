@@ -1424,7 +1424,38 @@
     "omdbStep2": "Klíč zapnete otevřením odkazu v e-mailu od OMDb.",
     "omdbStep3": "Vložte sem klíč z toho e-mailu a uložte.",
     "omdbKey": "Klíč API OMDb",
-    "omdbRemove": "Odebrat klíč"
+    "omdbRemove": "Odebrat klíč",
+    "encryption": {
+      "title": "Postkvantové šifrování",
+      "sub": "Zda ho používá adresa, na které jste Box Office otevřeli, vaše news servery a indexery.",
+      "aboutLabel": "Co je postkvantové šifrování?",
+      "about": "Šifrování chrání vaše stahování a hledání na cestě internetem. Postkvantové šifrování se na klíčích dohodne tak, že je neprolomí ani budoucí kvantový počítač, takže provoz, který někdo zaznamená dnes, nepůjde později rozšifrovat. Box Office ho nabízí u každého spojení, které navazuje, a používá se všude, kde ho druhá strana podporuje.",
+      "checking": "Kontrola…",
+      "state": {
+        "on": "Zapnuto",
+        "partly": "Částečně zapnuto",
+        "off": "Vypnuto",
+        "unknown": "Nelze ověřit",
+        "none": "Nepoužívá se"
+      },
+      "on": "Vše zkontrolované používá postkvantové šifrování.",
+      "partly": "Některé používají postkvantové šifrování a jiné ne. Box Office ho vždy nabízí, takže rozhodují ty označené jako Standardní: poskytovatel news serveru nebo indexeru, nebo reverzní proxy před Box Office.",
+      "off": "Žádné z nich zatím postkvantové šifrování nepoužívá. Box Office ho vždy nabízí, takže rozhoduje druhá strana. Reverzní proxy nebo ingress před Box Office ho obvykle umí zapnout.",
+      "unknown": "Box Office se nemohl připojit, aby to zkontroloval.",
+      "none": "Zatím není co kontrolovat: žádné news servery ani indexery a tato stránka byla otevřena přes obyčejné http.",
+      "kind": {
+        "current": "Tato adresa",
+        "newsServer": "News server",
+        "indexer": "Indexer"
+      },
+      "pq": "Postkvantové",
+      "classic": "Standardní",
+      "plain": "Nešifrované",
+      "plainHint": "Kdokoli po cestě vidí, co jde do a z těch označených jako Nešifrováno. Zapněte pro ně TLS, pokud ho poskytovatel nabízí; news servery ho obvykle mají na portu 563.",
+      "notChecked": "Neověřeno",
+      "howTo": "Jak ho zapnout",
+      "learnMore": "Další informace"
+    }
   },
   "mediaTypes": {
     "music": {

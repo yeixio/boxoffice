@@ -1270,7 +1270,38 @@
     "omdbStep2": "Åpne lenken i e-posten fra OMDb for å slå på nøkkelen.",
     "omdbStep3": "Lim inn nøkkelen fra e-posten her, og lagre.",
     "omdbKey": "OMDb API-nøkkel",
-    "omdbRemove": "Fjern nøkkel"
+    "omdbRemove": "Fjern nøkkel",
+    "encryption": {
+      "title": "Postkvantekryptering",
+      "sub": "Om adressen du åpnet Box Office på, nyhetsserverne og indekserne dine bruker den.",
+      "aboutLabel": "Hva er postkvantekryptering?",
+      "about": "Kryptering holder nedlastingene og søkene dine private på vei gjennom internett. Postkvantekryptering blir enige om nøklene på en måte som selv en fremtidig kvantedatamaskin ikke kan knekke, så trafikk noen tar opp i dag kan ikke dekrypteres senere. Box Office tilbyr den på hver tilkobling den gjør, og den brukes der den andre siden støtter den.",
+      "checking": "Sjekker…",
+      "state": {
+        "on": "På",
+        "partly": "Delvis på",
+        "off": "Av",
+        "unknown": "Kunne ikke sjekke",
+        "none": "Ikke i bruk"
+      },
+      "on": "Alt som er sjekket bruker postkvantekryptering.",
+      "partly": "Noen bruker postkvantekryptering og noen ikke. Box Office tilbyr den alltid, så de som er merket Standard bestemmer: leverandøren av nyhetsserveren eller indekseren, eller den omvendte proxyen foran Box Office.",
+      "off": "Ingen av dem bruker postkvantekryptering ennå. Box Office tilbyr den alltid, så den andre siden bestemmer. En omvendt proxy eller ingress foran Box Office kan som regel slå den på.",
+      "unknown": "Box Office kunne ikke koble til for å sjekke.",
+      "none": "Det er ingenting å sjekke ennå: ingen nyhetsservere eller indeksere, og denne siden ble åpnet over vanlig http.",
+      "kind": {
+        "current": "Denne adressen",
+        "newsServer": "Nyhetsserver",
+        "indexer": "Indekser"
+      },
+      "pq": "Postkvante",
+      "classic": "Vanlig",
+      "plain": "Ukryptert",
+      "plainHint": "Hvem som helst underveis kan se hva som går til og fra dem som er merket Ikke kryptert. Slå på TLS for dem hvis leverandøren tilbyr det; nyhetsservere bruker vanligvis port 563 til det.",
+      "notChecked": "Ikke sjekket",
+      "howTo": "Slik slår du det på",
+      "learnMore": "Les mer"
+    }
   },
   "mediaTypes": {
     "music": {

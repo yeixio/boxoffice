@@ -1270,7 +1270,38 @@
     "omdbStep2": "Öffne den Link in der E-Mail von OMDb, um den Schlüssel zu aktivieren.",
     "omdbStep3": "Füge den Schlüssel aus dieser E-Mail hier ein und speichere.",
     "omdbKey": "OMDb-API-Schlüssel",
-    "omdbRemove": "Schlüssel entfernen"
+    "omdbRemove": "Schlüssel entfernen",
+    "encryption": {
+      "title": "Post-Quanten-Verschlüsselung",
+      "sub": "Ob die Adresse, unter der du Box Office geöffnet hast, deine Newsserver und deine Indexer sie nutzen.",
+      "aboutLabel": "Was ist Post-Quanten-Verschlüsselung?",
+      "about": "Verschlüsselung schützt deine Downloads und Suchen auf ihrem Weg durchs Internet. Post-Quanten-Verschlüsselung vereinbart ihre Schlüssel so, dass selbst ein künftiger Quantencomputer sie nicht knacken kann. Heute aufgezeichneter Verkehr lässt sich also später nicht entschlüsseln. Box Office bietet sie bei jeder Verbindung an, und sie wird überall genutzt, wo die Gegenseite sie unterstützt.",
+      "checking": "Wird geprüft…",
+      "state": {
+        "on": "An",
+        "partly": "Teilweise an",
+        "off": "Aus",
+        "unknown": "Konnte nicht prüfen",
+        "none": "Nicht genutzt"
+      },
+      "on": "Alles Geprüfte nutzt Post-Quanten-Verschlüsselung.",
+      "partly": "Einige davon nutzen Post-Quanten-Verschlüsselung, andere nicht. Box Office bietet sie immer an, also entscheiden die als Standard markierten: der Anbieter des Newsservers oder Indexers oder der Reverse Proxy vor Box Office.",
+      "off": "Noch nutzt keiner davon Post-Quanten-Verschlüsselung. Box Office bietet sie immer an, also entscheidet die Gegenseite. Ein Reverse Proxy oder Ingress vor Box Office kann sie meist einschalten.",
+      "unknown": "Box Office konnte für die Prüfung keine Verbindung herstellen.",
+      "none": "Noch gibt es nichts zu prüfen: keine Newsserver oder Indexer, und diese Seite wurde über einfaches http geöffnet.",
+      "kind": {
+        "current": "Diese Adresse",
+        "newsServer": "Newsserver",
+        "indexer": "Indexer"
+      },
+      "pq": "Post-Quanten",
+      "classic": "Normal",
+      "plain": "Unverschlüsselt",
+      "plainHint": "Bei den als Nicht verschlüsselt markierten kann jeder unterwegs sehen, was hin- und hergeht. Schalte TLS für sie ein, wenn der Anbieter es anbietet; Newsserver nutzen dafür meist Port 563.",
+      "notChecked": "Nicht geprüft",
+      "howTo": "So schaltest du sie ein",
+      "learnMore": "Mehr erfahren"
+    }
   },
   "mediaTypes": {
     "music": {

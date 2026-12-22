@@ -96,6 +96,16 @@ func Dial(ctx context.Context, srv Server) (*Conn, error) {
 	return c, nil
 }
 
+// KeyExchange is what the TLS handshake agreed on, and false for a
+// connection without TLS.
+func (c *Conn) KeyExchange() (tls.ConnectionState, bool) {
+	tc, ok := c.conn.(*tls.Conn)
+	if !ok {
+		return tls.ConnectionState{}, false
+	}
+	return tc.ConnectionState(), true
+}
+
 func (c *Conn) deadline() { c.conn.SetDeadline(time.Now().Add(c.srv.Timeout)) }
 
 func (c *Conn) auth() error {

@@ -1270,7 +1270,38 @@
     "omdbStep2": "A kulcs bekapcsolásához nyisd meg az OMDb e-mailjében lévő linket.",
     "omdbStep3": "Illeszd be ide az e-mailben kapott kulcsot, és mentsd.",
     "omdbKey": "OMDb API-kulcs",
-    "omdbRemove": "Kulcs eltávolítása"
+    "omdbRemove": "Kulcs eltávolítása",
+    "encryption": {
+      "title": "Posztkvantum titkosítás",
+      "sub": "Használja-e a cím, amelyen a Box Office-t megnyitottad, a hírszervereid és az indexelőid.",
+      "aboutLabel": "Mi az a posztkvantum titkosítás?",
+      "about": "A titkosítás magánjellegűen tartja a letöltéseidet és kereséseidet az interneten keresztül. A kvantumbiztos titkosítás úgy egyezik meg a kulcsokról, hogy még egy jövőbeli kvantumszámítógép sem tudja feltörni, így a ma rögzített forgalmat később sem lehet visszafejteni. A Box Office minden kapcsolatánál felajánlja, és mindenhol használatba kerül, ahol a másik fél támogatja.",
+      "checking": "Ellenőrzés…",
+      "state": {
+        "on": "Be",
+        "partly": "Részben be",
+        "off": "Ki",
+        "unknown": "Nem sikerült ellenőrizni",
+        "none": "Nincs használatban"
+      },
+      "on": "Minden ellenőrzött elem kvantumbiztos titkosítást használ.",
+      "partly": "Némelyik kvantumbiztos titkosítást használ, némelyik nem. A Box Office mindig felajánlja, így a Szabványos jelölésűek döntenek: a hírszerver vagy az indexelő szolgáltatója, vagy a Box Office előtti fordított proxy.",
+      "off": "Egyik sem használ még kvantumbiztos titkosítást. A Box Office mindig felajánlja, így a másik fél dönt. A Box Office előtti fordított proxy vagy ingress általában be tudja kapcsolni.",
+      "unknown": "A Box Office nem tudott csatlakozni az ellenőrzéshez.",
+      "none": "Még nincs mit ellenőrizni: nincs hírszerver vagy indexelő, és ezt az oldalt sima http-n nyitották meg.",
+      "kind": {
+        "current": "Ez a cím",
+        "newsServer": "Hírszerver",
+        "indexer": "Indexelő"
+      },
+      "pq": "Posztkvantum",
+      "classic": "Normál",
+      "plain": "Titkosítatlan",
+      "plainHint": "Útközben bárki láthatja, mi megy a Nem titkosított jelölésűekhez és tőlük. Kapcsold be náluk a TLS-t, ha a szolgáltató kínálja; a hírszerverek általában az 563-as porton fogadják.",
+      "notChecked": "Nincs ellenőrizve",
+      "howTo": "Bekapcsolás",
+      "learnMore": "További információ"
+    }
   },
   "mediaTypes": {
     "music": {

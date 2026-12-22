@@ -1347,7 +1347,38 @@
     "omdbStep2": "Ouvrez le lien de l'e-mail envoyé par OMDb pour activer la clé.",
     "omdbStep3": "Collez ici la clé de cet e-mail, puis enregistrez.",
     "omdbKey": "Clé d'API OMDb",
-    "omdbRemove": "Retirer la clé"
+    "omdbRemove": "Retirer la clé",
+    "encryption": {
+      "title": "Chiffrement post-quantique",
+      "sub": "Si l’adresse où vous avez ouvert Box Office, vos serveurs de news et vos indexeurs l’utilisent.",
+      "aboutLabel": "Qu’est-ce que le chiffrement post-quantique ?",
+      "about": "Le chiffrement protège vos téléchargements et recherches sur leur trajet à travers Internet. Le chiffrement post-quantique convient de ses clés d’une manière que même un futur ordinateur quantique ne peut pas casser : le trafic enregistré aujourd’hui ne pourra pas être déchiffré plus tard. Box Office le propose sur chaque connexion qu’il établit, et il est utilisé partout où l’autre côté le prend en charge.",
+      "checking": "Vérification…",
+      "state": {
+        "on": "Activé",
+        "partly": "Activé en partie",
+        "off": "Désactivé",
+        "unknown": "Vérification impossible",
+        "none": "Non utilisé"
+      },
+      "on": "Tout ce qui a été vérifié utilise le chiffrement post-quantique.",
+      "partly": "Certains utilisent le chiffrement post-quantique, d’autres non. Box Office le propose toujours, donc ceux marqués Standard décident : le fournisseur du serveur de news ou de l’indexeur, ou le proxy inverse devant Box Office.",
+      "off": "Aucun n’utilise encore le chiffrement post-quantique. Box Office le propose toujours, donc c’est l’autre côté qui décide. Un proxy inverse ou un ingress devant Box Office peut généralement l’activer.",
+      "unknown": "Box Office n’a pas pu se connecter pour vérifier.",
+      "none": "Rien à vérifier pour l’instant : aucun serveur de news ni indexeur, et cette page a été ouverte en http simple.",
+      "kind": {
+        "current": "Cette adresse",
+        "newsServer": "Serveur de news",
+        "indexer": "Indexeur"
+      },
+      "pq": "Post-quantique",
+      "classic": "Standard",
+      "plain": "Non chiffrée",
+      "plainHint": "N’importe qui sur le trajet peut voir ce qui transite avec ceux marqués Non chiffré. Activez TLS pour eux si le fournisseur le propose ; les serveurs de news l’acceptent généralement sur le port 563.",
+      "notChecked": "Non vérifiée",
+      "howTo": "Comment l’activer",
+      "learnMore": "En savoir plus"
+    }
   },
   "mediaTypes": {
     "music": {
