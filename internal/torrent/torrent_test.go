@@ -121,7 +121,7 @@ func TestMagnetGetsItsFilesFromAPeer(t *testing.T) {
 	st.Download()
 
 	m, _ := metainfo.Load(bytes.NewReader(mi))
-	magnet := m.Magnet(nil, nil).String()
+	magnet := "magnet:?xt=urn:btih:" + m.HashInfoBytes().HexString()
 	if !IsMagnet(magnet) {
 		t.Fatalf("%q isn't a magnet", magnet)
 	}

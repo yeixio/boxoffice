@@ -19,7 +19,6 @@ import (
 	"sync"
 
 	g "github.com/anacrolix/generics"
-	alog "github.com/anacrolix/log"
 	"github.com/anacrolix/torrent"
 	"github.com/anacrolix/torrent/metainfo"
 	"github.com/anacrolix/torrent/storage"
@@ -60,7 +59,6 @@ func New(cfg Config) (*Client, error) {
 	tc.ListenPort = cfg.Port
 	tc.Seed = true
 	tc.Slogger = log.With("part", "torrent")
-	tc.Logger = alog.Default.FilterLevel(alog.Critical)
 	// Nothing is kept in a default folder: every torrent gets its own.
 	tc.DefaultStorage = storage.NewFileOpts(storage.NewFileClientOpts{ClientBaseDir: filepath.Join(os.TempDir(), "boxoffice-torrent-unused"), DisableMmap: true})
 	// With no burst set, the library works one out from the limit, which
