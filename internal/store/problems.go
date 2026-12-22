@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -264,13 +265,13 @@ func (s *Store) AddProblemFix(ctx context.Context, f ProblemFix) (ProblemFix, er
 		return f, err
 	}
 	f.ID = id
-	for _, ff := range f.Files {
+	for i, ff := range f.Files {
 		kind, owner, q := "", int64(0), 0
 		if ff.Record != nil {
 			kind, owner, q = ff.Record.Kind, ff.Record.OwnerID, ff.Record.Quality
 		}
-		if _, err := s.exec(ctx, "INSERT INTO problem_fix_files (fix_id, role, src, dest, size, file_kind, file_owner, quality) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-			id, ff.Role, ff.Src, ff.Dest, ff.Size, kind, owner, q); err != nil {
+		if _, err := s.exec(ctx, "INSERT INTO problem_fix_files (fix_id, role, src, dest, size, file_kind, file_owner, quality, seq) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+			id, ff.Role, ff.Src, ff.Dest, ff.Size, kind, owner, q, i+1); err != nil {
 			return f, err
 		}
 	}
@@ -292,7 +293,9 @@ func (s *Store) ProblemFix(ctx context.Context, id int64) (ProblemFix, error) {
 // ProblemFixes lists the fixes still waiting for a decision, then the last
 // few others, newest first.
 func (s *Store) ProblemFixes(ctx context.Context, recent int) ([]ProblemFix, error) {
-	waiting, err := s.problemFixes(ctx, "WHERE state = ? ORDER BY created_at DESC, id DESC", FixWaiting)
+	// Renames to Plex's rules are decided on the Rename files page, a
+	// batch at a time, so they don't fill Problem files' waiting list.
+	waiting, err := s.problemFixes(ctx, "WHERE state = ? AND detail <> ? ORDER BY created_at DESC, id DESC", FixWaiting, "rename")
 	if err != nil {
 		return nil, err
 	}
@@ -329,7 +332,7 @@ func (s *Store) problemFixes(ctx context.Context, where string, args ...any) ([]
 		return nil, err
 	}
 	for i := range out {
-		frows, err := s.query(ctx, "SELECT role, src, dest, size, file_kind, file_owner, quality FROM problem_fix_files WHERE fix_id = ? ORDER BY role, src", out[i].ID)
+		frows, err := s.query(ctx, "SELECT role, src, dest, size, file_kind, file_owner, quality FROM problem_fix_files WHERE fix_id = ? ORDER BY seq, role, src", out[i].ID)
 		if err != nil {
 			return nil, err
 		}
@@ -362,4 +365,23 @@ func (s *Store) SetProblemFixState(ctx context.Context, id int64, state string) 
 		return err
 	}
 	return affected(res)
+}
+
+// WaitingFixes counts the fixes among ids that are still waiting for a
+// decision.
+func (s *Store) WaitingFixes(ctx context.Context, ids []int64) (int, error) {
+	n := 0
+	for chunk := range slices.Chunk(ids, 500) {
+		marks := strings.TrimSuffix(strings.Repeat("?, ", len(chunk)), ", ")
+		args := []any{FixWaiting}
+		for _, id := range chunk {
+			args = append(args, id)
+		}
+		var c int
+		if err := s.row(ctx, "SELECT COUNT(*) FROM problem_fixes WHERE state = ? AND id IN ("+marks+")", args...).Scan(&c); err != nil {
+			return 0, err
+		}
+		n += c
+	}
+	return n, nil
 }

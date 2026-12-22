@@ -130,7 +130,11 @@
     "inQueue": "In the queue",
     "grab": "Grab",
     "preferred": "The profile prefers: {{words}}",
-    "avoided": "The profile avoids: {{words}}. Picked only when there's nothing else of this quality."
+    "avoided": "The profile avoids: {{words}}. Picked only when there's nothing else of this quality.",
+    "torrent": "Torrent",
+    "seeders": "Seeders: {{n}}",
+    "seedersSort": "Seeders",
+    "freeleech": "Freeleech"
   },
   "remove": {
     "deletesFolder_one": "Deletes the folder <code>{{folder}}</code> and everything in it: <strong>{{count}} file</strong>, <strong>{{size}}</strong>.",
@@ -1274,7 +1278,38 @@
     "omdbStep2": "Open the link in the email OMDb sends you, to turn the key on.",
     "omdbStep3": "Paste the key from that email here, then save.",
     "omdbKey": "OMDb API key",
-    "omdbRemove": "Remove key"
+    "omdbRemove": "Remove key",
+    "encryption": {
+      "title": "Post-quantum encryption",
+      "sub": "Whether the address you opened Box Office at, your news servers and your indexers use it.",
+      "aboutLabel": "What is post-quantum encryption?",
+      "about": "Encryption keeps your downloads and searches private on their way across the internet. Post-quantum encryption agrees on its keys in a way that even a future quantum computer can’t break, so traffic someone records today can’t be decrypted later. Box Office offers it on every connection it makes, and it’s used wherever the other side supports it.",
+      "checking": "Checking…",
+      "state": {
+        "on": "On",
+        "partly": "Partly on",
+        "off": "Off",
+        "unknown": "Couldn’t check",
+        "none": "Not in use"
+      },
+      "on": "Everything checked uses post-quantum encryption.",
+      "partly": "Some of these use post-quantum encryption and some don’t. Box Office always offers it, so those marked Standard decide: the news server or indexer’s provider, or the reverse proxy in front of Box Office.",
+      "off": "None of these use post-quantum encryption yet. Box Office always offers it, so the other side decides. A reverse proxy or ingress in front of Box Office can usually turn it on.",
+      "unknown": "Box Office couldn’t connect to check.",
+      "none": "There’s nothing to check yet: no news servers or indexers, and this page was opened over plain http.",
+      "kind": {
+        "current": "This address",
+        "newsServer": "News server",
+        "indexer": "Indexer"
+      },
+      "pq": "Post-quantum",
+      "classic": "Standard",
+      "plain": "Not encrypted",
+      "plainHint": "Anyone along the way can see what goes to and from those marked Not encrypted. Turn on TLS for them if the provider offers it; news servers usually take it on port 563.",
+      "notChecked": "Not checked",
+      "howTo": "How to turn it on",
+      "learnMore": "Learn more"
+    }
   },
   "mediaTypes": {
     "music": {
@@ -1551,6 +1586,29 @@
       "nameHint": "Leave it blank to name it after the app.",
       "use": "Use it",
       "categoryPlaceholder": "movies, tv"
+    },
+    "tor": {
+      "title": "Torrents",
+      "sub": "Box Office downloads torrents itself, beside Usenet, and shares them back for a while. Off until you turn it on.",
+      "enable": "Download torrents",
+      "enableHint": "Search your Torznab indexers too, and take the torrents they find. Everyone sharing a torrent can see your internet address; if that matters to you, run Box Office behind a VPN.",
+      "preferUsenet": "Prefer Usenet",
+      "preferUsenetHint": "When a Usenet release and a torrent are equally good, take the Usenet one.",
+      "ratio": "Seed until it's shared",
+      "ratioHint": "How many times its size to send to others. 0 for no goal.",
+      "ratioSuffix": "times its size",
+      "hours": "Or seed for",
+      "hoursHint": "Seeding stops at whichever comes first, but never before the indexer asks. Both at 0 stops once it's downloaded. What torrents send counts toward the data cap.",
+      "hoursSuffix": "hours",
+      "active": "At once",
+      "activeHint": "How many torrents download at the same time. Usenet downloads go on beside them.",
+      "seeders": "Fewest seeders",
+      "seedersHint": "Turn down torrents fewer people share whole: they're slow, or never finish.",
+      "upload": "Upload limit",
+      "uploadHint": "Leave it at 0 for no limit. Downloading follows the speed limit and schedule above.",
+      "port": "Port",
+      "portHint": "Where other people's torrent apps reach Box Office, TCP and UDP. Forward it on your router for faster downloads. A change takes effect when Box Office restarts.",
+      "listening": "Listening on port {{port}}."
     }
   },
   "move": {
@@ -1824,7 +1882,18 @@
     },
     "pinnedTop": "Moved to the top",
     "pinnedBottom": "Moved to the bottom",
-    "unpin": "Back to its place in the download order"
+    "unpin": "Back to its place in the download order",
+    "torrent": "Torrent",
+    "seeding": {
+      "title": "Seeding",
+      "sub": "Torrents sharing what they downloaded. Each stops by itself once it has shared enough, and its own copy of the files goes. What went into the library stays.",
+      "shared": "Shared {{ratio}}× its size",
+      "seeded": "seeded {{time}}",
+      "goal": "goal {{goal}}",
+      "checking": "Checking its files",
+      "held": "Waiting",
+      "stop": "Stop seeding"
+    }
   },
   "req": {
     "tabs": {
@@ -3178,5 +3247,58 @@
     "tmdb": "TMDB users' rating",
     "needsKey": "<link>Add a free OMDb key</link> to see IMDb, Rotten Tomatoes and Metacritic scores here.",
     "problem": "IMDb, Rotten Tomatoes and Metacritic scores couldn't be fetched just now. They'll be tried again later."
+  },
+  "rename": {
+    "title": "Rename files",
+    "sub": "Names movies and shows the way Plex asks for, which Matinee, Jellyfin, Emby and Kodi read too. Nothing changes until you pick titles and press Rename, and each title can be put back.",
+    "cardSub": "Rename what came over from Radarr and Sonarr, or was put in by hand, to Plex's naming rules: one folder per title, \"Title (Year)\", and Season 01 folders. You see every change first.",
+    "openPage": "Open Rename files",
+    "rules": "How files are named",
+    "rulesSub": "These are the names in Plex's guides for <a>movies</a> and <b>TV shows</b>. Folders keep their {tmdb-…}, {imdb-…} or {tvdb-…} tags, editions are named with {edition-…}, a second copy next to the first is named for its quality, and subtitles and .nfo files go along with their video. Titles on Do not touch, parts of a movie split over discs, extras folders and files outside a title's folder are left alone.",
+    "planAgain": "Look again",
+    "planning": "Working out the new names…",
+    "toRename_one": "{{count}} title to rename",
+    "toRename_other": "{{count}} titles to rename",
+    "files_one": "{{count}} file or folder",
+    "files_other": "{{count}} files and folders",
+    "named_one": "{{count}} named right already",
+    "named_other": "{{count}} named right already",
+    "locked_one": "{{count}} on Do not touch",
+    "locked_other": "{{count}} on Do not touch",
+    "none": "Every title is named the way Plex asks for. Nothing to rename.",
+    "kind": {
+      "all": "All",
+      "movie": "Movies",
+      "series": "Shows"
+    },
+    "search": "Find a title",
+    "pickAll": "Pick all shown",
+    "pickNone": "Pick none shown",
+    "pick": "Pick {{name}}",
+    "changes_one": "{{count}} change",
+    "changes_other": "{{count}} changes",
+    "folder": "folder",
+    "open": "Open",
+    "more_one": "Show {{count}} more",
+    "more_other": "Show {{count}} more",
+    "blocked": {
+      "readOnly": "Library folder is read-only",
+      "sameName": "Another title has this name",
+      "moving": "Being moved to another folder"
+    },
+    "go_one": "Rename {{count}} title",
+    "go_other": "Rename {{count}} titles",
+    "goSub": "Box Office renames them one at a time in the background. Matinee keeps what's been watched.",
+    "last": "Last rename",
+    "running": "Renaming… {{done}} of {{total}}",
+    "renamed_one": "Renamed {{count}} title.",
+    "renamed_other": "Renamed {{count}} titles.",
+    "failed_one": "{{count}} title couldn't be renamed and was left as it was",
+    "failed_other": "{{count}} titles couldn't be renamed and were left as they were",
+    "putBack_one": "Put back {{count}} title",
+    "putBack_other": "Put back all {{count}} titles",
+    "keep": "Keep the new names",
+    "keepSub": "Keeping them only clears this list; nothing is deleted.",
+    "deciding": "Working through them…"
   }
 }

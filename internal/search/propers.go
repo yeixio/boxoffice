@@ -157,7 +157,9 @@ func (s *Service) takeFixes(ctx context.Context, releases []Release) ([]string, 
 	}
 	var out Results
 	for _, r := range fixes {
-		r.Protocol = "usenet"
+		if r.Protocol == "" {
+			r.Protocol = "usenet"
+		}
 		if err := load(); err != nil {
 			return nil, nil, err
 		}

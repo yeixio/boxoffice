@@ -121,7 +121,11 @@
     "inQueue": "Dalam baris gilir",
     "grab": "Ambil",
     "preferred": "Profil mengutamakan: {{words}}",
-    "avoided": "Profil mengelakkan: {{words}}. Hanya dipilih apabila tiada yang lain dengan kualiti ini."
+    "avoided": "Profil mengelakkan: {{words}}. Hanya dipilih apabila tiada yang lain dengan kualiti ini.",
+    "torrent": "Torrent",
+    "seeders": "Seeder: {{n}}",
+    "seedersSort": "Seeder",
+    "freeleech": "Freeleech"
   },
   "remove": {
     "deletesFolder_other": "Memadam folder <code>{{folder}}</code> dan semua isinya: <strong>{{count}} fail</strong>, <strong>{{size}}</strong>.",
@@ -1197,7 +1201,38 @@
     "omdbStep2": "Buka pautan dalam e-mel daripada OMDb untuk menghidupkan kunci.",
     "omdbStep3": "Tampal kunci daripada e-mel itu di sini, kemudian simpan.",
     "omdbKey": "Kunci API OMDb",
-    "omdbRemove": "Buang kunci"
+    "omdbRemove": "Buang kunci",
+    "encryption": {
+      "title": "Penyulitan pasca-kuantum",
+      "sub": "Sama ada alamat tempat anda membuka Box Office, pelayan berita dan pengindeks anda menggunakannya.",
+      "aboutLabel": "Apakah penyulitan pasca-kuantum?",
+      "about": "Penyulitan memastikan muat turun dan carian anda kekal peribadi sepanjang perjalanan merentas internet. Penyulitan pasca-kuantum menetapkan kuncinya dengan cara yang tidak dapat dipecahkan walaupun oleh komputer kuantum masa hadapan, jadi trafik yang dirakam hari ini tidak boleh dinyahsulit kemudian. Box Office menawarkannya pada setiap sambungan yang dibuatnya, dan ia digunakan di mana-mana pihak lain menyokongnya.",
+      "checking": "Menyemak…",
+      "state": {
+        "on": "Hidup",
+        "partly": "Hidup sebahagian",
+        "off": "Mati",
+        "unknown": "Tidak dapat menyemak",
+        "none": "Tidak digunakan"
+      },
+      "on": "Semua yang disemak menggunakan penyulitan pasca-kuantum.",
+      "partly": "Sesetengahnya menggunakan penyulitan pasca-kuantum dan sesetengahnya tidak. Box Office sentiasa menawarkannya, jadi yang ditanda Standard yang menentukan: pembekal pelayan berita atau pengindeks, atau proksi songsang di hadapan Box Office.",
+      "off": "Belum ada yang menggunakan penyulitan pasca-kuantum. Box Office sentiasa menawarkannya, jadi pihak lain yang menentukan. Proksi songsang atau ingress di hadapan Box Office biasanya boleh menghidupkannya.",
+      "unknown": "Box Office tidak dapat bersambung untuk menyemak.",
+      "none": "Belum ada apa-apa untuk disemak: tiada pelayan berita atau pengindeks, dan halaman ini dibuka melalui http biasa.",
+      "kind": {
+        "current": "Alamat ini",
+        "newsServer": "Pelayan berita",
+        "indexer": "Pengindeks"
+      },
+      "pq": "Pasca-kuantum",
+      "classic": "Standard",
+      "plain": "Tidak disulitkan",
+      "plainHint": "Sesiapa sahaja di sepanjang laluan boleh melihat apa yang keluar masuk dari yang ditanda Tidak disulitkan. Hidupkan TLS untuknya jika pembekal menawarkannya; pelayan berita biasanya menggunakan port 563.",
+      "notChecked": "Belum disemak",
+      "howTo": "Cara menghidupkannya",
+      "learnMore": "Ketahui lebih lanjut"
+    }
   },
   "mediaTypes": {
     "music": {
@@ -1461,6 +1496,29 @@
       "nameHint": "Biarkan kosong untuk menamakannya mengikut aplikasi.",
       "use": "Guna",
       "categoryPlaceholder": "movies, tv"
+    },
+    "tor": {
+      "title": "Torrent",
+      "sub": "Box Office memuat turun torrent sendiri, di sebelah Usenet, kemudian berkongsinya semula untuk seketika. Mati sehingga anda menghidupkannya.",
+      "enable": "Muat turun torrent",
+      "enableHint": "Cari juga dalam pengindeks Torznab anda dan ambil torrent yang ditemui. Semua yang berkongsi torrent boleh melihat alamat internet anda; jika itu penting, jalankan Box Office di sebalik VPN.",
+      "preferUsenet": "Utamakan Usenet",
+      "preferUsenetHint": "Apabila keluaran Usenet dan torrent sama baik, ambil yang Usenet.",
+      "ratio": "Kongsi sehingga dihantar",
+      "ratioHint": "Berapa kali saiznya dihantar kepada orang lain. 0 tanpa sasaran.",
+      "ratioSuffix": "kali saiznya",
+      "hours": "Atau kongsi selama",
+      "hoursHint": "Perkongsian berhenti pada yang dicapai dahulu, tetapi tidak sebelum yang diminta pengindeks. Kedua-duanya 0 berhenti sebaik dimuat turun. Apa yang dihantar torrent dikira dalam had data.",
+      "hoursSuffix": "jam",
+      "active": "Serentak",
+      "activeHint": "Berapa torrent dimuat turun serentak. Muat turun Usenet terus berjalan di sebelahnya.",
+      "seeders": "Seeder paling sedikit",
+      "seedersHint": "Tolak torrent yang dikongsi penuh oleh terlalu sedikit orang: perlahan, atau tidak pernah siap.",
+      "upload": "Had muat naik",
+      "uploadHint": "Biarkan 0 untuk tiada had. Muat turun mengikut had kelajuan dan jadual di atas.",
+      "port": "Port",
+      "portHint": "Tempat aplikasi torrent orang lain mencapai Box Office, TCP dan UDP. Majukannya pada penghala untuk muat turun lebih pantas. Perubahan berkuat kuasa apabila Box Office dimulakan semula.",
+      "listening": "Mendengar pada port {{port}}."
     }
   },
   "move": {
@@ -1727,7 +1785,18 @@
     },
     "pinnedTop": "Dialih ke atas",
     "pinnedBottom": "Dialih ke bawah",
-    "unpin": "Kembali ke tempatnya dalam susunan"
+    "unpin": "Kembali ke tempatnya dalam susunan",
+    "torrent": "Torrent",
+    "seeding": {
+      "title": "Berkongsi",
+      "sub": "Torrent yang berkongsi apa yang dimuat turunnya. Setiap satu berhenti sendiri selepas cukup berkongsi, dan salinan failnya sendiri dipadam. Yang masuk ke pustaka kekal.",
+      "shared": "Dihantar {{ratio}}× saiznya",
+      "seeded": "dikongsi {{time}}",
+      "goal": "sasaran {{goal}}",
+      "checking": "Memeriksa failnya",
+      "held": "Menunggu",
+      "stop": "Henti berkongsi"
+    }
   },
   "req": {
     "tabs": {
@@ -3055,5 +3124,48 @@
     "tmdb": "Penarafan pengguna TMDB",
     "needsKey": "<link>Tambah kunci OMDb percuma</link> untuk melihat skor IMDb, Rotten Tomatoes dan Metacritic di sini.",
     "problem": "Skor IMDb, Rotten Tomatoes dan Metacritic tidak dapat diambil sekarang. Ia akan dicuba lagi kemudian."
+  },
+  "rename": {
+    "title": "Namakan semula fail",
+    "sub": "Menamakan filem dan rancangan seperti yang diminta Plex, yang turut dibaca Matinee, Jellyfin, Emby dan Kodi. Tiada apa yang berubah sehingga anda memilih tajuk dan menekan Namakan semula, dan setiap tajuk boleh dikembalikan.",
+    "cardSub": "Namakan semula apa yang datang dari Radarr dan Sonarr, atau dimasukkan secara manual, mengikut peraturan penamaan Plex: satu folder setiap tajuk, “Tajuk (Tahun)” dan folder Season 01. Anda melihat setiap perubahan dahulu.",
+    "openPage": "Buka Namakan semula fail",
+    "rules": "Cara fail dinamakan",
+    "rulesSub": "Ini nama daripada panduan Plex untuk <a>filem</a> dan <b>rancangan TV</b>. Folder mengekalkan tag {tmdb-…}, {imdb-…} atau {tvdb-…}, edisi dinamakan dengan {edition-…}, salinan kedua di sebelah yang pertama dinamakan mengikut kualitinya, dan sari kata serta fail .nfo ikut bersama videonya. Tajuk dalam Jangan sentuh, filem yang dibahagi kepada beberapa cakera, folder tambahan dan fail di luar folder tajuk dibiarkan seperti sedia ada.",
+    "planAgain": "Lihat semula",
+    "planning": "Menentukan nama baharu…",
+    "toRename_other": "{{count}} tajuk untuk dinamakan semula",
+    "files_other": "{{count}} fail dan folder",
+    "named_other": "{{count}} sudah dinamakan dengan betul",
+    "locked_other": "{{count}} dalam Jangan sentuh",
+    "none": "Setiap tajuk sudah dinamakan seperti yang diminta Plex. Tiada apa untuk dinamakan semula.",
+    "kind": {
+      "all": "Semua",
+      "movie": "Filem",
+      "series": "Rancangan"
+    },
+    "search": "Cari tajuk",
+    "pickAll": "Pilih semua yang ditunjukkan",
+    "pickNone": "Jangan pilih yang ditunjukkan",
+    "pick": "Pilih {{name}}",
+    "changes_other": "{{count}} perubahan",
+    "folder": "folder",
+    "open": "Buka",
+    "more_other": "Tunjukkan {{count}} lagi",
+    "blocked": {
+      "readOnly": "Folder pustaka baca sahaja",
+      "sameName": "Tajuk lain menggunakan nama ini",
+      "moving": "Sedang dipindahkan ke folder lain"
+    },
+    "go_other": "Namakan semula {{count}} tajuk",
+    "goSub": "Box Office menamakannya semula satu demi satu di latar belakang. Matinee mengekalkan apa yang telah ditonton.",
+    "last": "Penamaan semula terakhir",
+    "running": "Menamakan semula… {{done}} daripada {{total}}",
+    "renamed_other": "{{count}} tajuk telah dinamakan semula.",
+    "failed_other": "{{count}} tajuk tidak dapat dinamakan semula dan dibiarkan seperti asal",
+    "putBack_other": "Kembalikan kesemua {{count}} tajuk",
+    "keep": "Kekalkan nama baharu",
+    "keepSub": "Mengekalkan hanya mengosongkan senarai ini; tiada apa dipadam.",
+    "deciding": "Sedang diproses…"
   }
 }

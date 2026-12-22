@@ -130,7 +130,11 @@
     "inQueue": "Jonossa",
     "grab": "Nouda",
     "preferred": "Profiili suosii: {{words}}",
-    "avoided": "Profiili välttää: {{words}}. Valitaan vain, kun tässä laadussa ei ole muuta."
+    "avoided": "Profiili välttää: {{words}}. Valitaan vain, kun tässä laadussa ei ole muuta.",
+    "torrent": "Torrent",
+    "seeders": "Jakajia: {{n}}",
+    "seedersSort": "Jakajat",
+    "freeleech": "Freeleech"
   },
   "remove": {
     "deletesFolder_one": "Poistaa kansion <code>{{folder}}</code> ja kaiken sen sisällön: <strong>{{count}} tiedosto</strong>, <strong>{{size}}</strong>.",
@@ -1274,7 +1278,38 @@
     "omdbStep2": "Ota avain käyttöön avaamalla OMDbin sähköpostissa oleva linkki.",
     "omdbStep3": "Liitä sähköpostin avain tähän ja tallenna.",
     "omdbKey": "OMDb-API-avain",
-    "omdbRemove": "Poista avain"
+    "omdbRemove": "Poista avain",
+    "encryption": {
+      "title": "Kvanttiturvallinen salaus",
+      "sub": "Käyttävätkö sitä osoite, josta avasit Box Officen, uutispalvelimesi ja indeksoijasi.",
+      "aboutLabel": "Mitä kvanttiturvallinen salaus on?",
+      "about": "Salaus pitää lataukset ja haut yksityisinä niiden matkalla internetin yli. Kvanttiturvallinen salaus sopii avaimistaan tavalla, jota edes tuleva kvanttitietokone ei pysty murtamaan, joten tänään tallennettua liikennettä ei voi purkaa myöhemmin. Box Office tarjoaa sitä jokaisessa yhteydessään, ja sitä käytetään kaikkialla, missä toinen osapuoli tukee sitä.",
+      "checking": "Tarkistetaan…",
+      "state": {
+        "on": "Käytössä",
+        "partly": "Osittain käytössä",
+        "off": "Ei käytössä",
+        "unknown": "Tarkistus ei onnistunut",
+        "none": "Ei käytetä"
+      },
+      "on": "Kaikki tarkistettu käyttää kvanttiturvallista salausta.",
+      "partly": "Osa käyttää kvanttiturvallista salausta ja osa ei. Box Office tarjoaa sitä aina, joten Tavallinen-merkityt päättävät: uutispalvelimen tai indeksoijan tarjoaja tai Box Officen edessä oleva käänteinen välityspalvelin.",
+      "off": "Mikään näistä ei vielä käytä kvanttiturvallista salausta. Box Office tarjoaa sitä aina, joten toinen osapuoli päättää. Box Officen edessä oleva käänteinen välityspalvelin tai ingress voi yleensä ottaa sen käyttöön.",
+      "unknown": "Box Office ei saanut yhteyttä tarkistaakseen.",
+      "none": "Vielä ei ole mitään tarkistettavaa: ei uutispalvelimia eikä indeksoijia, ja tämä sivu avattiin tavallisella http:llä.",
+      "kind": {
+        "current": "Tämä osoite",
+        "newsServer": "Uutispalvelin",
+        "indexer": "Indeksoija"
+      },
+      "pq": "Kvanttiturvallinen",
+      "classic": "Tavallinen",
+      "plain": "Salaamaton",
+      "plainHint": "Kuka tahansa matkan varrella näkee, mitä Ei salattu -merkittyihin menee ja niistä tulee. Ota niille TLS käyttöön, jos tarjoaja tukee sitä; uutispalvelimet käyttävät siihen yleensä porttia 563.",
+      "notChecked": "Ei tarkistettu",
+      "howTo": "Näin otat sen käyttöön",
+      "learnMore": "Lue lisää"
+    }
   },
   "mediaTypes": {
     "music": {
@@ -1551,6 +1586,29 @@
       "nameHint": "Jätä tyhjäksi nimetäksesi sen sovelluksen mukaan.",
       "use": "Käytä",
       "categoryPlaceholder": "movies, tv"
+    },
+    "tor": {
+      "title": "Torrentit",
+      "sub": "Box Office lataa torrentit itse Usenetin rinnalla ja jakaa niitä sitten jonkin aikaa. Pois päältä, kunnes kytket sen päälle.",
+      "enable": "Lataa torrentteja",
+      "enableHint": "Hae myös Torznab-indeksoijistasi ja ota niiden löytämät torrentit. Kaikki torrentin jakajat näkevät internetosoitteesi; jos se on sinulle tärkeää, käytä Box Officea VPN:n takana.",
+      "preferUsenet": "Suosi Usenetiä",
+      "preferUsenetHint": "Kun Usenet-julkaisu ja torrent ovat yhtä hyviä, ota Usenet-julkaisu.",
+      "ratio": "Jaa, kunnes jaettu",
+      "ratioHint": "Kuinka monta kertaa sen koko lähetetään muille. 0, jos tavoitetta ei ole.",
+      "ratioSuffix": "kertaa sen koko",
+      "hours": "Tai jaa ajan",
+      "hoursHint": "Jakaminen loppuu siihen, kumpi täyttyy ensin, mutta ei koskaan ennen kuin indeksoija pyytää. Molemmat nollassa lopettaa heti latauksen jälkeen. Torrenttien lähettämä data lasketaan datakattoon.",
+      "hoursSuffix": "tuntia",
+      "active": "Yhtä aikaa",
+      "activeHint": "Kuinka monta torrenttia latautuu samanaikaisesti. Usenet-lataukset jatkuvat rinnalla.",
+      "seeders": "Vähintään jakajia",
+      "seedersHint": "Hylkää torrentit, joita harva jakaa kokonaisena: ne ovat hitaita tai eivät valmistu koskaan.",
+      "upload": "Lähetysraja",
+      "uploadHint": "Jätä 0, jos rajaa ei ole. Lataaminen noudattaa yllä olevaa nopeusrajaa ja aikataulua.",
+      "port": "Portti",
+      "portHint": "Tästä muiden torrent-sovellukset tavoittavat Box Officen, TCP ja UDP. Ohjaa se reitittimessä nopeampia latauksia varten. Muutos tulee voimaan, kun Box Office käynnistyy uudelleen.",
+      "listening": "Kuuntelee porttia {{port}}."
     }
   },
   "move": {
@@ -1824,7 +1882,18 @@
     },
     "pinnedTop": "Siirretty ylös",
     "pinnedBottom": "Siirretty alas",
-    "unpin": "Takaisin paikalleen järjestyksessä"
+    "unpin": "Takaisin paikalleen järjestyksessä",
+    "torrent": "Torrent",
+    "seeding": {
+      "title": "Jakaa",
+      "sub": "Torrentit, jotka jakavat lataamaansa. Kukin loppuu itsestään jaettuaan tarpeeksi, ja sen oma kopio tiedostoista poistetaan. Kirjastoon menneet jäävät.",
+      "shared": "Jaettu {{ratio}}× sen koko",
+      "seeded": "jaettu {{time}}",
+      "goal": "tavoite {{goal}}",
+      "checking": "Tarkistaa tiedostojaan",
+      "held": "Odottaa",
+      "stop": "Lopeta jakaminen"
+    }
   },
   "req": {
     "tabs": {
@@ -3178,5 +3247,58 @@
     "tmdb": "TMDB-käyttäjien arvio",
     "needsKey": "<link>Lisää ilmainen OMDb-avain</link>, niin näet täällä IMDbin, Rotten Tomatoesin ja Metacriticin arviot.",
     "problem": "IMDbin, Rotten Tomatoesin ja Metacriticin arvioita ei saatu juuri nyt. Niitä yritetään myöhemmin uudelleen."
+  },
+  "rename": {
+    "title": "Nimeä tiedostot uudelleen",
+    "sub": "Nimeää elokuvat ja sarjat niin kuin Plex pyytää, ja samoja nimiä lukevat myös Matinee, Jellyfin, Emby ja Kodi. Mikään ei muutu ennen kuin valitset nimikkeet ja painat Nimeä uudelleen, ja jokaisen nimikkeen voi palauttaa.",
+    "cardSub": "Nimeä Radarrista ja Sonarrista tulleet tai käsin lisätyt Plexin nimeämissääntöjen mukaan: yksi kansio nimikettä kohti, ”Nimi (Vuosi)” ja Season 01 -kansiot. Näet jokaisen muutoksen ensin.",
+    "openPage": "Avaa Nimeä tiedostot uudelleen",
+    "rules": "Näin tiedostot nimetään",
+    "rulesSub": "Nämä ovat Plexin ohjeiden nimet <a>elokuville</a> ja <b>TV-sarjoille</b>. Kansiot säilyttävät tunnisteensa {tmdb-…}, {imdb-…} tai {tvdb-…}, versiot nimetään {edition-…}-tunnisteella, ensimmäisen viereen tallennettu toinen kopio nimetään laatunsa mukaan, ja tekstitykset ja .nfo-tiedostot seuraavat videotaan. Älä koske -tilassa olevat nimikkeet, usealle levylle jaetut elokuvat, lisämateriaalikansiot ja nimikkeen kansion ulkopuoliset tiedostot jätetään ennalleen.",
+    "planAgain": "Katso uudelleen",
+    "planning": "Selvitetään uusia nimiä…",
+    "toRename_one": "{{count}} nimike nimettävänä",
+    "toRename_other": "{{count}} nimikettä nimettävänä",
+    "files_one": "{{count}} tiedosto tai kansio",
+    "files_other": "{{count}} tiedostoa ja kansiota",
+    "named_one": "{{count}} jo oikein nimetty",
+    "named_other": "{{count}} jo oikein nimettyä",
+    "locked_one": "{{count}} Älä koske -tilassa",
+    "locked_other": "{{count}} Älä koske -tilassa",
+    "none": "Jokainen nimike on nimetty niin kuin Plex pyytää. Ei mitään nimettävää.",
+    "kind": {
+      "all": "Kaikki",
+      "movie": "Elokuvat",
+      "series": "Sarjat"
+    },
+    "search": "Etsi nimike",
+    "pickAll": "Valitse kaikki näkyvät",
+    "pickNone": "Älä valitse näkyviä",
+    "pick": "Valitse {{name}}",
+    "changes_one": "{{count}} muutos",
+    "changes_other": "{{count}} muutosta",
+    "folder": "kansio",
+    "open": "Avaa",
+    "more_one": "Näytä {{count}} lisää",
+    "more_other": "Näytä {{count}} lisää",
+    "blocked": {
+      "readOnly": "Kirjaston kansio on vain luku -tilassa",
+      "sameName": "Toisella nimikkeellä on tämä nimi",
+      "moving": "Siirretään toiseen kansioon"
+    },
+    "go_one": "Nimeä {{count}} nimike",
+    "go_other": "Nimeä {{count}} nimikettä",
+    "goSub": "Box Office nimeää ne yksi kerrallaan taustalla. Matinee muistaa, mitä on katsottu.",
+    "last": "Viimeisin uudelleennimeäminen",
+    "running": "Nimetään… {{done}}/{{total}}",
+    "renamed_one": "{{count}} nimike nimettiin uudelleen.",
+    "renamed_other": "{{count}} nimikettä nimettiin uudelleen.",
+    "failed_one": "{{count}} nimikettä ei voitu nimetä, ja se jäi ennalleen",
+    "failed_other": "{{count}} nimikettä ei voitu nimetä, ja ne jäivät ennalleen",
+    "putBack_one": "Palauta {{count}} nimike",
+    "putBack_other": "Palauta kaikki {{count}} nimikettä",
+    "keep": "Pidä uudet nimet",
+    "keepSub": "Pitäminen vain tyhjentää tämän luettelon; mitään ei poisteta.",
+    "deciding": "Käsitellään…"
   }
 }

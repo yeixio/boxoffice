@@ -21,6 +21,9 @@ func (s *Server) problemRoutes() []route {
 		{"POST /api/v1/problems/fixes/{id}/putback", true, s.putBackFix},
 		{"POST /api/v1/problems/fixes/{id}/delete", true, s.deleteFixOriginals},
 		{"POST /api/v1/problems/fixes/decide", true, s.decideFixes},
+		{"GET /api/v1/renames/plan", true, s.renamePlan},
+		{"GET /api/v1/renames", true, s.renameStatus},
+		{"POST /api/v1/renames", true, s.renameFiles},
 	}
 }
 
@@ -161,4 +164,52 @@ func (s *Server) deleteFixOriginals(w http.ResponseWriter, r *http.Request) erro
 		s.Store.RecordJob(r.Context(), JobDeleteFiles, "Problem files", "done", "Deleted the originals of a fix, freeing "+library.Bytes(freed)+".")
 	}
 	return s.problemFiles(w, r)
+}
+
+// Rename files: the library's names put right by Plex's naming rules,
+// planned for a look first. See problems.PlanRenames.
+
+func (s *Server) renamePlan(w http.ResponseWriter, r *http.Request) error {
+	plan, err := problems.PlanRenames(r.Context(), s.Store)
+	if err != nil {
+		return err
+	}
+	return writeJSON(w, http.StatusOK, plan)
+}
+
+func (s *Server) renameStatus(w http.ResponseWriter, r *http.Request) error {
+	st := s.Problems.RenameStatus()
+	ids := make([]int64, len(st.Fixes))
+	for i, f := range st.Fixes {
+		ids[i] = f.ID
+	}
+	n, err := s.Store.WaitingFixes(r.Context(), ids)
+	if err != nil {
+		return err
+	}
+	st.Waiting = n
+	ps, _ := s.Problems.State()
+	st.Deciding = ps.Deciding != nil
+	return writeJSON(w, http.StatusOK, st)
+}
+
+// renameFiles renames the picked titles from the plan, in the background.
+func (s *Server) renameFiles(w http.ResponseWriter, r *http.Request) error {
+	var req struct {
+		IDs []string `json:"ids"`
+	}
+	if err := readJSON(r, &req); err != nil {
+		return err
+	}
+	if len(req.IDs) == 0 {
+		return errorf(http.StatusBadRequest, "pick at least one title to rename")
+	}
+	st, err := s.Problems.Rename(r.Context(), req.IDs)
+	if errors.Is(err, problems.ErrRenaming) {
+		return errorf(http.StatusConflict, err.Error())
+	}
+	if err != nil {
+		return err
+	}
+	return writeJSON(w, http.StatusAccepted, st)
 }

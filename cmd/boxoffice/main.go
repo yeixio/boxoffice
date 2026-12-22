@@ -184,7 +184,7 @@ func run() error {
 		if d.Source != "search" || d.Kind == "" {
 			return
 		}
-		db.Block(ctx, store.Blocked{Kind: d.Kind, TitleID: d.TitleID, SourceTitle: d.Name, Quality: d.Quality, Protocol: "usenet",
+		db.Block(ctx, store.Blocked{Kind: d.Kind, TitleID: d.TitleID, SourceTitle: d.Name, Quality: d.Quality, Protocol: cmp.Or(d.Protocol, "usenet"),
 			Indexer: d.Indexer, Reason: why, At: time.Now()})
 		switch {
 		case d.Kind == "movie":

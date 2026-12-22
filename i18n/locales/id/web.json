@@ -121,7 +121,11 @@
     "inQueue": "Dalam antrean",
     "grab": "Ambil",
     "preferred": "Profil mengutamakan: {{words}}",
-    "avoided": "Profil menghindari: {{words}}. Hanya dipilih jika tidak ada yang lain dengan kualitas ini."
+    "avoided": "Profil menghindari: {{words}}. Hanya dipilih jika tidak ada yang lain dengan kualitas ini.",
+    "torrent": "Torrent",
+    "seeders": "Seeder: {{n}}",
+    "seedersSort": "Seeder",
+    "freeleech": "Freeleech"
   },
   "remove": {
     "deletesFolder_other": "Menghapus folder <code>{{folder}}</code> dan semua isinya: <strong>{{count}} file</strong>, <strong>{{size}}</strong>.",
@@ -1197,7 +1201,38 @@
     "omdbStep2": "Buka tautan di email dari OMDb untuk mengaktifkan kunci.",
     "omdbStep3": "Tempel kunci dari email itu di sini, lalu simpan.",
     "omdbKey": "Kunci API OMDb",
-    "omdbRemove": "Hapus kunci"
+    "omdbRemove": "Hapus kunci",
+    "encryption": {
+      "title": "Enkripsi pascakuantum",
+      "sub": "Apakah alamat tempat Anda membuka Box Office, server berita, dan pengindeks Anda menggunakannya.",
+      "aboutLabel": "Apa itu enkripsi pascakuantum?",
+      "about": "Enkripsi menjaga unduhan dan pencarian Anda tetap privat selama perjalanannya melintasi internet. Enkripsi pascakuantum menyepakati kuncinya dengan cara yang bahkan tidak bisa dipecahkan komputer kuantum masa depan, sehingga lalu lintas yang direkam hari ini tidak bisa didekripsi nanti. Box Office menawarkannya di setiap koneksi yang dibuatnya, dan enkripsi ini dipakai di mana pun pihak lain mendukungnya.",
+      "checking": "Memeriksa…",
+      "state": {
+        "on": "Aktif",
+        "partly": "Aktif sebagian",
+        "off": "Nonaktif",
+        "unknown": "Tidak bisa diperiksa",
+        "none": "Tidak dipakai"
+      },
+      "on": "Semua yang diperiksa memakai enkripsi pascakuantum.",
+      "partly": "Sebagian memakai enkripsi pascakuantum dan sebagian tidak. Box Office selalu menawarkannya, jadi yang ditandai Standar yang menentukan: penyedia server berita atau pengindeks, atau reverse proxy di depan Box Office.",
+      "off": "Belum ada yang memakai enkripsi pascakuantum. Box Office selalu menawarkannya, jadi pihak lain yang menentukan. Reverse proxy atau ingress di depan Box Office biasanya bisa menyalakannya.",
+      "unknown": "Box Office tidak bisa terhubung untuk memeriksa.",
+      "none": "Belum ada yang perlu diperiksa: tidak ada server berita atau pengindeks, dan halaman ini dibuka lewat http biasa.",
+      "kind": {
+        "current": "Alamat ini",
+        "newsServer": "Server berita",
+        "indexer": "Pengindeks"
+      },
+      "pq": "Pascakuantum",
+      "classic": "Standar",
+      "plain": "Tidak terenkripsi",
+      "plainHint": "Siapa pun di sepanjang jalan bisa melihat apa yang keluar masuk dari yang ditandai Tidak terenkripsi. Nyalakan TLS untuknya jika penyedia menawarkannya; server berita biasanya memakainya di port 563.",
+      "notChecked": "Belum diperiksa",
+      "howTo": "Cara menyalakannya",
+      "learnMore": "Pelajari lebih lanjut"
+    }
   },
   "mediaTypes": {
     "music": {
@@ -1461,6 +1496,29 @@
       "nameHint": "Biarkan kosong untuk menamainya sesuai aplikasinya.",
       "use": "Gunakan",
       "categoryPlaceholder": "movies, tv"
+    },
+    "tor": {
+      "title": "Torrent",
+      "sub": "Box Office mengunduh torrent sendiri, di samping Usenet, lalu membagikannya kembali untuk sementara. Mati sampai Anda menyalakannya.",
+      "enable": "Unduh torrent",
+      "enableHint": "Cari juga di pengindeks Torznab Anda dan ambil torrent yang mereka temukan. Semua yang membagikan torrent bisa melihat alamat internet Anda; jika itu penting, jalankan Box Office di balik VPN.",
+      "preferUsenet": "Utamakan Usenet",
+      "preferUsenetHint": "Bila rilis Usenet dan torrent sama bagusnya, ambil yang Usenet.",
+      "ratio": "Bagikan sampai terkirim",
+      "ratioHint": "Berapa kali ukurannya dikirim ke orang lain. 0 tanpa target.",
+      "ratioSuffix": "kali ukurannya",
+      "hours": "Atau bagikan selama",
+      "hoursHint": "Berbagi berhenti di mana pun yang tercapai lebih dulu, tetapi tidak pernah sebelum yang diminta pengindeks. Keduanya 0 berhenti begitu selesai diunduh. Yang dikirim torrent dihitung dalam batas data.",
+      "hoursSuffix": "jam",
+      "active": "Sekaligus",
+      "activeHint": "Berapa torrent diunduh bersamaan. Unduhan Usenet tetap berjalan di sampingnya.",
+      "seeders": "Seeder paling sedikit",
+      "seedersHint": "Tolak torrent yang dibagikan utuh oleh terlalu sedikit orang: lambat, atau tak pernah selesai.",
+      "upload": "Batas unggah",
+      "uploadHint": "Biarkan 0 untuk tanpa batas. Pengunduhan mengikuti batas kecepatan dan jadwal di atas.",
+      "port": "Port",
+      "portHint": "Tempat aplikasi torrent orang lain menjangkau Box Office, TCP dan UDP. Teruskan di router Anda agar unduhan lebih cepat. Perubahan berlaku saat Box Office dimulai ulang.",
+      "listening": "Mendengarkan di port {{port}}."
     }
   },
   "move": {
@@ -1727,7 +1785,18 @@
     },
     "pinnedTop": "Dipindah ke atas",
     "pinnedBottom": "Dipindah ke bawah",
-    "unpin": "Kembali ke tempatnya dalam urutan"
+    "unpin": "Kembali ke tempatnya dalam urutan",
+    "torrent": "Torrent",
+    "seeding": {
+      "title": "Membagikan",
+      "sub": "Torrent yang membagikan apa yang diunduhnya. Masing-masing berhenti sendiri setelah cukup berbagi, dan salinan file miliknya dihapus. Yang masuk pustaka tetap ada.",
+      "shared": "Terkirim {{ratio}}× ukurannya",
+      "seeded": "dibagikan {{time}}",
+      "goal": "target {{goal}}",
+      "checking": "Memeriksa filenya",
+      "held": "Menunggu",
+      "stop": "Berhenti membagikan"
+    }
   },
   "req": {
     "tabs": {
@@ -3055,5 +3124,48 @@
     "tmdb": "Rating pengguna TMDB",
     "needsKey": "<link>Tambahkan kunci OMDb gratis</link> untuk melihat skor IMDb, Rotten Tomatoes, dan Metacritic di sini.",
     "problem": "Skor IMDb, Rotten Tomatoes, dan Metacritic tidak bisa diambil saat ini. Akan dicoba lagi nanti."
+  },
+  "rename": {
+    "title": "Ganti nama file",
+    "sub": "Memberi nama film dan acara seperti yang diminta Plex, yang juga dibaca Matinee, Jellyfin, Emby, dan Kodi. Tidak ada yang berubah sampai Anda memilih judul dan menekan Ganti nama, dan setiap judul bisa dikembalikan.",
+    "cardSub": "Ganti nama yang datang dari Radarr dan Sonarr, atau dimasukkan secara manual, sesuai aturan penamaan Plex: satu folder per judul, “Judul (Tahun)”, dan folder Season 01. Anda melihat setiap perubahan lebih dulu.",
+    "openPage": "Buka Ganti nama file",
+    "rules": "Cara file diberi nama",
+    "rulesSub": "Ini adalah nama dari panduan Plex untuk <a>film</a> dan <b>acara TV</b>. Folder mempertahankan tag {tmdb-…}, {imdb-…}, atau {tvdb-…}, edisi diberi nama dengan {edition-…}, salinan kedua di samping yang pertama diberi nama menurut kualitasnya, dan subtitle serta file .nfo ikut bersama videonya. Judul di Jangan sentuh, film yang terbagi di beberapa disk, folder ekstra, dan file di luar folder judul dibiarkan apa adanya.",
+    "planAgain": "Lihat lagi",
+    "planning": "Menentukan nama baru…",
+    "toRename_other": "{{count}} judul perlu diganti nama",
+    "files_other": "{{count}} file dan folder",
+    "named_other": "{{count}} sudah bernama benar",
+    "locked_other": "{{count}} di Jangan sentuh",
+    "none": "Setiap judul sudah diberi nama seperti yang diminta Plex. Tidak ada yang perlu diganti.",
+    "kind": {
+      "all": "Semua",
+      "movie": "Film",
+      "series": "Acara"
+    },
+    "search": "Cari judul",
+    "pickAll": "Pilih semua yang tampil",
+    "pickNone": "Jangan pilih yang tampil",
+    "pick": "Pilih {{name}}",
+    "changes_other": "{{count}} perubahan",
+    "folder": "folder",
+    "open": "Buka",
+    "more_other": "Tampilkan {{count}} lagi",
+    "blocked": {
+      "readOnly": "Folder pustaka hanya-baca",
+      "sameName": "Judul lain memakai nama ini",
+      "moving": "Sedang dipindahkan ke folder lain"
+    },
+    "go_other": "Ganti nama {{count}} judul",
+    "goSub": "Box Office mengganti namanya satu per satu di latar belakang. Matinee tetap menyimpan apa yang sudah ditonton.",
+    "last": "Penggantian nama terakhir",
+    "running": "Mengganti nama… {{done}} dari {{total}}",
+    "renamed_other": "{{count}} judul sudah diganti nama.",
+    "failed_other": "{{count}} judul tidak bisa diganti nama dan dibiarkan seperti semula",
+    "putBack_other": "Kembalikan semua {{count}} judul",
+    "keep": "Simpan nama baru",
+    "keepSub": "Menyimpan hanya mengosongkan daftar ini; tidak ada yang dihapus.",
+    "deciding": "Sedang diproses…"
   }
 }

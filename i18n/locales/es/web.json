@@ -139,7 +139,11 @@
     "inQueue": "En la cola",
     "grab": "Obtener",
     "preferred": "El perfil prefiere: {{words}}",
-    "avoided": "El perfil evita: {{words}}. Solo se elige cuando no hay nada más de esta calidad."
+    "avoided": "El perfil evita: {{words}}. Solo se elige cuando no hay nada más de esta calidad.",
+    "torrent": "Torrent",
+    "seeders": "Semillas: {{n}}",
+    "seedersSort": "Semillas",
+    "freeleech": "Freeleech"
   },
   "remove": {
     "deletesFolder_one": "Borra la carpeta <code>{{folder}}</code> y todo lo que contiene: <strong>{{count}} archivo</strong>, <strong>{{size}}</strong>.",
@@ -1351,7 +1355,38 @@
     "omdbStep2": "Abre el enlace del correo que te envía OMDb para activar la clave.",
     "omdbStep3": "Pega aquí la clave de ese correo y guarda.",
     "omdbKey": "Clave de la API de OMDb",
-    "omdbRemove": "Quitar clave"
+    "omdbRemove": "Quitar clave",
+    "encryption": {
+      "title": "Cifrado poscuántico",
+      "sub": "Si lo usan la dirección con la que abriste Box Office, tus servidores de noticias y tus indexadores.",
+      "aboutLabel": "¿Qué es el cifrado poscuántico?",
+      "about": "El cifrado mantiene privadas tus descargas y búsquedas mientras viajan por internet. El cifrado poscuántico acuerda sus claves de una forma que ni siquiera un futuro ordenador cuántico puede romper, así que el tráfico que alguien grabe hoy no podrá descifrarse después. Box Office lo ofrece en cada conexión que hace y se usa siempre que el otro lado lo admite.",
+      "checking": "Comprobando…",
+      "state": {
+        "on": "Activado",
+        "partly": "Activado en parte",
+        "off": "Desactivado",
+        "unknown": "No se pudo comprobar",
+        "none": "Sin uso"
+      },
+      "on": "Todo lo comprobado usa cifrado poscuántico.",
+      "partly": "Algunos usan cifrado poscuántico y otros no. Box Office siempre lo ofrece, así que deciden los marcados como Estándar: el proveedor del servidor de noticias o del indexador, o el proxy inverso delante de Box Office.",
+      "off": "Ninguno usa todavía cifrado poscuántico. Box Office siempre lo ofrece, así que decide el otro lado. Un proxy inverso o ingress delante de Box Office normalmente puede activarlo.",
+      "unknown": "Box Office no pudo conectarse para comprobarlo.",
+      "none": "Todavía no hay nada que comprobar: no hay servidores de noticias ni indexadores, y esta página se abrió por http simple.",
+      "kind": {
+        "current": "Esta dirección",
+        "newsServer": "Servidor de noticias",
+        "indexer": "Indexador"
+      },
+      "pq": "Poscuántico",
+      "classic": "Estándar",
+      "plain": "Sin cifrar",
+      "plainHint": "Cualquiera en el camino puede ver lo que va y viene de los marcados como Sin cifrar. Activa TLS en ellos si el proveedor lo ofrece; los servidores de noticias suelen usar el puerto 563.",
+      "notChecked": "Sin comprobar",
+      "howTo": "Cómo activarlo",
+      "learnMore": "Más información"
+    }
   },
   "mediaTypes": {
     "music": {
@@ -1641,6 +1676,29 @@
       "nameHint": "Déjalo en blanco para nombrarlo según la app.",
       "use": "Usarlo",
       "categoryPlaceholder": "películas, tv"
+    },
+    "tor": {
+      "title": "Torrents",
+      "sub": "Box Office descarga torrents por sí mismo, junto a Usenet, y los comparte después durante un tiempo. Desactivado hasta que lo actives.",
+      "enable": "Descargar torrents",
+      "enableHint": "Buscar también en tus indexadores Torznab y tomar los torrents que encuentren. Todos los que comparten un torrent pueden ver tu dirección de internet; si te importa, ejecuta Box Office detrás de una VPN.",
+      "preferUsenet": "Preferir Usenet",
+      "preferUsenetHint": "Cuando una publicación de Usenet y un torrent son igual de buenos, tomar la de Usenet.",
+      "ratio": "Compartir hasta",
+      "ratioHint": "Cuántas veces su tamaño enviar a otros. 0 para ningún objetivo.",
+      "ratioSuffix": "veces su tamaño",
+      "hours": "O compartir durante",
+      "hoursHint": "Se deja de compartir en lo que llegue primero, pero nunca antes de lo que pide el indexador. Ambos en 0 lo detienen al terminar la descarga. Lo que envían los torrents cuenta para el límite de datos.",
+      "hoursSuffix": "horas",
+      "active": "A la vez",
+      "activeHint": "Cuántos torrents se descargan al mismo tiempo. Las descargas de Usenet siguen a su lado.",
+      "seeders": "Mínimo de semillas",
+      "seedersHint": "Rechazar torrents que comparten completos pocas personas: son lentos o nunca terminan.",
+      "upload": "Límite de subida",
+      "uploadHint": "Déjalo en 0 para no limitar. La descarga sigue el límite de velocidad y el horario de arriba.",
+      "port": "Puerto",
+      "portHint": "Donde las aplicaciones de torrent de otros alcanzan Box Office, TCP y UDP. Redirígelo en tu router para descargas más rápidas. Un cambio se aplica al reiniciar Box Office.",
+      "listening": "Escuchando en el puerto {{port}}."
     }
   },
   "move": {
@@ -1921,7 +1979,18 @@
     },
     "pinnedTop": "Movida arriba",
     "pinnedBottom": "Movida abajo",
-    "unpin": "Volver a su lugar en el orden"
+    "unpin": "Volver a su lugar en el orden",
+    "torrent": "Torrent",
+    "seeding": {
+      "title": "Compartiendo",
+      "sub": "Torrents que comparten lo que descargaron. Cada uno se detiene solo cuando ha compartido lo suficiente, y se borra su propia copia de los archivos. Lo que entró en la biblioteca se queda.",
+      "shared": "Compartido {{ratio}}× su tamaño",
+      "seeded": "compartido {{time}}",
+      "goal": "objetivo {{goal}}",
+      "checking": "Comprobando sus archivos",
+      "held": "En espera",
+      "stop": "Dejar de compartir"
+    }
   },
   "req": {
     "tabs": {
@@ -3301,5 +3370,68 @@
     "tmdb": "Valoración de los usuarios de TMDB",
     "needsKey": "<link>Añade una clave gratuita de OMDb</link> para ver aquí las puntuaciones de IMDb, Rotten Tomatoes y Metacritic.",
     "problem": "No se pudieron obtener ahora las puntuaciones de IMDb, Rotten Tomatoes y Metacritic. Se volverá a intentar más tarde."
+  },
+  "rename": {
+    "title": "Renombrar archivos",
+    "sub": "Nombra películas y series como lo pide Plex, que también leen Matinee, Jellyfin, Emby y Kodi. Nada cambia hasta que eliges títulos y pulsas Renombrar, y cada título se puede devolver a como estaba.",
+    "cardSub": "Renombra lo que llegó de Radarr y Sonarr, o se puso a mano, según las reglas de nombres de Plex: una carpeta por título, «Título (Año)» y carpetas Season 01. Ves cada cambio antes.",
+    "openPage": "Abrir Renombrar archivos",
+    "rules": "Cómo se nombran los archivos",
+    "rulesSub": "Son los nombres de las guías de Plex para <a>películas</a> y <b>series</b>. Las carpetas conservan sus etiquetas {tmdb-…}, {imdb-…} o {tvdb-…}, las ediciones se nombran con {edition-…}, una segunda copia junto a la primera se nombra por su calidad, y los subtítulos y archivos .nfo van con su vídeo. Se dejan como están los títulos en No tocar, las películas divididas en varios discos, las carpetas de extras y los archivos fuera de la carpeta del título.",
+    "planAgain": "Volver a mirar",
+    "planning": "Calculando los nombres nuevos…",
+    "toRename_many": "{{count}} títulos por renombrar",
+    "toRename_one": "{{count}} título por renombrar",
+    "toRename_other": "{{count}} títulos por renombrar",
+    "files_many": "{{count}} archivos y carpetas",
+    "files_one": "{{count}} archivo o carpeta",
+    "files_other": "{{count}} archivos y carpetas",
+    "named_many": "{{count}} ya con el nombre correcto",
+    "named_one": "{{count}} ya con el nombre correcto",
+    "named_other": "{{count}} ya con el nombre correcto",
+    "locked_many": "{{count}} en No tocar",
+    "locked_one": "{{count}} en No tocar",
+    "locked_other": "{{count}} en No tocar",
+    "none": "Todos los títulos tienen el nombre que pide Plex. No hay nada que renombrar.",
+    "kind": {
+      "all": "Todo",
+      "movie": "Películas",
+      "series": "Series"
+    },
+    "search": "Buscar un título",
+    "pickAll": "Elegir todos los mostrados",
+    "pickNone": "No elegir ninguno mostrado",
+    "pick": "Elegir {{name}}",
+    "changes_many": "{{count}} cambios",
+    "changes_one": "{{count}} cambio",
+    "changes_other": "{{count}} cambios",
+    "folder": "carpeta",
+    "open": "Abrir",
+    "more_many": "Mostrar {{count}} más",
+    "more_one": "Mostrar {{count}} más",
+    "more_other": "Mostrar {{count}} más",
+    "blocked": {
+      "readOnly": "La carpeta de la biblioteca es de solo lectura",
+      "sameName": "Otro título tiene este nombre",
+      "moving": "Se está moviendo a otra carpeta"
+    },
+    "go_many": "Renombrar {{count}} títulos",
+    "go_one": "Renombrar {{count}} título",
+    "go_other": "Renombrar {{count}} títulos",
+    "goSub": "Box Office los renombra de uno en uno en segundo plano. Matinee conserva lo que se ha visto.",
+    "last": "Último renombrado",
+    "running": "Renombrando… {{done}} de {{total}}",
+    "renamed_many": "Se renombraron {{count}} títulos.",
+    "renamed_one": "Se renombró {{count}} título.",
+    "renamed_other": "Se renombraron {{count}} títulos.",
+    "failed_many": "{{count}} títulos no se pudieron renombrar y quedaron como estaban",
+    "failed_one": "{{count}} título no se pudo renombrar y quedó como estaba",
+    "failed_other": "{{count}} títulos no se pudieron renombrar y quedaron como estaban",
+    "putBack_many": "Devolver los {{count}} títulos",
+    "putBack_one": "Devolver {{count}} título",
+    "putBack_other": "Devolver los {{count}} títulos",
+    "keep": "Conservar los nombres nuevos",
+    "keepSub": "Conservarlos solo vacía esta lista; no se borra nada.",
+    "deciding": "Procesándolos…"
   }
 }

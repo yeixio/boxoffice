@@ -121,7 +121,11 @@
     "inQueue": "在佇列中",
     "grab": "抓取",
     "preferred": "畫質配置優先：{{words}}",
-    "avoided": "畫質配置避開：{{words}}。只在這個畫質沒有其他選擇時才選。"
+    "avoided": "畫質配置避開：{{words}}。只在這個畫質沒有其他選擇時才選。",
+    "torrent": "種子",
+    "seeders": "做種者：{{n}}",
+    "seedersSort": "做種者",
+    "freeleech": "Freeleech"
   },
   "remove": {
     "deletesFolder_other": "刪除資料夾 <code>{{folder}}</code> 及其中所有內容：<strong>{{count}} 個檔案</strong>，<strong>{{size}}</strong>。",
@@ -1197,7 +1201,38 @@
     "omdbStep2": "開啟 OMDb 寄來的郵件中的連結，啟用金鑰。",
     "omdbStep3": "把那封郵件中的金鑰貼到這裡，然後儲存。",
     "omdbKey": "OMDb API 金鑰",
-    "omdbRemove": "移除金鑰"
+    "omdbRemove": "移除金鑰",
+    "encryption": {
+      "title": "後量子加密",
+      "sub": "開啟 Box Office 的位址、你的新聞伺服器和索引器是否使用它。",
+      "aboutLabel": "什麼是後量子加密？",
+      "about": "加密讓你的下載和搜尋在穿越網際網路時保持私密。後量子加密以連未來的量子電腦都無法破解的方式協商金鑰，因此今天被記錄的流量日後也無法被解密。Box Office 在它建立的每個連線上都會提供它，只要對方支援就會使用。",
+      "checking": "正在檢查…",
+      "state": {
+        "on": "已開啟",
+        "partly": "部分開啟",
+        "off": "未開啟",
+        "unknown": "無法檢查",
+        "none": "未使用"
+      },
+      "on": "檢查的所有項目都使用後量子加密。",
+      "partly": "有些使用後量子加密，有些沒有。Box Office 一律會提供它，因此由標示為「標準」的一方決定：新聞伺服器或索引器的供應商，或 Box Office 前方的反向代理。",
+      "off": "這些都還沒有使用後量子加密。Box Office 一律會提供它，因此由對方決定。Box Office 前方的反向代理或 Ingress 通常可以開啟它。",
+      "unknown": "Box Office 無法連線進行檢查。",
+      "none": "目前沒有可檢查的項目：沒有新聞伺服器或索引器，且此頁面是透過一般 http 開啟的。",
+      "kind": {
+        "current": "此位址",
+        "newsServer": "新聞伺服器",
+        "indexer": "索引器"
+      },
+      "pq": "後量子",
+      "classic": "標準",
+      "plain": "不加密",
+      "plainHint": "標示為「未加密」的項目，其往來內容沿途任何人都看得到。若供應商支援，請為它們開啟 TLS；新聞伺服器通常使用 563 連接埠。",
+      "notChecked": "未檢查",
+      "howTo": "如何開啟",
+      "learnMore": "了解更多"
+    }
   },
   "mediaTypes": {
     "music": {
@@ -1461,6 +1496,29 @@
       "nameHint": "留空則以應用名命名。",
       "use": "使用",
       "categoryPlaceholder": "movies, tv"
+    },
+    "tor": {
+      "title": "種子",
+      "sub": "Box Office 會在 Usenet 之外自己下載種子，並在之後做種一段時間。開啟之前保持關閉。",
+      "enable": "下載種子",
+      "enableHint": "也搜尋你的 Torznab 索引器，並取得它們找到的種子。分享種子的每個人都能看到你的網路位址；如果你在意，請讓 Box Office 透過 VPN 執行。",
+      "preferUsenet": "優先 Usenet",
+      "preferUsenetHint": "Usenet 發布和種子一樣好時，選擇 Usenet 的。",
+      "ratio": "做種到分享率",
+      "ratioHint": "向他人傳送其大小的多少倍。0 表示沒有目標。",
+      "ratioSuffix": "倍於其大小",
+      "hours": "或做種時長",
+      "hoursHint": "做種在先達到的那個目標停止，但絕不會早於索引器的要求。兩者都為 0 則下載完即停止。種子傳送的資料計入流量上限。",
+      "hoursSuffix": "小時",
+      "active": "同時",
+      "activeHint": "同時下載幾個種子。Usenet 下載在旁邊照常進行。",
+      "seeders": "最少做種者",
+      "seedersHint": "拒絕完整分享人數太少的種子：它們很慢，或永遠下載不完。",
+      "upload": "上傳限速",
+      "uploadHint": "保持 0 表示不限速。下載遵循上方的限速和時間表。",
+      "port": "連接埠",
+      "portHint": "其他人的種子應用程式透過此連接埠連到 Box Office（TCP 和 UDP）。在路由器上轉送它可加快下載。變更在 Box Office 重新啟動後生效。",
+      "listening": "正在監聽連接埠 {{port}}。"
     }
   },
   "move": {
@@ -1727,7 +1785,18 @@
     },
     "pinnedTop": "已移到頂端",
     "pinnedBottom": "已移到底端",
-    "unpin": "回到順序中的位置"
+    "unpin": "回到順序中的位置",
+    "torrent": "種子",
+    "seeding": {
+      "title": "做種中",
+      "sub": "正在分享已下載內容的種子。每個分享足夠後會自動停止，並刪除它自己的那份檔案。已進入媒體庫的保留。",
+      "shared": "已分享其大小的 {{ratio}}×",
+      "seeded": "已做種 {{time}}",
+      "goal": "目標 {{goal}}",
+      "checking": "正在檢查檔案",
+      "held": "等待中",
+      "stop": "停止做種"
+    }
   },
   "req": {
     "tabs": {
@@ -3055,5 +3124,48 @@
     "tmdb": "TMDB 使用者評分",
     "needsKey": "<link>加入免費的 OMDb 金鑰</link>，即可在這裡看到 IMDb、Rotten Tomatoes 和 Metacritic 評分。",
     "problem": "暫時無法取得 IMDb、Rotten Tomatoes 和 Metacritic 評分，稍後會再試。"
+  },
+  "rename": {
+    "title": "重新命名檔案",
+    "sub": "依照 Plex 要求的方式為電影和影集命名，Matinee、Jellyfin、Emby 和 Kodi 也讀取同樣的名稱。在你選擇標題並按「重新命名」之前什麼都不會改變，每個標題都可以還原。",
+    "cardSub": "依照 Plex 的命名規則重新命名從 Radarr 和 Sonarr 移入或手動放入的檔案：每個標題一個資料夾、「標題 (年份)」以及 Season 01 資料夾。每項變更都會先給你看。",
+    "openPage": "開啟重新命名檔案",
+    "rules": "檔案如何命名",
+    "rulesSub": "這些是 Plex <a>電影</a>與<b>電視節目</b>指南中的名稱。資料夾保留 {tmdb-…}、{imdb-…} 或 {tvdb-…} 標籤，版本以 {edition-…} 命名，第一份旁邊的第二份依畫質命名，字幕和 .nfo 檔案會跟著影片移動。「不要動」中的標題、分成多張光碟的電影、花絮資料夾以及標題資料夾以外的檔案保持不變。",
+    "planAgain": "重新檢查",
+    "planning": "正在決定新名稱…",
+    "toRename_other": "{{count}} 個標題待重新命名",
+    "files_other": "{{count}} 個檔案和資料夾",
+    "named_other": "{{count}} 個名稱已正確",
+    "locked_other": "{{count}} 個在「不要動」中",
+    "none": "每個標題的名稱都符合 Plex 的要求，沒有需要重新命名的。",
+    "kind": {
+      "all": "全部",
+      "movie": "電影",
+      "series": "影集"
+    },
+    "search": "尋找標題",
+    "pickAll": "選取所有顯示的",
+    "pickNone": "不選顯示的",
+    "pick": "選取 {{name}}",
+    "changes_other": "{{count}} 項變更",
+    "folder": "資料夾",
+    "open": "開啟",
+    "more_other": "再顯示 {{count}} 個",
+    "blocked": {
+      "readOnly": "媒體庫資料夾為唯讀",
+      "sameName": "另一個標題使用了此名稱",
+      "moving": "正在移到另一個資料夾"
+    },
+    "go_other": "重新命名 {{count}} 個標題",
+    "goSub": "Box Office 會在背景逐一重新命名。Matinee 會保留觀看紀錄。",
+    "last": "上次重新命名",
+    "running": "正在重新命名… {{done}}/{{total}}",
+    "renamed_other": "已重新命名 {{count}} 個標題。",
+    "failed_other": "{{count}} 個標題無法重新命名，已保持原樣",
+    "putBack_other": "還原全部 {{count}} 個標題",
+    "keep": "保留新名稱",
+    "keepSub": "保留只會清空此清單，不會刪除任何內容。",
+    "deciding": "正在處理…"
   }
 }

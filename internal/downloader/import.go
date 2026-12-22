@@ -402,12 +402,17 @@ func (li *LibraryImporter) Import(ctx context.Context, d store.Download, dir str
 				}
 			}
 			code := fmt.Sprintf("S%02dE%02d", ep.Season, ep.Number)
+			last := ep.Number
 			for _, n := range numbers[1:] {
 				// The file's other episodes, when they aired in the same
 				// season as its first.
 				if j := slices.IndexFunc(eps, func(e store.Episode) bool { return e.Season == season && e.Number == n }); j >= 0 && real[j].Season == ep.Season {
-					code += fmt.Sprintf("E%02d", real[j].Number)
+					last = max(last, real[j].Number)
 				}
+			}
+			if last != ep.Number {
+				// As Plex names a file that holds several: S01E01-E02.
+				code += fmt.Sprintf("-E%02d", last)
 			}
 			season = ep.Season
 			name := fmt.Sprintf("%s - %s", fileName(t.Title, t.Year), code)

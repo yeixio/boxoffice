@@ -130,7 +130,11 @@
     "inQueue": "I kön",
     "grab": "Hämta",
     "preferred": "Profilen föredrar: {{words}}",
-    "avoided": "Profilen undviker: {{words}}. Väljs bara när det inte finns något annat i den här kvaliteten."
+    "avoided": "Profilen undviker: {{words}}. Väljs bara när det inte finns något annat i den här kvaliteten.",
+    "torrent": "Torrent",
+    "seeders": "Seeders: {{n}}",
+    "seedersSort": "Seeders",
+    "freeleech": "Freeleech"
   },
   "remove": {
     "deletesFolder_one": "Tar bort mappen <code>{{folder}}</code> och allt i den: <strong>{{count}} fil</strong>, <strong>{{size}}</strong>.",
@@ -1274,7 +1278,38 @@
     "omdbStep2": "Öppna länken i mejlet från OMDb för att aktivera nyckeln.",
     "omdbStep3": "Klistra in nyckeln från mejlet här och spara.",
     "omdbKey": "OMDb API-nyckel",
-    "omdbRemove": "Ta bort nyckel"
+    "omdbRemove": "Ta bort nyckel",
+    "encryption": {
+      "title": "Postkvantkryptering",
+      "sub": "Om adressen du öppnade Box Office på, dina nyhetsservrar och dina indexerare använder den.",
+      "aboutLabel": "Vad är postkvantkryptering?",
+      "about": "Kryptering håller dina nedladdningar och sökningar privata på vägen över internet. Postkvantkryptering kommer överens om sina nycklar på ett sätt som inte ens en framtida kvantdator kan knäcka, så trafik som någon spelar in i dag kan inte dekrypteras senare. Box Office erbjuder den vid varje anslutning den gör, och den används överallt där andra sidan stöder den.",
+      "checking": "Kontrollerar…",
+      "state": {
+        "on": "På",
+        "partly": "Delvis på",
+        "off": "Av",
+        "unknown": "Kunde inte kontrollera",
+        "none": "Används inte"
+      },
+      "on": "Allt som kontrollerats använder postkvantkryptering.",
+      "partly": "Vissa använder postkvantkryptering och andra inte. Box Office erbjuder den alltid, så de som är markerade Standard bestämmer: leverantören av nyhetsservern eller indexeraren, eller omvända proxyn framför Box Office.",
+      "off": "Ingen av dem använder postkvantkryptering ännu. Box Office erbjuder den alltid, så andra sidan bestämmer. En omvänd proxy eller ingress framför Box Office kan oftast slå på den.",
+      "unknown": "Box Office kunde inte ansluta för att kontrollera.",
+      "none": "Det finns inget att kontrollera än: inga nyhetsservrar eller indexerare, och sidan öppnades över vanlig http.",
+      "kind": {
+        "current": "Den här adressen",
+        "newsServer": "Nyhetsserver",
+        "indexer": "Indexerare"
+      },
+      "pq": "Postkvant",
+      "classic": "Vanlig",
+      "plain": "Okrypterad",
+      "plainHint": "Vem som helst längs vägen kan se vad som går till och från de som är markerade Inte krypterad. Slå på TLS för dem om leverantören erbjuder det; nyhetsservrar brukar ta det på port 563.",
+      "notChecked": "Inte kontrollerad",
+      "howTo": "Så slår du på det",
+      "learnMore": "Läs mer"
+    }
   },
   "mediaTypes": {
     "music": {
@@ -1551,6 +1586,29 @@
       "nameHint": "Lämna tomt för att namnge den efter appen.",
       "use": "Använd",
       "categoryPlaceholder": "movies, tv"
+    },
+    "tor": {
+      "title": "Torrenter",
+      "sub": "Box Office laddar ner torrenter själv, bredvid Usenet, och delar dem sedan vidare ett tag. Av tills du slår på det.",
+      "enable": "Ladda ner torrenter",
+      "enableHint": "Sök även i dina Torznab-indexerare och ta torrenterna de hittar. Alla som delar en torrent kan se din internetadress; om det spelar roll för dig, kör Box Office bakom ett VPN.",
+      "preferUsenet": "Föredra Usenet",
+      "preferUsenetHint": "När en Usenet-release och en torrent är lika bra, ta Usenet-releasen.",
+      "ratio": "Seeda tills delad",
+      "ratioHint": "Hur många gånger dess storlek som skickas till andra. 0 för inget mål.",
+      "ratioSuffix": "gånger dess storlek",
+      "hours": "Eller seeda i",
+      "hoursHint": "Seedningen slutar vid det som nås först, men aldrig före det indexeraren kräver. Båda på 0 slutar så fort den är nedladdad. Det torrenter skickar räknas mot datataket.",
+      "hoursSuffix": "timmar",
+      "active": "Samtidigt",
+      "activeHint": "Hur många torrenter som laddas ner samtidigt. Usenet-nedladdningar fortsätter bredvid.",
+      "seeders": "Minst seeders",
+      "seedersHint": "Avvisa torrenter som för få delar helt: de är långsamma eller blir aldrig klara.",
+      "upload": "Uppladdningsgräns",
+      "uploadHint": "Lämna 0 för ingen gräns. Nedladdning följer hastighetsgränsen och schemat ovan.",
+      "port": "Port",
+      "portHint": "Där andras torrentappar når Box Office, TCP och UDP. Vidarebefordra den i routern för snabbare nedladdningar. En ändring gäller när Box Office startar om.",
+      "listening": "Lyssnar på port {{port}}."
     }
   },
   "move": {
@@ -1824,7 +1882,18 @@
     },
     "pinnedTop": "Flyttad till toppen",
     "pinnedBottom": "Flyttad till botten",
-    "unpin": "Tillbaka till sin plats i ordningen"
+    "unpin": "Tillbaka till sin plats i ordningen",
+    "torrent": "Torrent",
+    "seeding": {
+      "title": "Seedar",
+      "sub": "Torrenter som delar det de laddade ner. Var och en slutar av sig själv när den delat nog, och dess egen kopia av filerna tas bort. Det som kom in i biblioteket stannar.",
+      "shared": "Delat {{ratio}}× dess storlek",
+      "seeded": "seedat {{time}}",
+      "goal": "mål {{goal}}",
+      "checking": "Kontrollerar sina filer",
+      "held": "Väntar",
+      "stop": "Sluta seeda"
+    }
   },
   "req": {
     "tabs": {
@@ -3178,5 +3247,58 @@
     "tmdb": "TMDB-användarnas betyg",
     "needsKey": "<link>Lägg till en gratis OMDb-nyckel</link> för att se betyg från IMDb, Rotten Tomatoes och Metacritic här.",
     "problem": "Betyg från IMDb, Rotten Tomatoes och Metacritic kunde inte hämtas just nu. Ett nytt försök görs senare."
+  },
+  "rename": {
+    "title": "Byt namn på filer",
+    "sub": "Namnger filmer och serier så som Plex vill, vilket även Matinee, Jellyfin, Emby och Kodi läser. Inget ändras förrän du väljer titlar och trycker på Byt namn, och varje titel kan återställas.",
+    "cardSub": "Byt namn på det som kom från Radarr och Sonarr, eller lades in för hand, enligt Plex namnregler: en mapp per titel, ”Titel (År)” och Season 01-mappar. Du ser varje ändring först.",
+    "openPage": "Öppna Byt namn på filer",
+    "rules": "Så namnges filerna",
+    "rulesSub": "Det här är namnen från Plex guider för <a>filmer</a> och <b>tv-serier</b>. Mappar behåller sina taggar {tmdb-…}, {imdb-…} eller {tvdb-…}, utgåvor namnges med {edition-…}, en andra kopia bredvid den första namnges efter sin kvalitet, och undertexter och .nfo-filer följer med sin video. Titlar på Rör inte, filmer uppdelade på flera skivor, extramappar och filer utanför titelns mapp lämnas som de är.",
+    "planAgain": "Titta igen",
+    "planning": "Räknar ut de nya namnen…",
+    "toRename_one": "{{count}} titel att byta namn på",
+    "toRename_other": "{{count}} titlar att byta namn på",
+    "files_one": "{{count}} fil eller mapp",
+    "files_other": "{{count}} filer och mappar",
+    "named_one": "{{count}} har redan rätt namn",
+    "named_other": "{{count}} har redan rätt namn",
+    "locked_one": "{{count}} på Rör inte",
+    "locked_other": "{{count}} på Rör inte",
+    "none": "Alla titlar har de namn Plex vill ha. Inget att byta namn på.",
+    "kind": {
+      "all": "Alla",
+      "movie": "Filmer",
+      "series": "Serier"
+    },
+    "search": "Hitta en titel",
+    "pickAll": "Välj alla som visas",
+    "pickNone": "Välj ingen som visas",
+    "pick": "Välj {{name}}",
+    "changes_one": "{{count}} ändring",
+    "changes_other": "{{count}} ändringar",
+    "folder": "mapp",
+    "open": "Öppna",
+    "more_one": "Visa {{count}} till",
+    "more_other": "Visa {{count}} till",
+    "blocked": {
+      "readOnly": "Biblioteksmappen är skrivskyddad",
+      "sameName": "En annan titel har det här namnet",
+      "moving": "Flyttas till en annan mapp"
+    },
+    "go_one": "Byt namn på {{count}} titel",
+    "go_other": "Byt namn på {{count}} titlar",
+    "goSub": "Box Office byter namn på dem en i taget i bakgrunden. Matinee behåller det som har setts.",
+    "last": "Senaste namnbytet",
+    "running": "Byter namn… {{done}} av {{total}}",
+    "renamed_one": "Bytte namn på {{count}} titel.",
+    "renamed_other": "Bytte namn på {{count}} titlar.",
+    "failed_one": "{{count}} titel kunde inte byta namn och lämnades som den var",
+    "failed_other": "{{count}} titlar kunde inte byta namn och lämnades som de var",
+    "putBack_one": "Återställ {{count}} titel",
+    "putBack_other": "Återställ alla {{count}} titlar",
+    "keep": "Behåll de nya namnen",
+    "keepSub": "Att behålla tömmer bara listan; inget raderas.",
+    "deciding": "Arbetar med dem…"
   }
 }

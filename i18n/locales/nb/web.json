@@ -130,7 +130,11 @@
     "inQueue": "I køen",
     "grab": "Hent",
     "preferred": "Profilen foretrekker: {{words}}",
-    "avoided": "Profilen unngår: {{words}}. Velges bare når det ikke finnes noe annet i denne kvaliteten."
+    "avoided": "Profilen unngår: {{words}}. Velges bare når det ikke finnes noe annet i denne kvaliteten.",
+    "torrent": "Torrent",
+    "seeders": "Seedere: {{n}}",
+    "seedersSort": "Seedere",
+    "freeleech": "Freeleech"
   },
   "remove": {
     "deletesFolder_one": "Sletter mappen <code>{{folder}}</code> og alt i den: <strong>{{count}} fil</strong>, <strong>{{size}}</strong>.",
@@ -1274,7 +1278,38 @@
     "omdbStep2": "Åpne lenken i e-posten fra OMDb for å slå på nøkkelen.",
     "omdbStep3": "Lim inn nøkkelen fra e-posten her, og lagre.",
     "omdbKey": "OMDb API-nøkkel",
-    "omdbRemove": "Fjern nøkkel"
+    "omdbRemove": "Fjern nøkkel",
+    "encryption": {
+      "title": "Postkvantekryptering",
+      "sub": "Om adressen du åpnet Box Office på, nyhetsserverne og indekserne dine bruker den.",
+      "aboutLabel": "Hva er postkvantekryptering?",
+      "about": "Kryptering holder nedlastingene og søkene dine private på vei gjennom internett. Postkvantekryptering blir enige om nøklene på en måte som selv en fremtidig kvantedatamaskin ikke kan knekke, så trafikk noen tar opp i dag kan ikke dekrypteres senere. Box Office tilbyr den på hver tilkobling den gjør, og den brukes der den andre siden støtter den.",
+      "checking": "Sjekker…",
+      "state": {
+        "on": "På",
+        "partly": "Delvis på",
+        "off": "Av",
+        "unknown": "Kunne ikke sjekke",
+        "none": "Ikke i bruk"
+      },
+      "on": "Alt som er sjekket bruker postkvantekryptering.",
+      "partly": "Noen bruker postkvantekryptering og noen ikke. Box Office tilbyr den alltid, så de som er merket Standard bestemmer: leverandøren av nyhetsserveren eller indekseren, eller den omvendte proxyen foran Box Office.",
+      "off": "Ingen av dem bruker postkvantekryptering ennå. Box Office tilbyr den alltid, så den andre siden bestemmer. En omvendt proxy eller ingress foran Box Office kan som regel slå den på.",
+      "unknown": "Box Office kunne ikke koble til for å sjekke.",
+      "none": "Det er ingenting å sjekke ennå: ingen nyhetsservere eller indeksere, og denne siden ble åpnet over vanlig http.",
+      "kind": {
+        "current": "Denne adressen",
+        "newsServer": "Nyhetsserver",
+        "indexer": "Indekser"
+      },
+      "pq": "Postkvante",
+      "classic": "Vanlig",
+      "plain": "Ukryptert",
+      "plainHint": "Hvem som helst underveis kan se hva som går til og fra dem som er merket Ikke kryptert. Slå på TLS for dem hvis leverandøren tilbyr det; nyhetsservere bruker vanligvis port 563 til det.",
+      "notChecked": "Ikke sjekket",
+      "howTo": "Slik slår du det på",
+      "learnMore": "Les mer"
+    }
   },
   "mediaTypes": {
     "music": {
@@ -1551,6 +1586,29 @@
       "nameHint": "La stå tomt for å gi den navn etter appen.",
       "use": "Bruk",
       "categoryPlaceholder": "movies, tv"
+    },
+    "tor": {
+      "title": "Torrenter",
+      "sub": "Box Office laster ned torrenter selv, ved siden av Usenet, og deler dem videre en stund. Av til du slår det på.",
+      "enable": "Last ned torrenter",
+      "enableHint": "Søk også i Torznab-indekserne dine, og ta torrentene de finner. Alle som deler en torrent, kan se internettadressen din; betyr det noe for deg, kjør Box Office bak en VPN.",
+      "preferUsenet": "Foretrekk Usenet",
+      "preferUsenetHint": "Når en Usenet-utgivelse og en torrent er like gode, ta Usenet-utgivelsen.",
+      "ratio": "Seed til delt",
+      "ratioHint": "Hvor mange ganger størrelsen som sendes til andre. 0 for ikke noe mål.",
+      "ratioSuffix": "ganger størrelsen",
+      "hours": "Eller seed i",
+      "hoursHint": "Seedingen stopper ved det som nås først, men aldri før indekseren krever. Begge på 0 stopper så snart den er lastet ned. Det torrenter sender, teller mot datataket.",
+      "hoursSuffix": "timer",
+      "active": "Samtidig",
+      "activeHint": "Hvor mange torrenter som lastes ned samtidig. Usenet-nedlastinger fortsetter ved siden av.",
+      "seeders": "Færrest seedere",
+      "seedersHint": "Avvis torrenter som for få deler helt: de er trege eller blir aldri ferdige.",
+      "upload": "Opplastingsgrense",
+      "uploadHint": "La stå på 0 for ingen grense. Nedlasting følger fartsgrensen og timeplanen over.",
+      "port": "Port",
+      "portHint": "Der andres torrentapper når Box Office, TCP og UDP. Videresend den i ruteren for raskere nedlastinger. En endring gjelder når Box Office starter på nytt.",
+      "listening": "Lytter på port {{port}}."
     }
   },
   "move": {
@@ -1824,7 +1882,18 @@
     },
     "pinnedTop": "Flyttet til toppen",
     "pinnedBottom": "Flyttet til bunnen",
-    "unpin": "Tilbake til sin plass i rekkefølgen"
+    "unpin": "Tilbake til sin plass i rekkefølgen",
+    "torrent": "Torrent",
+    "seeding": {
+      "title": "Seeder",
+      "sub": "Torrenter som deler det de lastet ned. Hver stopper av seg selv når den har delt nok, og dens egen kopi av filene slettes. Det som kom inn i biblioteket, blir.",
+      "shared": "Delt {{ratio}}× størrelsen",
+      "seeded": "seedet {{time}}",
+      "goal": "mål {{goal}}",
+      "checking": "Sjekker filene sine",
+      "held": "Venter",
+      "stop": "Stopp seeding"
+    }
   },
   "req": {
     "tabs": {
@@ -3178,5 +3247,58 @@
     "tmdb": "TMDB-brukernes vurdering",
     "needsKey": "<link>Legg til en gratis OMDb-nøkkel</link> for å se vurderinger fra IMDb, Rotten Tomatoes og Metacritic her.",
     "problem": "Vurderinger fra IMDb, Rotten Tomatoes og Metacritic kunne ikke hentes akkurat nå. Det prøves igjen senere."
+  },
+  "rename": {
+    "title": "Gi filer nytt navn",
+    "sub": "Navngir filmer og serier slik Plex ber om, noe Matinee, Jellyfin, Emby og Kodi også leser. Ingenting endres før du velger titler og trykker Gi nytt navn, og hver tittel kan settes tilbake.",
+    "cardSub": "Gi nytt navn til det som kom fra Radarr og Sonarr, eller ble lagt inn for hånd, etter Plex sine navneregler: én mappe per tittel, «Tittel (År)» og Season 01-mapper. Du ser hver endring først.",
+    "openPage": "Åpne Gi filer nytt navn",
+    "rules": "Slik navngis filene",
+    "rulesSub": "Dette er navnene fra Plex sine veiledninger for <a>filmer</a> og <b>TV-serier</b>. Mapper beholder taggene {tmdb-…}, {imdb-…} eller {tvdb-…}, utgaver navngis med {edition-…}, en ekstra kopi ved siden av den første navngis etter kvaliteten, og undertekster og .nfo-filer følger videoen sin. Titler på Ikke rør, filmer delt over flere plater, ekstramapper og filer utenfor tittelens mappe blir som de er.",
+    "planAgain": "Se igjen",
+    "planning": "Finner de nye navnene…",
+    "toRename_one": "{{count}} tittel å gi nytt navn",
+    "toRename_other": "{{count}} titler å gi nytt navn",
+    "files_one": "{{count}} fil eller mappe",
+    "files_other": "{{count}} filer og mapper",
+    "named_one": "{{count}} har allerede riktig navn",
+    "named_other": "{{count}} har allerede riktig navn",
+    "locked_one": "{{count}} på Ikke rør",
+    "locked_other": "{{count}} på Ikke rør",
+    "none": "Alle titler har navnene Plex ber om. Ingenting å endre.",
+    "kind": {
+      "all": "Alle",
+      "movie": "Filmer",
+      "series": "Serier"
+    },
+    "search": "Finn en tittel",
+    "pickAll": "Velg alle som vises",
+    "pickNone": "Velg ingen som vises",
+    "pick": "Velg {{name}}",
+    "changes_one": "{{count}} endring",
+    "changes_other": "{{count}} endringer",
+    "folder": "mappe",
+    "open": "Åpne",
+    "more_one": "Vis {{count}} til",
+    "more_other": "Vis {{count}} til",
+    "blocked": {
+      "readOnly": "Bibliotekmappen er skrivebeskyttet",
+      "sameName": "En annen tittel har dette navnet",
+      "moving": "Flyttes til en annen mappe"
+    },
+    "go_one": "Gi {{count}} tittel nytt navn",
+    "go_other": "Gi {{count}} titler nytt navn",
+    "goSub": "Box Office gir dem nytt navn én om gangen i bakgrunnen. Matinee husker hva som er sett.",
+    "last": "Siste navneendring",
+    "running": "Gir nytt navn… {{done}} av {{total}}",
+    "renamed_one": "Ga {{count}} tittel nytt navn.",
+    "renamed_other": "Ga {{count}} titler nytt navn.",
+    "failed_one": "{{count}} tittel kunne ikke få nytt navn og ble som den var",
+    "failed_other": "{{count}} titler kunne ikke få nytt navn og ble som de var",
+    "putBack_one": "Sett tilbake {{count}} tittel",
+    "putBack_other": "Sett tilbake alle {{count}} titler",
+    "keep": "Behold de nye navnene",
+    "keepSub": "Å beholde tømmer bare denne listen; ingenting slettes.",
+    "deciding": "Jobber med dem…"
   }
 }

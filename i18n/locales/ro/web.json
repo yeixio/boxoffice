@@ -139,7 +139,11 @@
     "inQueue": "În coadă",
     "grab": "Descarcă",
     "preferred": "Profilul preferă: {{words}}",
-    "avoided": "Profilul evită: {{words}}. Aleasă doar când nu există altceva de această calitate."
+    "avoided": "Profilul evită: {{words}}. Aleasă doar când nu există altceva de această calitate.",
+    "torrent": "Torrent",
+    "seeders": "Seederi: {{n}}",
+    "seedersSort": "Seederi",
+    "freeleech": "Freeleech"
   },
   "remove": {
     "deletesFolder_one": "Șterge dosarul <code>{{folder}}</code> și tot ce conține: <strong>{{count}} fișier</strong>, <strong>{{size}}</strong>.",
@@ -1351,7 +1355,38 @@
     "omdbStep2": "Deschide linkul din e-mailul trimis de OMDb ca să activezi cheia.",
     "omdbStep3": "Lipește aici cheia din acel e-mail și salvează.",
     "omdbKey": "Cheie API OMDb",
-    "omdbRemove": "Elimină cheia"
+    "omdbRemove": "Elimină cheia",
+    "encryption": {
+      "title": "Criptare post-cuantică",
+      "sub": "Dacă o folosesc adresa la care ai deschis Box Office, serverele tale de știri și indexatorii.",
+      "aboutLabel": "Ce este criptarea post-cuantică?",
+      "about": "Criptarea îți păstrează private descărcările și căutările pe drumul lor prin internet. Criptarea post-cuantică își stabilește cheile într-un mod pe care nici un viitor calculator cuantic nu îl poate sparge, așa că traficul înregistrat azi nu poate fi decriptat mai târziu. Box Office o oferă la fiecare conexiune pe care o face și este folosită oriunde cealaltă parte o acceptă.",
+      "checking": "Se verifică…",
+      "state": {
+        "on": "Activată",
+        "partly": "Activată parțial",
+        "off": "Dezactivată",
+        "unknown": "Nu s-a putut verifica",
+        "none": "Nefolosită"
+      },
+      "on": "Tot ce s-a verificat folosește criptare post-cuantică.",
+      "partly": "Unele folosesc criptare post-cuantică, altele nu. Box Office o oferă mereu, deci decid cele marcate Standard: furnizorul serverului de știri sau al indexatorului, ori reverse proxy-ul din fața Box Office.",
+      "off": "Niciunul nu folosește încă criptare post-cuantică. Box Office o oferă mereu, deci decide cealaltă parte. Un reverse proxy sau un ingress în fața Box Office o poate activa de obicei.",
+      "unknown": "Box Office nu s-a putut conecta pentru a verifica.",
+      "none": "Încă nu e nimic de verificat: niciun server de știri sau indexator, iar pagina a fost deschisă prin http simplu.",
+      "kind": {
+        "current": "Această adresă",
+        "newsServer": "Server de știri",
+        "indexer": "Indexator"
+      },
+      "pq": "Post-cuantică",
+      "classic": "Standard",
+      "plain": "Necriptată",
+      "plainHint": "Oricine de pe traseu poate vedea ce circulă spre și dinspre cele marcate Necriptat. Activează TLS pentru ele dacă furnizorul îl oferă; serverele de știri îl folosesc de obicei pe portul 563.",
+      "notChecked": "Neverificată",
+      "howTo": "Cum o activezi",
+      "learnMore": "Află mai multe"
+    }
   },
   "mediaTypes": {
     "music": {
@@ -1641,6 +1676,29 @@
       "nameHint": "Lasă gol pentru a-l numi după aplicație.",
       "use": "Folosește",
       "categoryPlaceholder": "movies, tv"
+    },
+    "tor": {
+      "title": "Torrente",
+      "sub": "Box Office descarcă singur torrente, alături de Usenet, și apoi le distribuie o vreme. Oprit până îl pornești.",
+      "enable": "Descarcă torrente",
+      "enableHint": "Caută și în indexerele tale Torznab și ia torrentele găsite. Toți cei care distribuie un torrent îți văd adresa de internet; dacă asta contează, rulează Box Office în spatele unui VPN.",
+      "preferUsenet": "Preferă Usenet",
+      "preferUsenetHint": "Când o lansare Usenet și un torrent sunt la fel de bune, ia-o pe cea Usenet.",
+      "ratio": "Distribuie până trimite",
+      "ratioHint": "De câte ori mărimea lui să trimită altora. 0 pentru niciun obiectiv.",
+      "ratioSuffix": "ori mărimea lui",
+      "hours": "Sau distribuie timp de",
+      "hoursHint": "Distribuirea se oprește la ce se atinge mai întâi, dar niciodată înainte de cât cere indexerul. Ambele pe 0 o opresc după descărcare. Ce trimit torrentele contează la limita de date.",
+      "hoursSuffix": "ore",
+      "active": "Deodată",
+      "activeHint": "Câte torrente se descarcă în același timp. Descărcările Usenet continuă alături.",
+      "seeders": "Cei mai puțini seederi",
+      "seedersHint": "Refuză torrentele pe care prea puțini le distribuie întregi: sunt lente sau nu se termină.",
+      "upload": "Limită de încărcare",
+      "uploadHint": "Lasă 0 pentru fără limită. Descărcarea urmează limita de viteză și programul de mai sus.",
+      "port": "Port",
+      "portHint": "Pe aici aplicațiile torrent ale altora ajung la Box Office, TCP și UDP. Redirecționează-l în router pentru descărcări mai rapide. O schimbare se aplică la repornirea Box Office.",
+      "listening": "Ascultă pe portul {{port}}."
     }
   },
   "move": {
@@ -1921,7 +1979,18 @@
     },
     "pinnedTop": "Mutată sus",
     "pinnedBottom": "Mutată jos",
-    "unpin": "Înapoi la locul ei în ordine"
+    "unpin": "Înapoi la locul ei în ordine",
+    "torrent": "Torrent",
+    "seeding": {
+      "title": "Distribuire",
+      "sub": "Torrente care distribuie ce au descărcat. Fiecare se oprește singur când a distribuit destul, iar copia proprie a fișierelor dispare. Ce a intrat în bibliotecă rămâne.",
+      "shared": "Trimis {{ratio}}× mărimea",
+      "seeded": "distribuit {{time}}",
+      "goal": "obiectiv {{goal}}",
+      "checking": "Își verifică fișierele",
+      "held": "Așteaptă",
+      "stop": "Oprește distribuirea"
+    }
   },
   "req": {
     "tabs": {
@@ -3301,5 +3370,68 @@
     "tmdb": "Nota utilizatorilor TMDB",
     "needsKey": "<link>Adaugă o cheie OMDb gratuită</link> ca să vezi aici notele IMDb, Rotten Tomatoes și Metacritic.",
     "problem": "Notele IMDb, Rotten Tomatoes și Metacritic nu au putut fi obținute acum. Se va încerca din nou mai târziu."
+  },
+  "rename": {
+    "title": "Redenumește fișierele",
+    "sub": "Denumește filmele și serialele așa cum cere Plex, nume pe care le citesc și Matinee, Jellyfin, Emby și Kodi. Nimic nu se schimbă până nu alegi titluri și apeși Redenumește, iar fiecare titlu poate fi readus cum era.",
+    "cardSub": "Redenumește ce a venit din Radarr și Sonarr sau a fost pus de mână, după regulile de denumire Plex: un dosar pe titlu, „Titlu (An)” și dosare Season 01. Vezi fiecare schimbare înainte.",
+    "openPage": "Deschide Redenumește fișierele",
+    "rules": "Cum se denumesc fișierele",
+    "rulesSub": "Acestea sunt numele din ghidurile Plex pentru <a>filme</a> și <b>seriale</b>. Dosarele își păstrează etichetele {tmdb-…}, {imdb-…} sau {tvdb-…}, edițiile se denumesc cu {edition-…}, o a doua copie lângă prima se denumește după calitate, iar subtitrările și fișierele .nfo își urmează videoclipul. Titlurile pe Nu atinge, filmele împărțite pe mai multe discuri, dosarele cu extra și fișierele din afara dosarului titlului rămân cum sunt.",
+    "planAgain": "Uită-te din nou",
+    "planning": "Se stabilesc numele noi…",
+    "toRename_few": "{{count}} titluri de redenumit",
+    "toRename_one": "{{count}} titlu de redenumit",
+    "toRename_other": "{{count}} de titluri de redenumit",
+    "files_few": "{{count}} fișiere și dosare",
+    "files_one": "{{count}} fișier sau dosar",
+    "files_other": "{{count}} de fișiere și dosare",
+    "named_few": "{{count}} denumite deja corect",
+    "named_one": "{{count}} denumit deja corect",
+    "named_other": "{{count}} denumite deja corect",
+    "locked_few": "{{count}} pe Nu atinge",
+    "locked_one": "{{count}} pe Nu atinge",
+    "locked_other": "{{count}} pe Nu atinge",
+    "none": "Fiecare titlu are numele cerut de Plex. Nimic de redenumit.",
+    "kind": {
+      "all": "Toate",
+      "movie": "Filme",
+      "series": "Seriale"
+    },
+    "search": "Caută un titlu",
+    "pickAll": "Alege toate cele afișate",
+    "pickNone": "Niciunul dintre cele afișate",
+    "pick": "Alege {{name}}",
+    "changes_few": "{{count}} schimbări",
+    "changes_one": "{{count}} schimbare",
+    "changes_other": "{{count}} de schimbări",
+    "folder": "dosar",
+    "open": "Deschide",
+    "more_few": "Arată încă {{count}}",
+    "more_one": "Arată încă {{count}}",
+    "more_other": "Arată încă {{count}}",
+    "blocked": {
+      "readOnly": "Dosarul bibliotecii este doar în citire",
+      "sameName": "Alt titlu are acest nume",
+      "moving": "Se mută în alt dosar"
+    },
+    "go_few": "Redenumește {{count}} titluri",
+    "go_one": "Redenumește {{count}} titlu",
+    "go_other": "Redenumește {{count}} de titluri",
+    "goSub": "Box Office le redenumește pe rând, în fundal. Matinee păstrează ce s-a vizionat.",
+    "last": "Ultima redenumire",
+    "running": "Se redenumește… {{done}} din {{total}}",
+    "renamed_few": "S-au redenumit {{count}} titluri.",
+    "renamed_one": "S-a redenumit {{count}} titlu.",
+    "renamed_other": "S-au redenumit {{count}} de titluri.",
+    "failed_few": "{{count}} titluri nu au putut fi redenumite și au rămas cum erau",
+    "failed_one": "{{count}} titlu nu a putut fi redenumit și a rămas cum era",
+    "failed_other": "{{count}} de titluri nu au putut fi redenumite și au rămas cum erau",
+    "putBack_few": "Readu toate cele {{count}} titluri",
+    "putBack_one": "Readu {{count}} titlu",
+    "putBack_other": "Readu toate cele {{count}} de titluri",
+    "keep": "Păstrează numele noi",
+    "keepSub": "Păstrarea doar golește lista; nu se șterge nimic.",
+    "deciding": "Se procesează…"
   }
 }

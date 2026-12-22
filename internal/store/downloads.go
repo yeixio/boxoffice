@@ -92,7 +92,10 @@ type Download struct {
 	Group  string `json:"group"`
 	// Pinned is where it was moved by hand (PinnedTop, PinnedBottom): it
 	// stays there whatever the order.
-	Pinned     int       `json:"pinned,omitempty"`
+	Pinned int `json:"pinned,omitempty"`
+	// Protocol is how it's fetched: "" (Usenet, from its NZB) or
+	// ProtocolTorrent.
+	Protocol   string    `json:"protocol,omitempty"`
 	AddedAt    time.Time `json:"addedAt"`
 	StartedAt  time.Time `json:"startedAt,omitzero"`
 	FinishedAt time.Time `json:"finishedAt,omitzero"`
@@ -112,14 +115,14 @@ type PartFile struct {
 func (d Download) Finished() bool { return d.Status == DownloadCompleted || d.Status == DownloadFailed }
 
 const downloadCols = `id, name, status, kind, title_id, episode_ids, quality, indexer, source, password, size, done_bytes, failed_bytes,
-	done_files, position, folder, message, imported_to, quarantined, added_at, started_at, finished_at, edition, mode, missing, fetched, done_names, file_as, partial, reason, pinned`
+	done_files, position, folder, message, imported_to, quarantined, added_at, started_at, finished_at, edition, mode, missing, fetched, done_names, file_as, partial, reason, pinned, protocol`
 
 func scanDownload(r interface{ Scan(...any) error }) (Download, error) {
 	var d Download
 	var eps, files, names, partial string
 	var added, started, finished int64
 	err := r.Scan(&d.ID, &d.Name, &d.Status, &d.Kind, &d.TitleID, &eps, &d.Quality, &d.Indexer, &d.Source, &d.Password, &d.Size,
-		&d.DoneBytes, &d.FailedBytes, &files, &d.Position, &d.Folder, &d.Message, &d.ImportedTo, &d.Quarantined, &added, &started, &finished, &d.Edition, &d.Mode, &d.Missing, &d.Fetched, &names, &d.FileAs, &partial, &d.Reason, &d.Pinned)
+		&d.DoneBytes, &d.FailedBytes, &files, &d.Position, &d.Folder, &d.Message, &d.ImportedTo, &d.Quarantined, &added, &started, &finished, &d.Edition, &d.Mode, &d.Missing, &d.Fetched, &names, &d.FileAs, &partial, &d.Reason, &d.Pinned, &d.Protocol)
 	if errors.Is(err, sql.ErrNoRows) {
 		return d, ErrNotFound
 	}
@@ -158,9 +161,9 @@ func (s *Store) AddDownload(ctx context.Context, d Download) (Download, error) {
 	if d.Status == "" {
 		d.Status = DownloadQueued
 	}
-	id, err := s.insert(ctx, `INSERT INTO downloads (name, status, kind, title_id, episode_ids, quality, indexer, source, password, size, position, added_at, edition, mode, file_as, reason)
-		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-		d.Name, d.Status, d.Kind, d.TitleID, jsonText(d.EpisodeIDs), d.Quality, d.Indexer, d.Source, d.Password, d.Size, pos+1, now(), d.Edition, d.Mode, d.FileAs, d.Reason)
+	id, err := s.insert(ctx, `INSERT INTO downloads (name, status, kind, title_id, episode_ids, quality, indexer, source, password, size, position, added_at, edition, mode, file_as, reason, protocol)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+		d.Name, d.Status, d.Kind, d.TitleID, jsonText(d.EpisodeIDs), d.Quality, d.Indexer, d.Source, d.Password, d.Size, pos+1, now(), d.Edition, d.Mode, d.FileAs, d.Reason, d.Protocol)
 	if err != nil {
 		return d, err
 	}

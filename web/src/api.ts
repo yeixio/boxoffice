@@ -609,6 +609,8 @@ export type Download = {
   group: string
   // Moved to the top (1) or bottom (-1) by hand: it stays there.
   pinned?: number
+  // "torrent" for a torrent; Usenet otherwise.
+  protocol?: string
   addedAt: string
   startedAt?: string
   finishedAt?: string
@@ -642,8 +644,42 @@ export type SpeedNow = SpeedStep & {
   zone: string
   clock: string
 }
+// What Box Office does with torrents. seedRatio and seedHours: seeding
+// stops at whichever comes first, never before the indexer asks.
+export type TorrentSettings = {
+  enabled: boolean
+  port: number
+  seedRatio: number
+  seedHours: number
+  // KB/s, 0 for none.
+  uploadLimit: number
+  active: number
+  minSeeders: number
+  preferUsenet: boolean
+}
+// A torrent sharing what it downloaded.
+export type Seeding = {
+  downloadId: number
+  name: string
+  size: number
+  indexer?: string
+  private?: boolean
+  uploaded: number
+  ratio: number
+  goalRatio: number
+  seededSecs: number
+  goalSecs: number
+  peers: number
+  held?: boolean
+  checking?: boolean
+  addedAt: string
+}
 export type Downloads = {
   settings: DownloadSettings
+  torrents: TorrentSettings
+  seeding: Seeding[]
+  // The port the torrent client listens on, once it's started (0 before).
+  torrentPort: number
   schedule: SpeedSchedule
   speedNow: SpeedNow
   priority: QueuePriority
@@ -717,6 +753,10 @@ export type Candidate = {
   // Words in its name the profile's release preferences prefer and avoid.
   preferred?: string[]
   avoided?: string[]
+  // Torrents: how many share it whole, and in all.
+  seeders?: number
+  peers?: number
+  freeleech?: boolean
 }
 export type ReleaseResults = { releases: Candidate[]; errors?: string[]; searched: number }
 export type IndexerCaps = { categories: { id: number; name: string; subs?: { id: number; name: string }[] }[]; movieSearch: boolean; tvSearch: boolean }

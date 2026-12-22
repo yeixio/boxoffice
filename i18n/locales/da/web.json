@@ -130,7 +130,11 @@
     "inQueue": "I køen",
     "grab": "Hent",
     "preferred": "Profilen foretrækker: {{words}}",
-    "avoided": "Profilen undgår: {{words}}. Vælges kun, når der ikke er andet i denne kvalitet."
+    "avoided": "Profilen undgår: {{words}}. Vælges kun, når der ikke er andet i denne kvalitet.",
+    "torrent": "Torrent",
+    "seeders": "Seeders: {{n}}",
+    "seedersSort": "Seeders",
+    "freeleech": "Freeleech"
   },
   "remove": {
     "deletesFolder_one": "Sletter mappen <code>{{folder}}</code> og alt i den: <strong>{{count}} fil</strong>, <strong>{{size}}</strong>.",
@@ -1274,7 +1278,38 @@
     "omdbStep2": "Åbn linket i mailen fra OMDb for at slå nøglen til.",
     "omdbStep3": "Indsæt nøglen fra mailen her, og gem.",
     "omdbKey": "OMDb API-nøgle",
-    "omdbRemove": "Fjern nøgle"
+    "omdbRemove": "Fjern nøgle",
+    "encryption": {
+      "title": "Post-kvante-kryptering",
+      "sub": "Om adressen, du åbnede Box Office på, dine nyhedsservere og dine indeksere bruger det.",
+      "aboutLabel": "Hvad er post-kvante-kryptering?",
+      "about": "Kryptering holder dine downloads og søgninger private på vejen over internettet. Post-kvantekryptering aftaler sine nøgler på en måde, som selv en fremtidig kvantecomputer ikke kan bryde, så trafik, som nogen optager i dag, kan ikke dekrypteres senere. Box Office tilbyder det på hver forbindelse, det laver, og det bruges overalt, hvor den anden side understøtter det.",
+      "checking": "Tjekker…",
+      "state": {
+        "on": "Til",
+        "partly": "Delvist til",
+        "off": "Fra",
+        "unknown": "Kunne ikke tjekke",
+        "none": "Ikke i brug"
+      },
+      "on": "Alt det kontrollerede bruger post-kvantekryptering.",
+      "partly": "Nogle bruger post-kvantekryptering og andre ikke. Box Office tilbyder det altid, så dem, der er markeret Standard, bestemmer: udbyderen af nyhedsserveren eller indekseren, eller den omvendte proxy foran Box Office.",
+      "off": "Ingen af dem bruger post-kvantekryptering endnu. Box Office tilbyder det altid, så den anden side bestemmer. En omvendt proxy eller ingress foran Box Office kan som regel slå det til.",
+      "unknown": "Box Office kunne ikke oprette forbindelse for at kontrollere.",
+      "none": "Der er intet at kontrollere endnu: ingen nyhedsservere eller indeksere, og siden blev åbnet over almindelig http.",
+      "kind": {
+        "current": "Denne adresse",
+        "newsServer": "Nyhedsserver",
+        "indexer": "Indekser"
+      },
+      "pq": "Post-kvante",
+      "classic": "Almindelig",
+      "plain": "Ukrypteret",
+      "plainHint": "Alle undervejs kan se, hvad der går til og fra dem, der er markeret Ikke krypteret. Slå TLS til for dem, hvis udbyderen tilbyder det; nyhedsservere bruger normalt port 563 til det.",
+      "notChecked": "Ikke tjekket",
+      "howTo": "Sådan slår du det til",
+      "learnMore": "Læs mere"
+    }
   },
   "mediaTypes": {
     "music": {
@@ -1551,6 +1586,29 @@
       "nameHint": "Lad stå tomt for at navngive den efter appen.",
       "use": "Brug den",
       "categoryPlaceholder": "movies, tv"
+    },
+    "tor": {
+      "title": "Torrents",
+      "sub": "Box Office downloader selv torrents, ved siden af Usenet, og deler dem videre et stykke tid. Slået fra, indtil du slår det til.",
+      "enable": "Download torrents",
+      "enableHint": "Søg også i dine Torznab-indeksere, og tag de torrents, de finder. Alle, der deler en torrent, kan se din internetadresse; betyder det noget for dig, så kør Box Office bag en VPN.",
+      "preferUsenet": "Foretræk Usenet",
+      "preferUsenetHint": "Når en Usenet-udgivelse og en torrent er lige gode, tag Usenet-udgivelsen.",
+      "ratio": "Seed, indtil delt",
+      "ratioHint": "Hvor mange gange dens størrelse der sendes til andre. 0 for intet mål.",
+      "ratioSuffix": "gange dens størrelse",
+      "hours": "Eller seed i",
+      "hoursHint": "Seedningen stopper ved det, der nås først, men aldrig før indekseren kræver. Begge på 0 stopper, så snart den er downloadet. Det, torrents sender, tæller med i datagrænsen.",
+      "hoursSuffix": "timer",
+      "active": "Samtidig",
+      "activeHint": "Hvor mange torrents der downloader på samme tid. Usenet-downloads fortsætter ved siden af.",
+      "seeders": "Færrest seeders",
+      "seedersHint": "Afvis torrents, som for få deler helt: de er langsomme eller bliver aldrig færdige.",
+      "upload": "Uploadgrænse",
+      "uploadHint": "Lad den stå på 0 for ingen grænse. Download følger hastighedsgrænsen og tidsplanen ovenfor.",
+      "port": "Port",
+      "portHint": "Hvor andres torrent-apps når Box Office, TCP og UDP. Viderestil den i din router for hurtigere downloads. En ændring virker, når Box Office genstarter.",
+      "listening": "Lytter på port {{port}}."
     }
   },
   "move": {
@@ -1824,7 +1882,18 @@
     },
     "pinnedTop": "Flyttet til toppen",
     "pinnedBottom": "Flyttet til bunden",
-    "unpin": "Tilbage på sin plads i rækkefølgen"
+    "unpin": "Tilbage på sin plads i rækkefølgen",
+    "torrent": "Torrent",
+    "seeding": {
+      "title": "Seeder",
+      "sub": "Torrents, der deler det, de downloadede. Hver stopper af sig selv, når den har delt nok, og dens egen kopi af filerne slettes. Det, der kom ind i biblioteket, bliver.",
+      "shared": "Delt {{ratio}}× dens størrelse",
+      "seeded": "seedet {{time}}",
+      "goal": "mål {{goal}}",
+      "checking": "Tjekker sine filer",
+      "held": "Venter",
+      "stop": "Stop seedning"
+    }
   },
   "req": {
     "tabs": {
@@ -3178,5 +3247,58 @@
     "tmdb": "TMDB-brugernes bedømmelse",
     "needsKey": "<link>Tilføj en gratis OMDb-nøgle</link> for at se bedømmelser fra IMDb, Rotten Tomatoes og Metacritic her.",
     "problem": "Bedømmelser fra IMDb, Rotten Tomatoes og Metacritic kunne ikke hentes lige nu. Der prøves igen senere."
+  },
+  "rename": {
+    "title": "Omdøb filer",
+    "sub": "Navngiver film og serier, som Plex beder om, hvilket Matinee, Jellyfin, Emby og Kodi også læser. Intet ændres, før du vælger titler og trykker Omdøb, og hver titel kan sættes tilbage.",
+    "cardSub": "Omdøb det, der kom fra Radarr og Sonarr eller blev lagt ind i hånden, efter Plex’ navneregler: én mappe pr. titel, »Titel (År)« og Season 01-mapper. Du ser hver ændring først.",
+    "openPage": "Åbn Omdøb filer",
+    "rules": "Sådan navngives filerne",
+    "rulesSub": "Det er navnene fra Plex’ vejledninger for <a>film</a> og <b>tv-serier</b>. Mapper beholder deres mærker {tmdb-…}, {imdb-…} eller {tvdb-…}, udgaver navngives med {edition-…}, en ekstra kopi ved siden af den første navngives efter sin kvalitet, og undertekster og .nfo-filer følger med deres video. Titler på Rør ikke, film delt over flere diske, mapper med ekstramateriale og filer uden for titlens mappe forbliver som de er.",
+    "planAgain": "Se igen",
+    "planning": "Finder de nye navne…",
+    "toRename_one": "{{count}} titel at omdøbe",
+    "toRename_other": "{{count}} titler at omdøbe",
+    "files_one": "{{count}} fil eller mappe",
+    "files_other": "{{count}} filer og mapper",
+    "named_one": "{{count}} har allerede det rigtige navn",
+    "named_other": "{{count}} har allerede det rigtige navn",
+    "locked_one": "{{count}} på Rør ikke",
+    "locked_other": "{{count}} på Rør ikke",
+    "none": "Alle titler har de navne, Plex beder om. Intet at omdøbe.",
+    "kind": {
+      "all": "Alle",
+      "movie": "Film",
+      "series": "Serier"
+    },
+    "search": "Find en titel",
+    "pickAll": "Vælg alle viste",
+    "pickNone": "Vælg ingen viste",
+    "pick": "Vælg {{name}}",
+    "changes_one": "{{count}} ændring",
+    "changes_other": "{{count}} ændringer",
+    "folder": "mappe",
+    "open": "Åbn",
+    "more_one": "Vis {{count}} mere",
+    "more_other": "Vis {{count}} mere",
+    "blocked": {
+      "readOnly": "Biblioteksmappen er skrivebeskyttet",
+      "sameName": "En anden titel har dette navn",
+      "moving": "Flyttes til en anden mappe"
+    },
+    "go_one": "Omdøb {{count}} titel",
+    "go_other": "Omdøb {{count}} titler",
+    "goSub": "Box Office omdøber dem én ad gangen i baggrunden. Matinee husker, hvad der er set.",
+    "last": "Seneste omdøbning",
+    "running": "Omdøber… {{done}} af {{total}}",
+    "renamed_one": "Omdøbte {{count}} titel.",
+    "renamed_other": "Omdøbte {{count}} titler.",
+    "failed_one": "{{count}} titel kunne ikke omdøbes og blev, som den var",
+    "failed_other": "{{count}} titler kunne ikke omdøbes og blev, som de var",
+    "putBack_one": "Sæt {{count}} titel tilbage",
+    "putBack_other": "Sæt alle {{count}} titler tilbage",
+    "keep": "Behold de nye navne",
+    "keepSub": "At beholde tømmer kun listen; intet slettes.",
+    "deciding": "Arbejder på dem…"
   }
 }

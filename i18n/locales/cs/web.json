@@ -148,7 +148,11 @@
     "inQueue": "Ve frontě",
     "grab": "Stáhnout",
     "preferred": "Profil upřednostňuje: {{words}}",
-    "avoided": "Profil se vyhýbá: {{words}}. Vybere se jen tehdy, když v této kvalitě není nic jiného."
+    "avoided": "Profil se vyhýbá: {{words}}. Vybere se jen tehdy, když v této kvalitě není nic jiného.",
+    "torrent": "Torrent",
+    "seeders": "Seedy: {{n}}",
+    "seedersSort": "Seedy",
+    "freeleech": "Freeleech"
   },
   "remove": {
     "deletesFolder_one": "Smaže složku <code>{{folder}}</code> a vše v ní: <strong>{{count}} soubor</strong>, <strong>{{size}}</strong>.",
@@ -1428,7 +1432,38 @@
     "omdbStep2": "Klíč zapnete otevřením odkazu v e-mailu od OMDb.",
     "omdbStep3": "Vložte sem klíč z toho e-mailu a uložte.",
     "omdbKey": "Klíč API OMDb",
-    "omdbRemove": "Odebrat klíč"
+    "omdbRemove": "Odebrat klíč",
+    "encryption": {
+      "title": "Postkvantové šifrování",
+      "sub": "Zda ho používá adresa, na které jste Box Office otevřeli, vaše news servery a indexery.",
+      "aboutLabel": "Co je postkvantové šifrování?",
+      "about": "Šifrování chrání vaše stahování a hledání na cestě internetem. Postkvantové šifrování se na klíčích dohodne tak, že je neprolomí ani budoucí kvantový počítač, takže provoz, který někdo zaznamená dnes, nepůjde později rozšifrovat. Box Office ho nabízí u každého spojení, které navazuje, a používá se všude, kde ho druhá strana podporuje.",
+      "checking": "Kontrola…",
+      "state": {
+        "on": "Zapnuto",
+        "partly": "Částečně zapnuto",
+        "off": "Vypnuto",
+        "unknown": "Nelze ověřit",
+        "none": "Nepoužívá se"
+      },
+      "on": "Vše zkontrolované používá postkvantové šifrování.",
+      "partly": "Některé používají postkvantové šifrování a jiné ne. Box Office ho vždy nabízí, takže rozhodují ty označené jako Standardní: poskytovatel news serveru nebo indexeru, nebo reverzní proxy před Box Office.",
+      "off": "Žádné z nich zatím postkvantové šifrování nepoužívá. Box Office ho vždy nabízí, takže rozhoduje druhá strana. Reverzní proxy nebo ingress před Box Office ho obvykle umí zapnout.",
+      "unknown": "Box Office se nemohl připojit, aby to zkontroloval.",
+      "none": "Zatím není co kontrolovat: žádné news servery ani indexery a tato stránka byla otevřena přes obyčejné http.",
+      "kind": {
+        "current": "Tato adresa",
+        "newsServer": "News server",
+        "indexer": "Indexer"
+      },
+      "pq": "Postkvantové",
+      "classic": "Standardní",
+      "plain": "Nešifrované",
+      "plainHint": "Kdokoli po cestě vidí, co jde do a z těch označených jako Nešifrováno. Zapněte pro ně TLS, pokud ho poskytovatel nabízí; news servery ho obvykle mají na portu 563.",
+      "notChecked": "Neověřeno",
+      "howTo": "Jak ho zapnout",
+      "learnMore": "Další informace"
+    }
   },
   "mediaTypes": {
     "music": {
@@ -1731,6 +1766,29 @@
       "nameHint": "Nechte prázdné, chcete-li ho pojmenovat podle aplikace.",
       "use": "Použít",
       "categoryPlaceholder": "movies, tv"
+    },
+    "tor": {
+      "title": "Torrenty",
+      "sub": "Box Office stahuje torrenty sám, vedle Usenetu, a pak je chvíli sdílí dál. Vypnuto, dokud to nezapnete.",
+      "enable": "Stahovat torrenty",
+      "enableHint": "Prohledávat i vaše indexery Torznab a brát torrenty, které najdou. Každý, kdo torrent sdílí, vidí vaši internetovou adresu; pokud vám na tom záleží, provozujte Box Office za VPN.",
+      "preferUsenet": "Upřednostnit Usenet",
+      "preferUsenetHint": "Když jsou vydání z Usenetu a torrent stejně dobré, vzít to z Usenetu.",
+      "ratio": "Sdílet, dokud neodešle",
+      "ratioHint": "Kolikrát svou velikost poslat ostatním. 0 bez cíle.",
+      "ratioSuffix": "krát svou velikost",
+      "hours": "Nebo sdílet po",
+      "hoursHint": "Sdílení skončí tím, co nastane dřív, ale nikdy dřív, než žádá indexer. Obojí na 0 skončí hned po stažení. Co torrenty odešlou, se počítá do datového limitu.",
+      "hoursSuffix": "hodin",
+      "active": "Najednou",
+      "activeHint": "Kolik torrentů se stahuje současně. Stahování z Usenetu běží vedle.",
+      "seeders": "Nejméně seedů",
+      "seedersHint": "Odmítat torrenty, které celé sdílí příliš málo lidí: jsou pomalé nebo se nedokončí.",
+      "upload": "Limit odesílání",
+      "uploadHint": "Nechte 0 bez limitu. Stahování se řídí limitem rychlosti a rozvrhem výše.",
+      "port": "Port",
+      "portHint": "Kudy se torrentové aplikace ostatních dostanou k Box Office, TCP i UDP. Přesměrujte ho na routeru pro rychlejší stahování. Změna platí po restartu Box Office.",
+      "listening": "Naslouchá na portu {{port}}."
     }
   },
   "move": {
@@ -2018,7 +2076,18 @@
     },
     "pinnedTop": "Přesunuto nahoru",
     "pinnedBottom": "Přesunuto dolů",
-    "unpin": "Zpět na své místo v pořadí"
+    "unpin": "Zpět na své místo v pořadí",
+    "torrent": "Torrent",
+    "seeding": {
+      "title": "Sdílení",
+      "sub": "Torrenty, které sdílejí, co stáhly. Každý sám skončí, jakmile nasdílí dost, a jeho vlastní kopie souborů zmizí. Co přešlo do knihovny, zůstává.",
+      "shared": "Odesláno {{ratio}}× velikosti",
+      "seeded": "sdílí {{time}}",
+      "goal": "cíl {{goal}}",
+      "checking": "Kontroluje své soubory",
+      "held": "Čeká",
+      "stop": "Ukončit sdílení"
+    }
   },
   "req": {
     "tabs": {
@@ -3424,5 +3493,78 @@
     "tmdb": "Hodnocení uživatelů TMDB",
     "needsKey": "<link>Přidejte bezplatný klíč OMDb</link> a uvidíte tu hodnocení IMDb, Rotten Tomatoes a Metacritic.",
     "problem": "Hodnocení IMDb, Rotten Tomatoes a Metacritic se teď nepodařilo načíst. Zkusí se to později znovu."
+  },
+  "rename": {
+    "title": "Přejmenovat soubory",
+    "sub": "Pojmenuje filmy a seriály tak, jak chce Plex, a stejné názvy čtou i Matinee, Jellyfin, Emby a Kodi. Nic se nezmění, dokud nevyberete tituly a nestisknete Přejmenovat, a každý titul lze vrátit.",
+    "cardSub": "Přejmenujte, co přišlo z Radarru a Sonarru nebo bylo přidáno ručně, podle pravidel pojmenování Plexu: jedna složka na titul, „Název (Rok)“ a složky Season 01. Každou změnu uvidíte předem.",
+    "openPage": "Otevřít Přejmenovat soubory",
+    "rules": "Jak se soubory pojmenují",
+    "rulesSub": "Jsou to názvy z návodů Plexu pro <a>filmy</a> a <b>seriály</b>. Složky si ponechají štítky {tmdb-…}, {imdb-…} nebo {tvdb-…}, edice se pojmenují pomocí {edition-…}, druhá kopie vedle první se pojmenuje podle kvality a titulky a soubory .nfo jdou se svým videem. Tituly na Nesahat, filmy rozdělené na více disků, složky s bonusy a soubory mimo složku titulu zůstanou beze změny.",
+    "planAgain": "Podívat se znovu",
+    "planning": "Zjišťují se nové názvy…",
+    "toRename_few": "{{count}} tituly k přejmenování",
+    "toRename_many": "{{count}} titulu k přejmenování",
+    "toRename_one": "{{count}} titul k přejmenování",
+    "toRename_other": "{{count}} titulů k přejmenování",
+    "files_few": "{{count}} soubory a složky",
+    "files_many": "{{count}} souboru a složky",
+    "files_one": "{{count}} soubor nebo složka",
+    "files_other": "{{count}} souborů a složek",
+    "named_few": "{{count}} už správně pojmenované",
+    "named_many": "{{count}} už správně pojmenovaného",
+    "named_one": "{{count}} už správně pojmenovaný",
+    "named_other": "{{count}} už správně pojmenovaných",
+    "locked_few": "{{count}} na Nesahat",
+    "locked_many": "{{count}} na Nesahat",
+    "locked_one": "{{count}} na Nesahat",
+    "locked_other": "{{count}} na Nesahat",
+    "none": "Každý titul má název, jaký chce Plex. Není co přejmenovat.",
+    "kind": {
+      "all": "Vše",
+      "movie": "Filmy",
+      "series": "Seriály"
+    },
+    "search": "Najít titul",
+    "pickAll": "Vybrat všechny zobrazené",
+    "pickNone": "Nevybrat žádný zobrazený",
+    "pick": "Vybrat {{name}}",
+    "changes_few": "{{count}} změny",
+    "changes_many": "{{count}} změny",
+    "changes_one": "{{count}} změna",
+    "changes_other": "{{count}} změn",
+    "folder": "složka",
+    "open": "Otevřít",
+    "more_few": "Zobrazit {{count}} další",
+    "more_many": "Zobrazit {{count}} dalšího",
+    "more_one": "Zobrazit {{count}} další",
+    "more_other": "Zobrazit {{count}} dalších",
+    "blocked": {
+      "readOnly": "Složka knihovny je jen pro čtení",
+      "sameName": "Tento název má jiný titul",
+      "moving": "Přesouvá se do jiné složky"
+    },
+    "go_few": "Přejmenovat {{count}} tituly",
+    "go_many": "Přejmenovat {{count}} titulu",
+    "go_one": "Přejmenovat {{count}} titul",
+    "go_other": "Přejmenovat {{count}} titulů",
+    "goSub": "Box Office je přejmenuje jeden po druhém na pozadí. Matinee si ponechá, co bylo zhlédnuto.",
+    "last": "Poslední přejmenování",
+    "running": "Přejmenovává se… {{done}} z {{total}}",
+    "renamed_few": "Přejmenovány {{count}} tituly.",
+    "renamed_many": "Přejmenováno {{count}} titulu.",
+    "renamed_one": "Přejmenován {{count}} titul.",
+    "renamed_other": "Přejmenováno {{count}} titulů.",
+    "failed_few": "{{count}} tituly nešlo přejmenovat a zůstaly beze změny",
+    "failed_many": "{{count}} titulu nešlo přejmenovat a zůstalo beze změny",
+    "failed_one": "{{count}} titul nešlo přejmenovat a zůstal beze změny",
+    "failed_other": "{{count}} titulů nešlo přejmenovat a zůstaly beze změny",
+    "putBack_few": "Vrátit všechny {{count}} tituly",
+    "putBack_many": "Vrátit všech {{count}} titulu",
+    "putBack_one": "Vrátit {{count}} titul",
+    "putBack_other": "Vrátit všech {{count}} titulů",
+    "keep": "Ponechat nové názvy",
+    "keepSub": "Ponechání jen vyprázdní tento seznam; nic se nemaže.",
+    "deciding": "Zpracovává se…"
   }
 }

@@ -189,8 +189,8 @@ func (s *Service) Game(ctx context.Context, id int64) (Results, error) {
 // goes in, so this only passes over what plainly isn't it.
 func (s *Service) judgeGame(r Release, w store.GameWant, sys gamedat.System, blocked map[string]bool) Candidate {
 	c := Candidate{Release: r, Accepted: true, Key: key(r), kind: store.GameKind, titleID: w.ID}
-	if r.Protocol != "usenet" {
-		c.reject("torrent downloads aren't supported yet")
+	if why := s.torrentWhyNot(r); why != "" {
+		c.reject(why)
 	}
 	if blocked[strings.ToLower(r.Title)] {
 		c.reject("it's on the blocklist")

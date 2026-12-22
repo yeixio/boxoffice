@@ -130,7 +130,11 @@
     "inQueue": "In de wachtrij",
     "grab": "Grabben",
     "preferred": "Het profiel geeft de voorkeur aan: {{words}}",
-    "avoided": "Het profiel vermijdt: {{words}}. Wordt alleen gekozen als er niets anders van deze kwaliteit is."
+    "avoided": "Het profiel vermijdt: {{words}}. Wordt alleen gekozen als er niets anders van deze kwaliteit is.",
+    "torrent": "Torrent",
+    "seeders": "Seeders: {{n}}",
+    "seedersSort": "Seeders",
+    "freeleech": "Freeleech"
   },
   "remove": {
     "deletesFolder_one": "Verwijdert de map <code>{{folder}}</code> en alles erin: <strong>{{count}} bestand</strong>, <strong>{{size}}</strong>.",
@@ -1274,7 +1278,38 @@
     "omdbStep2": "Open de link in de e-mail van OMDb om de sleutel aan te zetten.",
     "omdbStep3": "Plak de sleutel uit die e-mail hier en sla op.",
     "omdbKey": "OMDb-API-sleutel",
-    "omdbRemove": "Sleutel verwijderen"
+    "omdbRemove": "Sleutel verwijderen",
+    "encryption": {
+      "title": "Post-kwantumversleuteling",
+      "sub": "Of het adres waarop je Box Office opende, je nieuwsservers en je indexers het gebruiken.",
+      "aboutLabel": "Wat is post-kwantumversleuteling?",
+      "about": "Versleuteling houdt je downloads en zoekopdrachten privé onderweg over het internet. Post-kwantumversleuteling spreekt haar sleutels af op een manier die zelfs een toekomstige kwantumcomputer niet kan kraken, dus verkeer dat iemand vandaag opneemt, kan later niet worden ontsleuteld. Box Office biedt het aan bij elke verbinding die het maakt, en het wordt gebruikt waar de andere kant het ondersteunt.",
+      "checking": "Controleren…",
+      "state": {
+        "on": "Aan",
+        "partly": "Deels aan",
+        "off": "Uit",
+        "unknown": "Kon niet controleren",
+        "none": "Niet in gebruik"
+      },
+      "on": "Alles wat is gecontroleerd gebruikt post-kwantumversleuteling.",
+      "partly": "Sommige gebruiken post-kwantumversleuteling en andere niet. Box Office biedt het altijd aan, dus de als Standaard gemarkeerde beslissen: de aanbieder van de nieuwsserver of indexer, of de reverse proxy voor Box Office.",
+      "off": "Geen van deze gebruikt al post-kwantumversleuteling. Box Office biedt het altijd aan, dus de andere kant beslist. Een reverse proxy of ingress voor Box Office kan het meestal aanzetten.",
+      "unknown": "Box Office kon geen verbinding maken om te controleren.",
+      "none": "Er is nog niets te controleren: geen nieuwsservers of indexers, en deze pagina is via gewoon http geopend.",
+      "kind": {
+        "current": "Dit adres",
+        "newsServer": "Nieuwsserver",
+        "indexer": "Indexer"
+      },
+      "pq": "Post-kwantum",
+      "classic": "Standaard",
+      "plain": "Niet versleuteld",
+      "plainHint": "Iedereen onderweg kan zien wat er van en naar de als Niet versleuteld gemarkeerde gaat. Zet TLS voor ze aan als de aanbieder het biedt; nieuwsservers gebruiken daarvoor meestal poort 563.",
+      "notChecked": "Niet gecontroleerd",
+      "howTo": "Zo zet je het aan",
+      "learnMore": "Meer informatie"
+    }
   },
   "mediaTypes": {
     "music": {
@@ -1551,6 +1586,29 @@
       "nameHint": "Laat leeg om hem naar de app te noemen.",
       "use": "Gebruiken",
       "categoryPlaceholder": "movies, tv"
+    },
+    "tor": {
+      "title": "Torrents",
+      "sub": "Box Office downloadt torrents zelf, naast Usenet, en deelt ze daarna een tijdje terug. Uit tot je het aanzet.",
+      "enable": "Torrents downloaden",
+      "enableHint": "Ook je Torznab-indexers doorzoeken en de torrents nemen die ze vinden. Iedereen die een torrent deelt, ziet je internetadres; vind je dat belangrijk, draai Box Office dan achter een VPN.",
+      "preferUsenet": "Usenet voorkeur geven",
+      "preferUsenetHint": "Als een Usenet-release en een torrent even goed zijn, de Usenet-release nemen.",
+      "ratio": "Seeden tot gedeeld",
+      "ratioHint": "Hoe vaak zijn grootte naar anderen sturen. 0 voor geen doel.",
+      "ratioSuffix": "keer zijn grootte",
+      "hours": "Of seeden gedurende",
+      "hoursHint": "Seeden stopt bij wat het eerst bereikt is, maar nooit vóór wat de indexer vraagt. Allebei 0 stopt zodra hij binnen is. Wat torrents versturen telt mee voor de datalimiet.",
+      "hoursSuffix": "uur",
+      "active": "Tegelijk",
+      "activeHint": "Hoeveel torrents tegelijk downloaden. Usenet-downloads gaan ernaast door.",
+      "seeders": "Minste seeders",
+      "seedersHint": "Torrents weigeren die te weinig mensen helemaal delen: ze zijn traag of worden nooit klaar.",
+      "upload": "Uploadlimiet",
+      "uploadHint": "Laat op 0 voor geen limiet. Downloaden volgt de snelheidslimiet en het schema hierboven.",
+      "port": "Poort",
+      "portHint": "Waar de torrent-apps van anderen Box Office bereiken, TCP en UDP. Stuur hem door in je router voor snellere downloads. Een wijziging werkt na een herstart van Box Office.",
+      "listening": "Luistert op poort {{port}}."
     }
   },
   "move": {
@@ -1824,7 +1882,18 @@
     },
     "pinnedTop": "Naar boven verplaatst",
     "pinnedBottom": "Naar onder verplaatst",
-    "unpin": "Terug naar zijn plek in de volgorde"
+    "unpin": "Terug naar zijn plek in de volgorde",
+    "torrent": "Torrent",
+    "seeding": {
+      "title": "Seeden",
+      "sub": "Torrents die delen wat ze downloadden. Elk stopt vanzelf zodra hij genoeg gedeeld heeft, en zijn eigen kopie van de bestanden verdwijnt. Wat in de bibliotheek kwam, blijft.",
+      "shared": "{{ratio}}× zijn grootte gedeeld",
+      "seeded": "{{time}} geseed",
+      "goal": "doel {{goal}}",
+      "checking": "Controleert zijn bestanden",
+      "held": "Wacht",
+      "stop": "Stoppen met seeden"
+    }
   },
   "req": {
     "tabs": {
@@ -3178,5 +3247,58 @@
     "tmdb": "Waardering van TMDB-gebruikers",
     "needsKey": "<link>Voeg een gratis OMDb-sleutel toe</link> om hier scores van IMDb, Rotten Tomatoes en Metacritic te zien.",
     "problem": "Scores van IMDb, Rotten Tomatoes en Metacritic konden nu niet worden opgehaald. Het wordt later opnieuw geprobeerd."
+  },
+  "rename": {
+    "title": "Bestanden hernoemen",
+    "sub": "Geeft films en series de namen die Plex vraagt, die Matinee, Jellyfin, Emby en Kodi ook lezen. Er verandert niets tot je titels kiest en op Hernoemen drukt, en elke titel kan worden teruggezet.",
+    "cardSub": "Hernoem wat uit Radarr en Sonarr kwam, of met de hand is neergezet, volgens de naamregels van Plex: één map per titel, ‘Titel (Jaar)’ en Season 01-mappen. Je ziet elke wijziging vooraf.",
+    "openPage": "Bestanden hernoemen openen",
+    "rules": "Zo worden bestanden genoemd",
+    "rulesSub": "Dit zijn de namen uit de Plex-handleidingen voor <a>films</a> en <b>series</b>. Mappen houden hun tags {tmdb-…}, {imdb-…} of {tvdb-…}, edities krijgen {edition-…}, een tweede kopie naast de eerste wordt naar de kwaliteit genoemd, en ondertitels en .nfo-bestanden gaan mee met hun video. Titels op Niet aanraken, films verdeeld over meerdere schijven, mappen met extra’s en bestanden buiten de map van de titel blijven zoals ze zijn.",
+    "planAgain": "Opnieuw kijken",
+    "planning": "Nieuwe namen worden bepaald…",
+    "toRename_one": "{{count}} titel te hernoemen",
+    "toRename_other": "{{count}} titels te hernoemen",
+    "files_one": "{{count}} bestand of map",
+    "files_other": "{{count}} bestanden en mappen",
+    "named_one": "{{count}} al goed genoemd",
+    "named_other": "{{count}} al goed genoemd",
+    "locked_one": "{{count}} op Niet aanraken",
+    "locked_other": "{{count}} op Niet aanraken",
+    "none": "Elke titel heeft de naam die Plex vraagt. Niets te hernoemen.",
+    "kind": {
+      "all": "Alles",
+      "movie": "Films",
+      "series": "Series"
+    },
+    "search": "Titel zoeken",
+    "pickAll": "Alle getoonde kiezen",
+    "pickNone": "Geen getoonde kiezen",
+    "pick": "{{name}} kiezen",
+    "changes_one": "{{count}} wijziging",
+    "changes_other": "{{count}} wijzigingen",
+    "folder": "map",
+    "open": "Openen",
+    "more_one": "Nog {{count}} tonen",
+    "more_other": "Nog {{count}} tonen",
+    "blocked": {
+      "readOnly": "Bibliotheekmap is alleen-lezen",
+      "sameName": "Een andere titel heeft deze naam",
+      "moving": "Wordt naar een andere map verplaatst"
+    },
+    "go_one": "{{count}} titel hernoemen",
+    "go_other": "{{count}} titels hernoemen",
+    "goSub": "Box Office hernoemt ze een voor een op de achtergrond. Matinee onthoudt wat er bekeken is.",
+    "last": "Laatste hernoeming",
+    "running": "Hernoemen… {{done}} van {{total}}",
+    "renamed_one": "{{count}} titel hernoemd.",
+    "renamed_other": "{{count}} titels hernoemd.",
+    "failed_one": "{{count}} titel kon niet worden hernoemd en is gebleven zoals hij was",
+    "failed_other": "{{count}} titels konden niet worden hernoemd en zijn gebleven zoals ze waren",
+    "putBack_one": "{{count}} titel terugzetten",
+    "putBack_other": "Alle {{count}} titels terugzetten",
+    "keep": "Nieuwe namen houden",
+    "keepSub": "Houden maakt alleen deze lijst leeg; er wordt niets verwijderd.",
+    "deciding": "Bezig…"
   }
 }
