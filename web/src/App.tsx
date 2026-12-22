@@ -71,6 +71,7 @@ const Import = page(() => import('./pages/Import'), 'Import')
 const ImportFiles = page(() => import('./pages/ImportFiles'), 'ImportFiles')
 const Settings = page(() => import('./pages/Settings'), 'Settings')
 const Problems = page(() => import('./pages/Problems'), 'Problems')
+const Rename = page(() => import('./pages/Rename'), 'Rename')
 const Health = page(() => import('./pages/Health'), 'Health')
 const Requests = page(() => import('./pages/Requests'), 'Requests')
 
@@ -236,6 +237,7 @@ function Shell({ status }: { status: Status }) {
           <Route path="/backups" element={<Navigate to="/settings?tab=system#backups" replace />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="/problems" element={<Problems />} />
+          <Route path="/rename" element={<Rename />} />
           <Route path="*" element={<Navigate to="/discover" replace />} />
         </Routes>
         )}

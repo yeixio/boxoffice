@@ -251,10 +251,12 @@ func episodeNumbers(name string) (int, []int) {
 	return s, []int{e}
 }
 
+// episodeCode is how a file's episodes are written: "S01E02", or
+// "S01E02-E03" for a file that holds more than one, as Plex names them.
 func episodeCode(season int, numbers []int) string {
 	code := fmt.Sprintf("S%02dE%02d", season, numbers[0])
-	for _, n := range numbers[1:] {
-		code += fmt.Sprintf("E%02d", n)
+	if len(numbers) > 1 {
+		code += fmt.Sprintf("-E%02d", numbers[len(numbers)-1])
 	}
 	return code
 }
@@ -743,6 +745,17 @@ func (f *finder) movieNamed(name string) *store.LibraryTitle {
 
 // withSubtitles moves a video and the subtitles named like it.
 func withSubtitles(from, to string) []Move {
+	return withFiles(from, to, func(n string) bool { return hasExt(n, subtitleExts) })
+}
+
+// withSidecars is a video's move with every other file named for it:
+// subtitles, and the .nfo and pictures Radarr, Sonarr and Kodi write
+// ("Movie (2001).nfo", "Show - S01E01-thumb.jpg").
+func withSidecars(from, to string) []Move {
+	return withFiles(from, to, func(n string) bool { return !isVideo(n) && !isLeftover(n) })
+}
+
+func withFiles(from, to string, keep func(name string) bool) []Move {
 	moves := []Move{{From: from, To: to}}
 	base := stem(from)
 	entries, err := os.ReadDir(filepath.Dir(from))
@@ -759,7 +772,7 @@ func withSubtitles(from, to string) []Move {
 	}
 	for _, e := range entries {
 		n := e.Name()
-		if e.IsDir() || !hasExt(n, subtitleExts) || !strings.HasPrefix(n, base) ||
+		if e.IsDir() || !keep(n) || !strings.HasPrefix(n, base) ||
 			slices.ContainsFunc(longer, func(s string) bool { return strings.HasPrefix(n, s) }) {
 			continue
 		}
@@ -802,10 +815,7 @@ func (f *finder) expected(t *store.LibraryTitle, tf store.TitleFile, path string
 		if s, n := episodeNumbers(filepath.Base(path)); s == tf.Season && len(n) > 1 && n[0] == tf.Number {
 			numbers = n
 		}
-		name := FileName(t.Title, t.Year) + " - " + episodeCode(tf.Season, numbers)
-		if tf.EpisodeTitle != "" && len(numbers) == 1 {
-			name += " - " + cleanFileName(tf.EpisodeTitle)
-		}
+		name := EpisodeFile(t.Title, t.Year, tf.Season, numbers, tf.EpisodeTitle, "")
 		return filepath.Join(t.Path, f.seasonFolder(t.Path, tf.Season), name+ext)
 	}
 	return ""

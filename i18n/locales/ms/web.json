@@ -3120,5 +3120,48 @@
     "tmdb": "Penarafan pengguna TMDB",
     "needsKey": "<link>Tambah kunci OMDb percuma</link> untuk melihat skor IMDb, Rotten Tomatoes dan Metacritic di sini.",
     "problem": "Skor IMDb, Rotten Tomatoes dan Metacritic tidak dapat diambil sekarang. Ia akan dicuba lagi kemudian."
+  },
+  "rename": {
+    "title": "Namakan semula fail",
+    "sub": "Menamakan filem dan rancangan seperti yang diminta Plex, yang turut dibaca Matinee, Jellyfin, Emby dan Kodi. Tiada apa yang berubah sehingga anda memilih tajuk dan menekan Namakan semula, dan setiap tajuk boleh dikembalikan.",
+    "cardSub": "Namakan semula apa yang datang dari Radarr dan Sonarr, atau dimasukkan secara manual, mengikut peraturan penamaan Plex: satu folder setiap tajuk, “Tajuk (Tahun)” dan folder Season 01. Anda melihat setiap perubahan dahulu.",
+    "openPage": "Buka Namakan semula fail",
+    "rules": "Cara fail dinamakan",
+    "rulesSub": "Ini nama daripada panduan Plex untuk <a>filem</a> dan <b>rancangan TV</b>. Folder mengekalkan tag {tmdb-…}, {imdb-…} atau {tvdb-…}, edisi dinamakan dengan {edition-…}, salinan kedua di sebelah yang pertama dinamakan mengikut kualitinya, dan sari kata serta fail .nfo ikut bersama videonya. Tajuk dalam Jangan sentuh, filem yang dibahagi kepada beberapa cakera, folder tambahan dan fail di luar folder tajuk dibiarkan seperti sedia ada.",
+    "planAgain": "Lihat semula",
+    "planning": "Menentukan nama baharu…",
+    "toRename_other": "{{count}} tajuk untuk dinamakan semula",
+    "files_other": "{{count}} fail dan folder",
+    "named_other": "{{count}} sudah dinamakan dengan betul",
+    "locked_other": "{{count}} dalam Jangan sentuh",
+    "none": "Setiap tajuk sudah dinamakan seperti yang diminta Plex. Tiada apa untuk dinamakan semula.",
+    "kind": {
+      "all": "Semua",
+      "movie": "Filem",
+      "series": "Rancangan"
+    },
+    "search": "Cari tajuk",
+    "pickAll": "Pilih semua yang ditunjukkan",
+    "pickNone": "Jangan pilih yang ditunjukkan",
+    "pick": "Pilih {{name}}",
+    "changes_other": "{{count}} perubahan",
+    "folder": "folder",
+    "open": "Buka",
+    "more_other": "Tunjukkan {{count}} lagi",
+    "blocked": {
+      "readOnly": "Folder pustaka baca sahaja",
+      "sameName": "Tajuk lain menggunakan nama ini",
+      "moving": "Sedang dipindahkan ke folder lain"
+    },
+    "go_other": "Namakan semula {{count}} tajuk",
+    "goSub": "Box Office menamakannya semula satu demi satu di latar belakang. Matinee mengekalkan apa yang telah ditonton.",
+    "last": "Penamaan semula terakhir",
+    "running": "Menamakan semula… {{done}} daripada {{total}}",
+    "renamed_other": "{{count}} tajuk telah dinamakan semula.",
+    "failed_other": "{{count}} tajuk tidak dapat dinamakan semula dan dibiarkan seperti asal",
+    "putBack_other": "Kembalikan kesemua {{count}} tajuk",
+    "keep": "Kekalkan nama baharu",
+    "keepSub": "Mengekalkan hanya mengosongkan senarai ini; tiada apa dipadam.",
+    "deciding": "Sedang diproses…"
   }
 }

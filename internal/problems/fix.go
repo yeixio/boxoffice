@@ -536,6 +536,10 @@ func undo(ctx context.Context, st *store.Store, root string, files []store.Probl
 					err = st.MoveFileRecord(ctx, f.Dest, f.Src, f.Size)
 				}
 			}
+			// A folder the move made ("Season 01") goes again once empty.
+			if dir := filepath.Dir(f.Dest); err == nil && dir != filepath.Dir(f.Src) && inside(root, dir) {
+				os.Remove(dir) // only if empty
+			}
 		case store.FixAside:
 			if err = os.MkdirAll(filepath.Dir(f.Src), 0o755); err == nil {
 				info, _ := os.Lstat(f.Dest)

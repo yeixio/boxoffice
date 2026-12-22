@@ -439,7 +439,7 @@ func TestImportEpisodeOrder(t *testing.T) {
 	if _, err = li.Import(ctx, store.Download{Name: "Frieren.S01.1080p.BluRay-GRP", Kind: "series", TitleID: show.ID, EpisodeIDs: ids}, dl, listFiles(dl)); err != nil {
 		t.Fatal(err)
 	}
-	for name, size := range map[string]int64{"Frieren (2023) - S02E01 - Ep 2-1.mkv": 4000, "Frieren (2023) - S02E02E03 - Ep 2-2.mkv": 5000} {
+	for name, size := range map[string]int64{"Frieren (2023) - S02E01 - Ep 2-1.mkv": 4000, "Frieren (2023) - S02E02-E03 - Ep 2-2.mkv": 5000} {
 		if info, _ := os.Stat(filepath.Join(show.Path, "Season 02", name)); info == nil || info.Size() != size {
 			t.Fatalf("%s isn't the right file: %v", name, info)
 		}

@@ -3120,5 +3120,48 @@
     "tmdb": "TMDB ユーザー評価",
     "needsKey": "<link>無料の OMDb キーを追加</link>すると、ここに IMDb、Rotten Tomatoes、Metacritic のスコアが表示されます。",
     "problem": "IMDb、Rotten Tomatoes、Metacritic のスコアを今は取得できませんでした。あとでもう一度試します。"
+  },
+  "rename": {
+    "title": "ファイル名の変更",
+    "sub": "映画と番組を Plex が求める名前にします。同じ名前は Matinee、Jellyfin、Emby、Kodi も読みます。タイトルを選んで「名前を変更」を押すまで何も変わらず、タイトルごとに元に戻せます。",
+    "cardSub": "Radarr や Sonarr から来たもの、手で置いたものを Plex の命名ルールに合わせて名前を変えます。タイトルごとに 1 フォルダー、「タイトル (年)」、Season 01 フォルダー。変更はすべて先に確認できます。",
+    "openPage": "ファイル名の変更を開く",
+    "rules": "ファイルの名前の付け方",
+    "rulesSub": "Plex の<a>映画</a>と<b>テレビ番組</b>のガイドにある名前です。フォルダーの {tmdb-…}、{imdb-…}、{tvdb-…} タグは残し、エディションは {edition-…} で表し、1 つ目の隣にある 2 つ目のコピーは画質で名前を付け、字幕と .nfo ファイルは動画と一緒に移ります。「触らない」のタイトル、複数のディスクに分かれた映画、特典フォルダー、タイトルのフォルダーの外にあるファイルはそのままです。",
+    "planAgain": "もう一度確認",
+    "planning": "新しい名前を調べています…",
+    "toRename_other": "名前を変えるタイトル {{count}} 件",
+    "files_other": "ファイルとフォルダー {{count}} 件",
+    "named_other": "すでに正しい名前 {{count}} 件",
+    "locked_other": "「触らない」 {{count}} 件",
+    "none": "すべてのタイトルが Plex の求める名前です。変更するものはありません。",
+    "kind": {
+      "all": "すべて",
+      "movie": "映画",
+      "series": "番組"
+    },
+    "search": "タイトルを探す",
+    "pickAll": "表示中をすべて選ぶ",
+    "pickNone": "表示中の選択を外す",
+    "pick": "{{name}} を選ぶ",
+    "changes_other": "{{count}} 件の変更",
+    "folder": "フォルダー",
+    "open": "開く",
+    "more_other": "さらに {{count}} 件を表示",
+    "blocked": {
+      "readOnly": "ライブラリのフォルダーが読み取り専用です",
+      "sameName": "別のタイトルがこの名前です",
+      "moving": "別のフォルダーへ移動中です"
+    },
+    "go_other": "{{count}} 件のタイトルの名前を変更",
+    "goSub": "Box Office がバックグラウンドで 1 つずつ名前を変えます。Matinee の視聴済みはそのまま残ります。",
+    "last": "前回の名前の変更",
+    "running": "名前を変更中… {{done}} / {{total}}",
+    "renamed_other": "{{count}} 件のタイトルの名前を変えました。",
+    "failed_other": "{{count}} 件のタイトルは名前を変えられず、元のままです",
+    "putBack_other": "{{count}} 件のタイトルをすべて元に戻す",
+    "keep": "新しい名前のままにする",
+    "keepSub": "このままにすると一覧が空になるだけで、何も削除されません。",
+    "deciding": "処理しています…"
   }
 }

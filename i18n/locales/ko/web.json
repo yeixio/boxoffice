@@ -3120,5 +3120,48 @@
     "tmdb": "TMDB 사용자 평점",
     "needsKey": "<link>무료 OMDb 키를 추가</link>하면 여기에서 IMDb, Rotten Tomatoes, Metacritic 점수를 볼 수 있습니다.",
     "problem": "지금은 IMDb, Rotten Tomatoes, Metacritic 점수를 가져오지 못했습니다. 나중에 다시 시도합니다."
+  },
+  "rename": {
+    "title": "파일 이름 바꾸기",
+    "sub": "영화와 프로그램을 Plex가 요구하는 이름으로 바꿉니다. 같은 이름을 Matinee, Jellyfin, Emby, Kodi도 읽습니다. 제목을 고르고 이름 바꾸기를 누르기 전에는 아무것도 바뀌지 않으며, 제목마다 되돌릴 수 있습니다.",
+    "cardSub": "Radarr와 Sonarr에서 넘어왔거나 직접 넣은 파일을 Plex의 이름 규칙에 맞게 바꿉니다. 제목마다 폴더 하나, “제목 (연도)”, Season 01 폴더. 모든 변경을 먼저 볼 수 있습니다.",
+    "openPage": "파일 이름 바꾸기 열기",
+    "rules": "파일 이름을 짓는 방법",
+    "rulesSub": "Plex의 <a>영화</a> 및 <b>TV 프로그램</b> 안내에 있는 이름입니다. 폴더의 {tmdb-…}, {imdb-…}, {tvdb-…} 태그는 그대로 두고, 판본은 {edition-…}으로 표시하며, 첫 번째 옆의 두 번째 사본은 화질로 이름을 붙이고, 자막과 .nfo 파일은 영상과 함께 옮겨집니다. 건드리지 않음에 있는 제목, 여러 디스크로 나뉜 영화, 부가 영상 폴더, 제목 폴더 밖의 파일은 그대로 둡니다.",
+    "planAgain": "다시 보기",
+    "planning": "새 이름을 정하는 중…",
+    "toRename_other": "이름을 바꿀 제목 {{count}}개",
+    "files_other": "파일 및 폴더 {{count}}개",
+    "named_other": "이미 올바른 이름 {{count}}개",
+    "locked_other": "건드리지 않음 {{count}}개",
+    "none": "모든 제목이 Plex가 요구하는 이름입니다. 바꿀 것이 없습니다.",
+    "kind": {
+      "all": "전체",
+      "movie": "영화",
+      "series": "프로그램"
+    },
+    "search": "제목 찾기",
+    "pickAll": "표시된 항목 모두 선택",
+    "pickNone": "표시된 항목 선택 해제",
+    "pick": "{{name}} 선택",
+    "changes_other": "변경 {{count}}개",
+    "folder": "폴더",
+    "open": "열기",
+    "more_other": "{{count}}개 더 보기",
+    "blocked": {
+      "readOnly": "라이브러리 폴더가 읽기 전용입니다",
+      "sameName": "다른 제목이 이 이름을 쓰고 있습니다",
+      "moving": "다른 폴더로 옮기는 중입니다"
+    },
+    "go_other": "제목 {{count}}개 이름 바꾸기",
+    "goSub": "Box Office가 백그라운드에서 하나씩 이름을 바꿉니다. Matinee의 시청 기록은 그대로 남습니다.",
+    "last": "지난 이름 바꾸기",
+    "running": "이름 바꾸는 중… {{done}}/{{total}}",
+    "renamed_other": "제목 {{count}}개의 이름을 바꿨습니다.",
+    "failed_other": "제목 {{count}}개는 이름을 바꾸지 못해 그대로 두었습니다",
+    "putBack_other": "제목 {{count}}개 모두 되돌리기",
+    "keep": "새 이름 유지",
+    "keepSub": "유지하면 이 목록만 비워지고 아무것도 삭제되지 않습니다.",
+    "deciding": "처리하는 중…"
   }
 }

@@ -35,6 +35,9 @@ type Service struct {
 	queue   []job
 	working bool
 	next    time.Time
+	// rename is the last rename to Plex's rules (see Rename).
+	rename     RenameState
+	renameOnce sync.Once
 	// loadOnce brings back the last look's report after a restart.
 	loadOnce sync.Once
 }
@@ -408,7 +411,7 @@ func (s *Service) decide(ids []int64, action string) {
 	s.status.Deciding = nil
 	s.mu.Unlock()
 	s.Log.Info("problem files: decided", "action", action, "fixes", len(ids), "failed", failed, "freed", freed)
-	if deleted > 0 && s.Deleted != nil {
+	if deleted > 0 && freed > 0 && s.Deleted != nil {
 		s.Deleted(ctx, deleted, freed)
 	}
 }

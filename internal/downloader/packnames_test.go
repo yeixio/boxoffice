@@ -264,7 +264,7 @@ func TestImportPackFillsOthers(t *testing.T) {
 			t.Errorf("%s: %+v", code, e.File)
 		}
 	}
-	if p := filepath.Join(show.Path, "Season 01", "Orbital Station (1993) - S01E01E02 - Arrival (1).mkv"); !fileExists(p) {
+	if p := filepath.Join(show.Path, "Season 01", "Orbital Station (1993) - S01E01-E02 - Arrival (1).mkv"); !fileExists(p) {
 		t.Errorf("%s missing", p)
 	}
 }
