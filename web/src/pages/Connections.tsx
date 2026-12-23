@@ -5,7 +5,7 @@ import { Trans, useTranslation } from 'react-i18next'
 import { useState, type ReactNode } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { AlertTriangle, CircleCheck, CircleX, Pencil, Plus, Trash2 } from 'lucide-react'
-import { del, get, post, put, type AutoSearch, type Connections as ConnectionsData, type DataCapSettings, type DownloadClient, type IndexerCaps, type Indexer, type IndexerState, type TorrentSettings, type TorrentVPN, type UsenetServer } from '../api'
+import { del, get, post, put, type AutoSearch, type Connections as ConnectionsData, type DataCapSettings, type DownloadClient, type IndexerCaps, type Indexer, type IndexerState, type NordCountry, type TorrentSettings, type TorrentVPN, type TorrentVPNSetup, type UsenetServer } from '../api'
 import { bytes, clock, gb, when } from '../format'
 import { formatList, formatLocale } from '../i18n'
 import { Badge, Button, Card, ErrorNote, Field, Input, Modal, Select, Toggle } from '../ui'
@@ -181,12 +181,177 @@ function VPNCheck({ v }: { v: TorrentVPN }) {
   )
 }
 
+// VPNSetup picks the VPN torrents keep to: NordVPN or any service's
+// WireGuard file, which Box Office connects to by itself, or one already
+// running on this computer. Nothing to install, no secrets to make.
+function VPNSetup({ s }: { s: TorrentSettings }) {
+  const qc = useQueryClient()
+  const { t } = useTranslation()
+  const [kind, setKind] = useState<TorrentSettings['vpnKind']>(s.vpnKind)
+  const [token, setToken] = useState('')
+  const [country, setCountry] = useState(s.nordCountry)
+  const [wireGuard, setWireGuard] = useState('')
+  const [network, setNetwork] = useState<string | null>(null)
+  const countries = useQuery({
+    queryKey: ['nord-countries'],
+    queryFn: () => get<NordCountry[]>('/downloads/torrents/vpn/nord-countries'),
+    enabled: kind === 'nord',
+    staleTime: Infinity,
+  })
+  const save = useMutation({
+    mutationFn: (v: TorrentVPNSetup) => put('/downloads/torrents/vpn', v),
+    onSuccess: () => {
+      setToken('')
+      setWireGuard('')
+      qc.invalidateQueries({ queryKey: ['downloads'] })
+    },
+  })
+  const saveNetwork = useMutation({
+    mutationFn: (vpnNetwork: string) => put('/downloads/torrents', { ...s, vpnNetwork }),
+    onSuccess: () => {
+      setNetwork(null)
+      qc.invalidateQueries({ queryKey: ['downloads'] })
+    },
+  })
+  const choose = (k: string) => {
+    const next = k as TorrentSettings['vpnKind']
+    setKind(next)
+    save.reset()
+    // This computer's VPN needs nothing more, so it's saved at once.
+    if (next === '' && s.vpnKind !== '') save.mutate({ kind: '' })
+  }
+  const changed = kind !== s.vpnKind || token.trim() !== '' || wireGuard.trim() !== '' || (kind === 'nord' && country !== s.nordCountry)
+  const readFile = async (f: File | undefined) => {
+    if (f) setWireGuard(await f.text())
+  }
+  return (
+    <div className="flex flex-col gap-3">
+      <Field label={t('conn.tor.vpnWhich')}>
+        {(id) => (
+          <Select
+            id={id}
+            value={kind}
+            onChange={choose}
+            options={[
+              { value: 'nord', label: t('conn.tor.vpnKindNord') },
+              { value: 'wireguard', label: t('conn.tor.vpnKindWireGuard') },
+              { value: '', label: t('conn.tor.vpnKindSystem') },
+            ]}
+          />
+        )}
+      </Field>
+      {kind === 'nord' && (
+        <>
+          <Field
+            label={t('conn.tor.nordToken')}
+            hint={
+              <>
+                {t('conn.tor.nordTokenHow')}
+                <Steps>
+                  <li>{t('conn.tor.nordStep1')}</li>
+                  <li>{t('conn.tor.nordStep2')}</li>
+                  <li>{t('conn.tor.nordStep3')}</li>
+                  <li>{t('conn.tor.nordStep4')}</li>
+                </Steps>
+              </>
+            }
+          >
+            {(id) => (
+              <Input
+                id={id}
+                type="password"
+                autoComplete="off"
+                spellCheck={false}
+                value={token}
+                onChange={(e) => setToken(e.target.value)}
+                placeholder={s.hasNordToken ? t('conn.tor.secretSaved') : t('conn.tor.nordTokenPlaceholder')}
+              />
+            )}
+          </Field>
+          <Field label={t('conn.tor.nordCountry')} hint={countries.isError ? t('conn.tor.nordCountriesFailed') : undefined}>
+            {(id) => (
+              <Select
+                id={id}
+                value={country}
+                onChange={(v) => setCountry(Number(v))}
+                options={[
+                  { value: 0, label: t('conn.tor.nordNearest') },
+                  ...(countries.data ?? [])
+                    .map((c) => ({ value: c.id, label: countryName(c.code) || c.name }))
+                    .sort((a, b) => a.label.localeCompare(b.label, formatLocale())),
+                  // The saved one, before the list arrives.
+                  ...(country && !countries.data?.some((c) => c.id === country) ? [{ value: country, label: '#' + country }] : []),
+                ]}
+              />
+            )}
+          </Field>
+        </>
+      )}
+      {kind === 'wireguard' && (
+        <Field
+          label={t('conn.tor.wgFile')}
+          hint={
+            <>
+              {t('conn.tor.wgHow')}
+              <Steps>
+                <li>{t('conn.tor.wgStep1')}</li>
+                <li>{t('conn.tor.wgStep2')}</li>
+                <li>{t('conn.tor.wgStep3')}</li>
+              </Steps>
+            </>
+          }
+        >
+          {(id) => (
+            <div className="flex flex-col gap-2">
+              <textarea
+                id={id}
+                rows={6}
+                value={wireGuard}
+                onChange={(e) => setWireGuard(e.target.value)}
+                placeholder={s.hasWireGuard ? t('conn.tor.secretSaved') : '[Interface]\nPrivateKey = …\nAddress = …\n\n[Peer]\nPublicKey = …\nEndpoint = …'}
+                className="w-full rounded-md border border-line bg-paper px-3 py-2 font-mono text-xs"
+                spellCheck={false}
+                autoCapitalize="off"
+              />
+              <label className="text-sm">
+                <span className="me-2">{t('conn.tor.wgChoose')}</span>
+                <input type="file" accept=".conf,text/plain" onChange={(e) => readFile(e.target.files?.[0])} className="text-sm" />
+              </label>
+            </div>
+          )}
+        </Field>
+      )}
+      {kind === '' && (
+        <Field label={t('conn.tor.vpnNetwork')} hint={t('conn.tor.vpnNetworkHint')}>
+          {(id) => (
+            <div className="flex flex-wrap items-center gap-2">
+              <Input id={id} value={network ?? s.vpnNetwork} placeholder={t('conn.tor.vpnNetworkPlaceholder')} onChange={(e) => setNetwork(e.target.value)} className="max-w-40" spellCheck={false} autoCapitalize="off" />
+              {network !== null && network.trim() !== s.vpnNetwork && (
+                <Button busy={saveNetwork.isPending} onClick={() => saveNetwork.mutate(network.trim())}>
+                  {t('common.save')}
+                </Button>
+              )}
+            </div>
+          )}
+        </Field>
+      )}
+      {kind !== '' && changed && (
+        <div>
+          <Button variant="primary" busy={save.isPending} onClick={() => save.mutate({ kind, nordToken: token, nordCountry: country, wireGuard })}>
+            {t('conn.tor.vpnConnect')}
+          </Button>
+        </div>
+      )}
+      <ErrorNote error={save.error ?? saveNetwork.error} />
+    </div>
+  )
+}
+
 export function TorrentSettingsCard() {
   const qc = useQueryClient()
   const { t } = useTranslation()
   const d = useDownloads()
   const [upload, setUpload] = useState<string | null>(null)
-  const [network, setNetwork] = useState<string | null>(null)
   const save = useMutation({
     mutationFn: (s: Partial<TorrentSettings>) => put('/downloads/torrents', { ...d.data!.torrents, ...s }),
     onSuccess: () => qc.invalidateQueries({ queryKey: ['downloads'] }),
@@ -225,18 +390,7 @@ export function TorrentSettingsCard() {
         {s.vpn && (
           <>
             {s.enabled && d.data.torrentVpn && <VPNCheck v={d.data.torrentVpn} />}
-            <Field label={t('conn.tor.vpnNetwork')} hint={t('conn.tor.vpnNetworkHint')}>
-              {(id) => (
-                <div className="flex flex-wrap items-center gap-2">
-                  <Input id={id} value={network ?? s.vpnNetwork} placeholder={t('conn.tor.vpnNetworkPlaceholder')} onChange={(e) => setNetwork(e.target.value)} className="max-w-40" spellCheck={false} autoCapitalize="off" />
-                  {network !== null && network.trim() !== s.vpnNetwork && (
-                    <Button busy={save.isPending} onClick={() => save.mutate({ vpnNetwork: network.trim() }, { onSuccess: () => setNetwork(null) })}>
-                      {t('common.save')}
-                    </Button>
-                  )}
-                </div>
-              )}
-            </Field>
+            <VPNSetup s={s} />
           </>
         )}
         <Toggle

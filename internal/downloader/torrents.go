@@ -69,6 +69,7 @@ type torrents struct {
 	// seenFor, and when; seeing while a look is under way.
 	seen    torrent.Seen
 	seenFor netip.Addr
+	seenNet torrent.Network
 	seenErr error
 	seenAt  time.Time
 	seeing  bool
@@ -88,11 +89,19 @@ func (e *Engine) torrentVPN(ts TorrentSettings) (torrent.VPN, error) {
 	if time.Since(e.tor.vpnAt) < vpnRecheck {
 		return e.tor.vpn, e.tor.vpnErr
 	}
-	find := e.FindVPN
-	if find == nil {
-		find = torrent.FindVPN
+	var v torrent.VPN
+	var err error
+	if ts.VPNKind != VPNSystem {
+		e.tor.mu.Unlock()
+		v, err = e.ownTunnel(ts)
+		e.tor.mu.Lock()
+	} else {
+		find := e.FindVPN
+		if find == nil {
+			find = torrent.FindVPN
+		}
+		v, err = find(ts.VPNNetwork)
 	}
-	v, err := find(ts.VPNNetwork)
 	if (err == nil) != (e.tor.vpnErr == nil) || v != e.tor.vpn {
 		if err != nil {
 			e.Log.Warn("torrents wait for the VPN", "why", err)
@@ -134,22 +143,27 @@ type TorrentVPN struct {
 // through the VPN, when it hasn't been asked for this VPN address lately.
 func (e *Engine) lookSeen(v torrent.VPN, now bool) {
 	e.tor.mu.Lock()
-	if e.tor.seeing || (!now && e.tor.seenFor == v.IP && time.Since(e.tor.seenAt) < seenRecheck) {
+	if e.tor.seeing || (!now && e.tor.seenFor == v.IP && e.tor.seenNet == v.Net && time.Since(e.tor.seenAt) < seenRecheck) {
 		e.tor.mu.Unlock()
 		return
 	}
 	e.tor.seeing = true
 	e.tor.mu.Unlock()
-	seenAs := e.SeenAs
-	if seenAs == nil {
-		seenAs = torrent.SeenAs
+	var s torrent.Seen
+	var err error
+	switch {
+	case e.SeenAs != nil:
+		s, err = e.SeenAs(context.Background(), v)
+	case v.Net != nil:
+		s, err = torrent.SeenThrough(context.Background(), v.Net.DialContext)
+	default:
+		s, err = torrent.SeenAs(context.Background(), v.IP)
 	}
-	s, err := seenAs(context.Background(), v.IP)
 	if err != nil {
 		e.Log.Warn("couldn't tell what address torrents show through the VPN", "err", err)
 	}
 	e.tor.mu.Lock()
-	e.tor.seen, e.tor.seenErr, e.tor.seenFor, e.tor.seenAt, e.tor.seeing = s, err, v.IP, time.Now(), false
+	e.tor.seen, e.tor.seenErr, e.tor.seenFor, e.tor.seenNet, e.tor.seenAt, e.tor.seeing = s, err, v.IP, v.Net, time.Now(), false
 	e.tor.mu.Unlock()
 }
 
@@ -192,7 +206,7 @@ func (e *Engine) vpnStatus(ts TorrentSettings, look bool) TorrentVPN {
 	}
 	e.tor.mu.Lock()
 	defer e.tor.mu.Unlock()
-	if e.tor.seenFor == v.IP && !e.tor.seenAt.IsZero() {
+	if e.tor.seenFor == v.IP && e.tor.seenNet == v.Net && !e.tor.seenAt.IsZero() {
 		at := e.tor.seenAt
 		out.CheckedAt = &at
 		if e.tor.seenErr != nil {
@@ -317,7 +331,11 @@ func (e *Engine) torrentClient(ts TorrentSettings) (*torrent.Client, error) {
 		if e.tor.c != nil {
 			return e.tor.c, nil
 		}
-		cfg.Bind = v.IP
+		if v.Net != nil {
+			cfg.Net = v.Net
+		} else {
+			cfg.Bind = v.IP
+		}
 	}
 	if e.TorrentConfig != nil {
 		cfg = e.TorrentConfig(cfg)
@@ -326,7 +344,11 @@ func (e *Engine) torrentClient(ts TorrentSettings) (*torrent.Client, error) {
 	if err != nil {
 		return nil, err
 	}
-	e.Log.Info("torrent client started", "port", c.Port(), "bound to", cfg.Bind.String())
+	if cfg.Net != nil {
+		e.Log.Info("torrent client started", "port", c.Port(), "through", "Box Office's own VPN")
+	} else {
+		e.Log.Info("torrent client started", "port", c.Port(), "bound to", cfg.Bind.String())
+	}
 	e.tor.c = c
 	return c, nil
 }
@@ -380,6 +402,7 @@ func (e *Engine) startTorrents(ctx context.Context, wg *sync.WaitGroup) {
 	if err != nil {
 		return
 	}
+	e.stopOwnVPNUnless(ts)
 	// With a VPN asked for, torrents wait while it's down. Should its
 	// address change, or the setting, the client starts again on the new
 	// one once nothing is fetching; until then everything waits.
@@ -391,8 +414,10 @@ func (e *Engine) startTorrents(ctx context.Context, wg *sync.WaitGroup) {
 		e.tor.mu.Unlock()
 		switch {
 		case err != nil:
-			held = true
-		case c != nil && c.Bind() != v.IP:
+			// A client on a tunnel of Box Office's own that's been given
+			// up on stops, so the tunnel can be closed.
+			held, restart = true, c != nil && c.Net() != nil
+		case c != nil && (c.Net() != v.Net || (v.Net == nil && c.Bind() != v.IP)):
 			held, restart = true, true
 		}
 	}
@@ -425,7 +450,7 @@ func (e *Engine) startTorrents(ctx context.Context, wg *sync.WaitGroup) {
 		resuming := e.tor.resuming
 		e.tor.mu.Unlock()
 		if restart && fetching == 0 && !resuming {
-			e.Log.Info("the VPN's address changed; the torrent client starts again on the new one")
+			e.Log.Info("the VPN changed; the torrent client starts again on the new one")
 			e.closeTorrents()
 		}
 		return
@@ -964,6 +989,7 @@ func (e *Engine) closeTorrents() {
 	if c != nil {
 		c.Close()
 	}
+	e.closeRetiredVPNs(nil, false)
 }
 
 // torrentFailed stops a torrent whose download failed: it isn't seeded,

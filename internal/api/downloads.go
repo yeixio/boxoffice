@@ -17,6 +17,7 @@ import (
 	"github.com/yeixio/boxoffice/internal/search"
 	"github.com/yeixio/boxoffice/internal/store"
 	"github.com/yeixio/boxoffice/internal/torrent"
+	"github.com/yeixio/boxoffice/internal/vpn"
 )
 
 // ---- downloads ----
@@ -43,6 +44,8 @@ func (s *Server) downloadRoutes() []route {
 		{"PUT /api/v1/downloads/settings", true, s.saveDownloadSettings},
 		{"PUT /api/v1/downloads/torrents", true, s.saveTorrentSettings},
 		{"POST /api/v1/downloads/torrents/vpn", true, s.checkVPN},
+		{"PUT /api/v1/downloads/torrents/vpn", true, s.setUpVPN},
+		{"GET /api/v1/downloads/torrents/vpn/nord-countries", true, s.nordCountries},
 		{"POST /api/v1/downloads/torrent", true, s.addTorrent},
 		{"POST /api/v1/downloads/seeding/{id}/stop", true, act(func(r *http.Request, id int64) error { return badRequest(s.Downloads.StopSeeding(r.Context(), id)) })},
 		{"PUT /api/v1/downloads/cap", true, s.saveDataCap},
@@ -522,6 +525,65 @@ func (s *Server) checkVPN(w http.ResponseWriter, r *http.Request) error {
 		return err
 	}
 	return writeJSON(w, http.StatusOK, v)
+}
+
+// setUpVPN saves the VPN torrents keep to: NordVPN, a WireGuard file, or
+// one already on this computer. What it's given is tried first, so a
+// wrong token or file is said at once; the secrets are never sent back.
+func (s *Server) setUpVPN(w http.ResponseWriter, r *http.Request) error {
+	var in downloader.TorrentVPNSetup
+	if err := json.NewDecoder(io.LimitReader(r.Body, 1<<20)).Decode(&in); err != nil {
+		return errorf(http.StatusBadRequest, "that isn't JSON: "+err.Error())
+	}
+	cur, err := downloader.LoadTorrentSettings(r.Context(), s.Store)
+	if err != nil {
+		return err
+	}
+	switch in.Kind {
+	case downloader.VPNSystem:
+	case downloader.VPNNord:
+		token := strings.TrimSpace(in.NordToken)
+		if token == "" && !cur.HasNordToken {
+			return errorf(http.StatusBadRequest, "paste your NordVPN access token")
+		}
+		if token != "" {
+			ctx, cancel := context.WithTimeout(r.Context(), 20*time.Second)
+			_, err := vpn.NordKey(ctx, token)
+			cancel()
+			if errors.Is(err, vpn.ErrNordToken) {
+				return errorf(http.StatusBadRequest, err.Error())
+			}
+			// NordVPN out of reach just now: saved, and tried again.
+		}
+	case downloader.VPNWireGuard:
+		if strings.TrimSpace(in.WireGuard) == "" && !cur.HasWireGuard {
+			return errorf(http.StatusBadRequest, "paste or choose your VPN service's WireGuard file")
+		}
+		if strings.TrimSpace(in.WireGuard) != "" {
+			if _, err := vpn.ParseWireGuard(in.WireGuard); err != nil {
+				return errorf(http.StatusBadRequest, err.Error())
+			}
+		}
+	default:
+		return errorf(http.StatusBadRequest, fmt.Sprintf("%q isn't a VPN Box Office knows", in.Kind))
+	}
+	if err := downloader.SaveTorrentVPN(r.Context(), s.Store, in); err != nil {
+		return err
+	}
+	s.Downloads.ForgetVPN()
+	s.Downloads.Wake()
+	return s.downloads(w, r)
+}
+
+// nordCountries lists the countries NordVPN has servers in.
+func (s *Server) nordCountries(w http.ResponseWriter, r *http.Request) error {
+	ctx, cancel := context.WithTimeout(r.Context(), 20*time.Second)
+	defer cancel()
+	cs, err := vpn.NordCountries(ctx)
+	if err != nil {
+		return errorf(http.StatusBadGateway, "couldn't reach NordVPN for its countries: "+err.Error())
+	}
+	return writeJSON(w, http.StatusOK, cs)
 }
 
 // addTorrent queues a .torrent file sent as the body, or a magnet link

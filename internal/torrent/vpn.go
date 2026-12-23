@@ -19,6 +19,9 @@ import (
 type VPN struct {
 	Interface string     `json:"interface"`
 	IP        netip.Addr `json:"ip"`
+	// Net is the VPN's own network when Box Office runs the VPN itself;
+	// nil when the computer has one.
+	Net Network `json:"-"`
 }
 
 // vpnNames start the names VPN apps give the networks they make: OpenVPN
@@ -128,7 +131,7 @@ func FindVPN(name string) (VPN, error) {
 		if name != "" {
 			return VPN{}, fmt.Errorf("there's no network called %s; is the VPN connected?", name)
 		}
-		return VPN{}, errors.New("no VPN is connected (there's no network like tun0 or wg0)")
+		return VPN{}, errors.New("no VPN is connected on this computer; choose NordVPN or another VPN service under Settings, Connections, Torrents, and Box Office connects to it by itself")
 	}
 	out, err := outward()
 	if err != nil {
@@ -161,7 +164,13 @@ func SeenAs(ctx context.Context, from netip.Addr) (Seen, error) {
 	if from.IsValid() {
 		d.LocalAddr = &net.TCPAddr{IP: from.AsSlice()}
 	}
-	tr := &http.Transport{DialContext: d.DialContext, TLSHandshakeTimeout: 10 * time.Second, Proxy: nil}
+	return SeenThrough(ctx, d.DialContext)
+}
+
+// SeenThrough asks, through connections made by dial (a VPN tunnel's),
+// what address the internet sees.
+func SeenThrough(ctx context.Context, dial func(ctx context.Context, network, addr string) (net.Conn, error)) (Seen, error) {
+	tr := &http.Transport{DialContext: dial, TLSHandshakeTimeout: 10 * time.Second, Proxy: nil}
 	defer tr.CloseIdleConnections()
 	ctx, cancel := context.WithTimeout(ctx, 20*time.Second)
 	defer cancel()

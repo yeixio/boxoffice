@@ -7,7 +7,6 @@ import (
 	"fmt"
 	"io/fs"
 	"log/slog"
-	"net/netip"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -60,13 +59,17 @@ type Engine struct {
 	// TorrentConfig changes how the torrent client is started (tests keep
 	// it to this computer); nil starts it as the settings say.
 	TorrentConfig func(torrent.Config) torrent.Config
+	// StartVPN connects the VPN of Box Office's own that the settings
+	// describe; unset, as internal/vpn does (tests stand in for it).
+	StartVPN func(ctx context.Context, ts TorrentSettings) (OwnTunnel, error)
 	// FindVPN finds the VPN torrents keep to; unset, torrent.FindVPN.
 	FindVPN func(network string) (torrent.VPN, error)
 	// SeenAs asks what address the internet sees through the VPN; unset,
-	// torrent.SeenAs.
-	SeenAs func(ctx context.Context, from netip.Addr) (torrent.Seen, error)
+	// torrent.SeenAs (or SeenThrough, for a VPN of Box Office's own).
+	SeenAs func(ctx context.Context, v torrent.VPN) (torrent.Seen, error)
 
 	tor   torrents
+	own   ownVPN
 	meter meter
 	limit limiter
 	data  dataCounter
@@ -933,6 +936,7 @@ func (e *Engine) Run(ctx context.Context) {
 	defer func() {
 		wg.Wait()
 		e.closeTorrents()
+		e.closeRetiredVPNs(nil, true)
 		e.saveData(context.WithoutCancel(ctx))
 	}()
 	for n := 0; ; n++ {

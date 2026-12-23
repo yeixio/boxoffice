@@ -3,12 +3,16 @@ package downloader
 import (
 	"bytes"
 	"context"
+	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
 	"log/slog"
+	"net"
 	"net/netip"
 	"os"
 	"path/filepath"
+	"strings"
 	"sync"
 	"testing"
 	"time"
@@ -18,6 +22,7 @@ import (
 	"github.com/yeixio/boxoffice/internal/store"
 	"github.com/yeixio/boxoffice/internal/store/storetest"
 	"github.com/yeixio/boxoffice/internal/torrent"
+	"github.com/yeixio/boxoffice/internal/vpn"
 )
 
 // seeder shares a release made of the given files from a client of its
@@ -300,7 +305,7 @@ func TestTorrentsKeepToTheVPN(t *testing.T) {
 	vpn := &fakeVPN{}
 	vpn.set("", errors.New("no VPN is connected"))
 	e.FindVPN = vpn.find
-	e.SeenAs = func(_ context.Context, from netip.Addr) (torrent.Seen, error) {
+	e.SeenAs = func(context.Context, torrent.VPN) (torrent.Seen, error) {
 		return torrent.Seen{IP: netip.MustParseAddr("203.0.113.7"), Country: "NL"}, nil
 	}
 	ctx := context.Background()
@@ -360,4 +365,126 @@ func TestTorrentsKeepToTheVPN(t *testing.T) {
 		return e.tor.c != nil && e.tor.c != first && e.tor.c.Bind() == netip.MustParseAddr("127.0.0.2")
 	})
 	eventually(t, "it didn't seed again", seeding(false))
+}
+
+// fakeTunnel stands in for a VPN of Box Office's own, over this
+// computer's own network.
+type fakeTunnel struct {
+	mu     sync.Mutex
+	hs     time.Time
+	closed bool
+	name   string
+}
+
+func (f *fakeTunnel) DialContext(ctx context.Context, network, addr string) (net.Conn, error) {
+	return (&net.Dialer{}).DialContext(ctx, network, addr)
+}
+func (f *fakeTunnel) ListenTCP(port int) (net.Listener, error) {
+	return net.Listen("tcp4", fmt.Sprintf("127.0.0.1:%d", port))
+}
+func (f *fakeTunnel) ListenUDP(port int) (net.PacketConn, error) {
+	return net.ListenPacket("udp4", fmt.Sprintf("127.0.0.1:%d", port))
+}
+func (f *fakeTunnel) LookupIP(host string) ([]net.IP, error) { return net.LookupIP(host) }
+func (f *fakeTunnel) Config() vpn.Config {
+	return vpn.Config{Name: f.name, Addresses: []netip.Addr{netip.MustParseAddr("10.5.0.2")}}
+}
+func (f *fakeTunnel) Handshake() time.Time {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	return f.hs
+}
+func (f *fakeTunnel) Close() {
+	f.mu.Lock()
+	f.closed = true
+	f.mu.Unlock()
+}
+func (f *fakeTunnel) isClosed() bool {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	return f.closed
+}
+
+func TestTorrentsThroughOwnVPN(t *testing.T) {
+	oldCheck, oldConnect, oldRetry := vpnRecheck, ownVPNConnect, ownVPNRetry
+	vpnRecheck, ownVPNConnect, ownVPNRetry = 0, 200*time.Millisecond, 0
+	t.Cleanup(func() { vpnRecheck, ownVPNConnect, ownVPNRetry = oldCheck, oldConnect, oldRetry })
+	want := map[string][]byte{"movie.mkv": gen(9, 200_000)}
+	_, seed, mi := seeder(t, "Own.VPN.Movie.2024.1080p.WEB-DL", want)
+	e, st := torrentEngine(t, TorrentSettings{SeedRatio: 50, SeedHours: 10, VPN: true})
+	ctx := context.Background()
+	if err := SaveTorrentVPN(ctx, st, TorrentVPNSetup{Kind: VPNWireGuard, WireGuard: "[Interface]\nPrivateKey = secret"}); err != nil {
+		t.Fatal(err)
+	}
+	ts, _ := LoadTorrentSettings(ctx, st)
+	if ts.VPNKind != VPNWireGuard || !ts.HasWireGuard || ts.WireGuard == "" {
+		t.Fatalf("settings %+v", ts)
+	}
+	if b, _ := json.Marshal(ts); strings.Contains(string(b), "secret") {
+		t.Fatalf("the WireGuard file would reach the browser: %s", b)
+	}
+	var tunnels []*fakeTunnel
+	var mu sync.Mutex
+	answer := false
+	e.StartVPN = func(_ context.Context, ts TorrentSettings) (OwnTunnel, error) {
+		mu.Lock()
+		defer mu.Unlock()
+		f := &fakeTunnel{name: fmt.Sprintf("server %d", len(tunnels)+1)}
+		if answer {
+			f.hs = time.Now()
+		}
+		tunnels = append(tunnels, f)
+		return f, nil
+	}
+	e.SeenAs = func(_ context.Context, v torrent.VPN) (torrent.Seen, error) {
+		if v.Net == nil {
+			return torrent.Seen{}, errors.New("not through the tunnel")
+		}
+		return torrent.Seen{IP: netip.MustParseAddr("198.51.100.4"), Country: "US"}, nil
+	}
+	run(t, e)
+	d, err := e.AddTorrent(ctx, store.Download{}, TorrentRelease{Source: torrent.Source{Metainfo: mi}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	// The first server never answers: torrents wait, and it's given up on.
+	eventually(t, "a silent VPN wasn't reported", func() bool {
+		s, _ := e.VPNStatus(ctx)
+		return strings.Contains(s.Problem, "doesn't answer")
+	})
+	if d, _ = st.Download(ctx, d.ID); d.Status != store.DownloadQueued || e.TorrentPort() != 0 {
+		t.Fatalf("status %s, port %d, with a VPN that doesn't answer", d.Status, e.TorrentPort())
+	}
+	mu.Lock()
+	answer = true
+	mu.Unlock()
+	share(t, e, d.ID, seed)
+	d = waitFor(t, st, d.ID, store.DownloadCompleted, store.DownloadFailed)
+	if d.Status != store.DownloadCompleted {
+		t.Fatalf("failed: %s", d.Message)
+	}
+	e.tor.mu.Lock()
+	c := e.tor.c
+	e.tor.mu.Unlock()
+	if c.Net() == nil {
+		t.Fatal("the client doesn't keep to the VPN")
+	}
+	if s, err := e.CheckVPN(ctx); err != nil || s.Problem != "" || s.IP != "10.5.0.2" || s.SeenIP != "198.51.100.4" {
+		t.Fatalf("check %+v %v", s, err)
+	}
+	eventually(t, "the silent one wasn't closed", tunnels[0].isClosed)
+
+	// Turned to this computer's VPN, none of which is there: the client
+	// stops, and the tunnel is closed.
+	e.FindVPN = func(string) (torrent.VPN, error) { return torrent.VPN{}, errors.New("no VPN is connected") }
+	if err := SaveTorrentVPN(ctx, st, TorrentVPNSetup{Kind: VPNSystem}); err != nil {
+		t.Fatal(err)
+	}
+	e.ForgetVPN()
+	eventually(t, "the tunnel stayed up", func() bool {
+		mu.Lock()
+		defer mu.Unlock()
+		return tunnels[len(tunnels)-1].isClosed()
+	})
+	eventually(t, "the client kept going", func() bool { return e.TorrentPort() == 0 })
 }
