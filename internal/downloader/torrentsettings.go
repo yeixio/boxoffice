@@ -28,6 +28,25 @@ const (
 	// SettingTorrentVPNNetwork names the VPN's network (tun0, wg0); unset,
 	// any VPN's network will do.
 	SettingTorrentVPNNetwork = "torrents_vpn_interface"
+	// SettingTorrentVPNKind says which VPN torrents keep to: "nord" or
+	// "wireguard", one Box Office connects to itself; unset, one already
+	// running on this computer.
+	SettingTorrentVPNKind = "torrents_vpn_kind"
+	// SettingTorrentNordToken is a NordVPN access token (secret, never
+	// sent back to the browser); SettingTorrentNordCountry a NordVPN
+	// country's number, unset for the nearest.
+	SettingTorrentNordToken   = "torrents_vpn_nord_token"
+	SettingTorrentNordCountry = "torrents_vpn_nord_country"
+	// SettingTorrentWireGuard is a VPN service's WireGuard config file
+	// (secret, never sent back).
+	SettingTorrentWireGuard = "torrents_vpn_wireguard"
+)
+
+// VPN kinds.
+const (
+	VPNSystem    = ""
+	VPNNord      = "nord"
+	VPNWireGuard = "wireguard"
 )
 
 // Defaults until someone says otherwise.
@@ -74,6 +93,46 @@ type TorrentSettings struct {
 	VPN bool `json:"vpn"`
 	// VPNNetwork is the VPN's network, such as wg0; "" finds it.
 	VPNNetwork string `json:"vpnNetwork"`
+	// VPNKind is which VPN (VPNNord, VPNWireGuard, or VPNSystem: one
+	// already on this computer). Set only through SaveTorrentVPN.
+	VPNKind string `json:"vpnKind"`
+	// NordCountry is the NordVPN country to connect in; 0 for the nearest.
+	NordCountry int `json:"nordCountry"`
+	// HasNordToken and HasWireGuard say whether those secrets are saved;
+	// the secrets themselves never leave Box Office.
+	HasNordToken bool   `json:"hasNordToken"`
+	HasWireGuard bool   `json:"hasWireGuard"`
+	NordToken    string `json:"-"`
+	WireGuard    string `json:"-"`
+}
+
+// TorrentVPNSetup is the VPN Box Office connects to itself. An empty
+// secret keeps the one saved.
+type TorrentVPNSetup struct {
+	Kind        string `json:"kind"`
+	NordToken   string `json:"nordToken"`
+	NordCountry int    `json:"nordCountry"`
+	WireGuard   string `json:"wireGuard"`
+}
+
+// SaveTorrentVPN saves which VPN torrents keep to, and its details.
+func SaveTorrentVPN(ctx context.Context, st *store.Store, v TorrentVPNSetup) error {
+	vals := map[string]string{SettingTorrentVPNKind: v.Kind, SettingTorrentNordCountry: ""}
+	if v.NordCountry > 0 {
+		vals[SettingTorrentNordCountry] = strconv.Itoa(v.NordCountry)
+	}
+	if t := strings.TrimSpace(v.NordToken); t != "" {
+		vals[SettingTorrentNordToken] = t
+	}
+	if w := strings.TrimSpace(v.WireGuard); w != "" {
+		vals[SettingTorrentWireGuard] = w
+	}
+	for k, val := range vals {
+		if err := st.SetSetting(ctx, k, val); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 // CleanNetwork is a network name trimmed, or "" when it isn't one Linux
@@ -100,7 +159,8 @@ func LoadTorrentSettings(ctx context.Context, st *store.Store) (TorrentSettings,
 		Active: DefaultTorrents, MinSeeders: DefaultMinSeeders, PreferUsenet: true}
 	vals := map[string]string{}
 	for _, k := range []string{SettingTorrents, SettingTorrentPort, SettingTorrentRatio, SettingTorrentSeedHours, SettingTorrentUpload,
-		SettingTorrentActive, SettingTorrentSeeders, SettingTorrentEither, SettingTorrentNoVPN, SettingTorrentVPNNetwork} {
+		SettingTorrentActive, SettingTorrentSeeders, SettingTorrentEither, SettingTorrentNoVPN, SettingTorrentVPNNetwork,
+		SettingTorrentVPNKind, SettingTorrentNordToken, SettingTorrentNordCountry, SettingTorrentWireGuard} {
 		v, err := st.Setting(ctx, k)
 		if err != nil {
 			return s, err
@@ -111,6 +171,15 @@ func LoadTorrentSettings(ctx context.Context, st *store.Store) (TorrentSettings,
 	s.PreferUsenet = vals[SettingTorrentEither] != "1"
 	s.VPN = vals[SettingTorrentNoVPN] != "1"
 	s.VPNNetwork = CleanNetwork(vals[SettingTorrentVPNNetwork])
+	switch k := vals[SettingTorrentVPNKind]; k {
+	case VPNNord, VPNWireGuard:
+		s.VPNKind = k
+	}
+	s.NordToken, s.WireGuard = vals[SettingTorrentNordToken], vals[SettingTorrentWireGuard]
+	s.HasNordToken, s.HasWireGuard = s.NordToken != "", s.WireGuard != ""
+	if n, err := strconv.Atoi(vals[SettingTorrentNordCountry]); err == nil && n > 0 {
+		s.NordCountry = n
+	}
 	if n, err := strconv.Atoi(vals[SettingTorrentPort]); err == nil && n > 0 && n < 65536 {
 		s.Port = n
 	}

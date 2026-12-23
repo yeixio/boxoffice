@@ -10,13 +10,16 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"github.com/anacrolix/dht/v2"
 	"io"
 	"log/slog"
 	"math"
 	"net"
 	"net/netip"
+	"net/url"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"sync"
 
@@ -42,8 +45,28 @@ type Config struct {
 	// (see FindVPN): peers, trackers and the DHT. Should the VPN drop,
 	// nothing goes out another way. Only IPv4 is used then.
 	Bind netip.Addr
-	Log  *slog.Logger
+	// Net, when set, carries every connection instead of the computer's
+	// own network: a VPN Box Office runs itself (internal/vpn). Nothing
+	// the client sends can go any other way. Wins over Bind.
+	Net Network
+	Log *slog.Logger
 }
+
+// Network is a network of Box Office's own, such as a VPN tunnel.
+type Network interface {
+	DialContext(ctx context.Context, network, addr string) (net.Conn, error)
+	ListenTCP(port int) (net.Listener, error)
+	ListenUDP(port int) (net.PacketConn, error)
+	LookupIP(host string) ([]net.IP, error)
+}
+
+// netDialer dials peers through a Network.
+type netDialer struct{ n Network }
+
+func (d netDialer) Dial(ctx context.Context, addr string) (net.Conn, error) {
+	return d.n.DialContext(ctx, "tcp", addr)
+}
+func (netDialer) DialerNetwork() string { return "tcp" }
 
 // Client runs every torrent.
 type Client struct {
@@ -53,6 +76,8 @@ type Client struct {
 	mu       sync.Mutex
 	all      map[*Torrent]bool
 	bind     netip.Addr
+	net      Network
+	onClose  func()
 }
 
 // New starts a client listening on cfg.Port.
@@ -61,7 +86,7 @@ func New(cfg Config) (*Client, error) {
 	if log == nil {
 		log = slog.New(slog.DiscardHandler)
 	}
-	c := &Client{log: log, all: map[*Torrent]bool{}, bind: cfg.Bind}
+	c := &Client{log: log, all: map[*Torrent]bool{}, bind: cfg.Bind, net: cfg.Net}
 	tc := torrent.NewDefaultClientConfig()
 	tc.ListenPort = cfg.Port
 	tc.Seed = true
@@ -75,7 +100,7 @@ func New(cfg Config) (*Client, error) {
 	tc.DownloadRateLimiter = c.down
 	tc.UploadRateLimiter = c.up
 	tc.DisableWebtorrent = true
-	if b := cfg.Bind; b.IsValid() {
+	if b := cfg.Bind; b.IsValid() && cfg.Net == nil {
 		host := b.String()
 		tc.ListenHost = func(string) string { return host }
 		tc.DisableIPv6 = b.Is4()
@@ -86,6 +111,43 @@ func New(cfg Config) (*Client, error) {
 		tc.HTTPDialContext = d.DialContext
 		tc.TrackerListenPacket = func(network, _ string) (net.PacketConn, error) {
 			return net.ListenPacket(network, net.JoinHostPort(host, "0"))
+		}
+	}
+	if n := cfg.Net; n != nil {
+		// Peers over uTP (and the DHT, which shares its socket) through
+		// the network's UDP; over TCP through its dialer and listener,
+		// added below. The computer's own network isn't touched.
+		tc.DisableTCP = true
+		tc.DisableIPv6 = true
+		tc.NoDefaultPortForwarding = true
+		tc.ListenHost = func(string) string { return "" }
+		port := cfg.Port
+		tc.ListenPacket = func(string, string) (net.PacketConn, error) { return n.ListenUDP(port) }
+		tc.TrackerDialContext = n.DialContext
+		tc.HTTPDialContext = n.DialContext
+		tc.TrackerListenPacket = func(string, string) (net.PacketConn, error) { return n.ListenUDP(0) }
+		tc.LookupTrackerIp = func(u *url.URL) ([]net.IP, error) { return n.LookupIP(u.Hostname()) }
+		tc.DhtStartingNodes = func(string) dht.StartingNodesGetter {
+			return func() ([]dht.Addr, error) {
+				var out []dht.Addr
+				for _, hp := range dht.DefaultGlobalBootstrapHostPorts {
+					host, p, err := net.SplitHostPort(hp)
+					if err != nil {
+						continue
+					}
+					pn, _ := strconv.Atoi(p)
+					ips, err := n.LookupIP(host)
+					if err != nil {
+						continue
+					}
+					for _, ip := range ips {
+						if ip.To4() != nil {
+							out = append(out, dht.NewAddr(&net.UDPAddr{IP: ip, Port: pn}))
+						}
+					}
+				}
+				return out, nil
+			}
 		}
 	}
 	if cfg.Local {
@@ -101,6 +163,20 @@ func New(cfg Config) (*Client, error) {
 		return nil, fmt.Errorf("start the torrent client on port %d: %w", cfg.Port, err)
 	}
 	c.cl = cl
+	if n := cfg.Net; n != nil {
+		port := cfg.Port
+		if port == 0 {
+			port = cl.LocalPort()
+		}
+		l, err := n.ListenTCP(port)
+		if err != nil {
+			cl.Close()
+			return nil, fmt.Errorf("listen through the VPN on port %d: %w", port, err)
+		}
+		cl.AddDialer(netDialer{n})
+		cl.AddListener(l)
+		c.onClose = func() { l.Close() }
+	}
 	return c, nil
 }
 
@@ -114,7 +190,13 @@ func (c *Client) Close() {
 		t.close()
 	}
 	c.cl.Close()
+	if c.onClose != nil {
+		c.onClose()
+	}
 }
+
+// Net is the network the client keeps to, if any.
+func (c *Client) Net() Network { return c.net }
 
 // Bind is the address the client keeps to, if any.
 func (c *Client) Bind() netip.Addr { return c.bind }

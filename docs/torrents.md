@@ -24,59 +24,88 @@ are sharing each one whole (seeders).
 
 Everyone sharing a torrent can see the internet address of everyone else
 sharing it, and so can whoever watches public torrents. Usenet doesn't work
-that way. So by default torrents only run through a VPN:
+that way. So by default torrents only run through a VPN, and with none they
+wait: nothing downloads or seeds, searches pass torrents over (so a Usenet
+release is taken instead), and the Downloads page and the Settings card say
+why. Everything else in Box Office carries on as usual.
 
-- Box Office looks for the network a VPN app makes (`tun0`, `wg0`, `tap`,
-  `ppp`, `utun`, `nordlynx`, `proton` and the like, or any point-to-point
-  network), or the one named under **VPN network**, and checks that the
-  internet is reached through it.
-- With none, or with the internet reached another way, torrents wait:
-  nothing downloads or seeds, searches pass torrents over (so a Usenet
-  release is taken instead), and the Downloads page and the Settings card
-  say why. It looks again every 10 seconds.
-- Every torrent connection (peers, trackers, the DHT) is tied to the VPN's
-  address, so if the VPN drops nothing goes out from your own address. When
-  the VPN comes back at a new address, the torrent client starts again on
-  it and seeding carries on.
-- Port forwarding on your router is turned off, since it can't reach the
-  VPN's address. Some VPN providers forward a port for you; set **Port** to
-  that one.
+### Setting up the VPN
+
+Under **Settings → Downloads → Torrents**, **Your VPN** says which VPN to
+use. Box Office connects to the first two by itself: there's nothing to
+install, no app, container, secret or setting outside Box Office, and only
+torrents go through it.
+
+- **NordVPN.** Paste an access token and pick a country (or leave it on the
+  nearest). To make a token: sign in at
+  [my.nordaccount.com](https://my.nordaccount.com), open **NordVPN**, choose
+  **Set up NordVPN manually**, enter the code NordVPN emails you, then
+  **Generate new token** (choose **Doesn't expire**) and copy it. Box Office
+  checks the token before saving, then fetches your WireGuard key
+  (NordLynx) with it and connects to the server NordVPN recommends.
+- **Another VPN service (WireGuard file).** Most VPN services make a
+  WireGuard file for you: Proton VPN, Mullvad, Surfshark, Windscribe, IVPN,
+  AirVPN, Private Internet Access (through their own tools) and many more.
+  Sign in on their website, find WireGuard or manual setup, pick a server,
+  download the `.conf` file, and choose it (or paste it) in Box Office.
+  ExpressVPN doesn't offer WireGuard files.
+- **A VPN already running on this computer.** For a VPN app or gluetun you
+  run yourself: Box Office looks for the network it makes (`tun0`, `wg0`,
+  `tap`, `ppp`, `utun`, `nordlynx`, `proton` and the like, or any
+  point-to-point network), or the one named under **VPN network**, and
+  checks that the internet is reached through it. Every torrent connection
+  is tied to that network's address.
+
+The token and the WireGuard file are kept in Box Office's database (and its
+backups), like news server passwords, and are never shown again; paste a
+new one to change it.
+
+### How the built-in VPN works
+
+Box Office runs WireGuard itself, in its own memory (the same code as the
+official WireGuard apps, with its own small network stack), so it needs no
+special permissions and works the same in Docker, Kubernetes or on a plain
+computer. The torrent client's every connection (peers over TCP and uTP,
+trackers, the DHT, and its name lookups) goes through that tunnel and
+nowhere else; there's simply no other way out for it, so if the VPN drops,
+nothing leaks. Usenet, metadata and the rest of Box Office use your normal
+connection.
+
+If the server stops answering for 5 minutes, or never answers, torrents
+wait and Box Office connects again a minute later (to a new NordVPN
+server). Changing the VPN restarts the torrent client on the new one once
+nothing is downloading; seeding carries on after.
+
+### The green check
 
 The **Torrents** card shows a green check while the VPN is active, with the
-network it found and the address other torrent users see (and its country),
-which Box Office asks Cloudflare (`1.1.1.1/cdn-cgi/trace`) for through the
-VPN every 15 minutes. **Check now** looks again at once. A red cross says
-what's missing.
+VPN's name and the address other torrent users see (and its country), which
+Box Office asks Cloudflare (`1.1.1.1/cdn-cgi/trace`) for through the VPN
+every 15 minutes. **Check now** looks again at once. A red cross says what's
+missing, such as a token NordVPN turned down or a server that doesn't
+answer.
 
-### VPN services
+### Ports
 
-Any VPN that gives the computer (or the container) a network of its own
-works: NordVPN, ProtonVPN, Mullvad, Surfshark, ExpressVPN, Private Internet
-Access, CyberGhost, Windscribe, IVPN and the rest, through their own app,
-plain OpenVPN or WireGuard, or gluetun. Their networks are found by name;
-if yours has another, type it under **VPN network** (`ip link` lists them).
-
-Most VPN services don't forward a port to you (NordVPN, ExpressVPN,
+Port forwarding on your router is turned off, since it can't reach the
+VPN. Most VPN services don't forward a port to you (NordVPN, ExpressVPN,
 Surfshark and Mullvad don't; ProtonVPN and Private Internet Access do).
 Without one, torrents still work: Box Office reaches out to other people,
 but people who can't take connections either can't reach it, so some
 torrents are slower.
 
-### On Kubernetes
+### gluetun on Kubernetes (optional)
 
-The Helm chart can run [gluetun](https://github.com/qdm12/gluetun) beside
-Box Office, which gives the whole pod a VPN network and a firewall that lets
-nothing out another way. Make a secret with the VPN service's key or
-password, as gluetun's wiki says for your service. For NordVPN over
-WireGuard, that's the private key from Nord Account (NordVPN, Manual setup):
+You don't need this: the built-in VPN is simpler. But if you'd rather the
+whole pod went through a VPN, the Helm chart can run
+[gluetun](https://github.com/qdm12/gluetun) beside Box Office (`vpn.enabled`,
+off by default). It needs a Kubernetes secret with the VPN service's key,
+made **before** turning it on, or the pod won't start:
 
 ```sh
 kubectl create secret generic boxoffice-vpn \
   --from-literal=WIREGUARD_PRIVATE_KEY='<key>'
 ```
-
-(or `OPENVPN_USER` and `OPENVPN_PASSWORD`, the "service credentials", with
-`vpn.type: openvpn`). Then set:
 
 ```yaml
 vpn:
@@ -87,11 +116,9 @@ vpn:
   countries: Netherlands  # optional
 ```
 
-Usenet, metadata and everything else Box Office does then go through the
-VPN too, except `vpn.outboundSubnets` (the cluster's own addresses and
-`192.168.0.0/16`, so a database or Matinee at home is still reached
-directly). Box Office's port 7272 stays open to the cluster. Names are still
-looked up with the cluster's DNS, outside the VPN.
+Then choose **A VPN already running on this computer** in Box Office.
+Everything Box Office does goes through gluetun, except
+`vpn.outboundSubnets` (the cluster's own addresses and `192.168.0.0/16`).
 
 To run torrents without a VPN, turn **Only through a VPN** off. Then they
 use your own connection, and your address is seen.

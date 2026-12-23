@@ -660,7 +660,18 @@ export type TorrentSettings = {
   vpn: boolean
   // The VPN's network, like wg0; "" finds it.
   vpnNetwork: string
+  // Which VPN: one Box Office connects to itself ("nord", "wireguard"),
+  // or "" for one already running on this computer.
+  vpnKind: '' | 'nord' | 'wireguard'
+  // The NordVPN country's number; 0 for the nearest.
+  nordCountry: number
+  // Whether the secrets are saved (they never come back).
+  hasNordToken: boolean
+  hasWireGuard: boolean
 }
+// What PUT /downloads/torrents/vpn takes. An empty secret keeps the saved one.
+export type TorrentVPNSetup = { kind: TorrentSettings['vpnKind']; nordToken?: string; nordCountry?: number; wireGuard?: string }
+export type NordCountry = { id: number; name: string; code: string }
 // How torrents stand with the VPN.
 export type TorrentVPN = {
   required: boolean
